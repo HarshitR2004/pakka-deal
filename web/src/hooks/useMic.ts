@@ -1,59 +1,56 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { loudness, openMic, type MicFrame } from "@/lib/audio/mic";
 
 export type MicStatus = "off" | "asking" | "on" | "blocked";
 
 /** Opens the mic and writes its loudness (0 to 1) to the `--level` CSS variable of `meterRef`. */
-export function useMic() {
+export function useMic(onFrame?: (frame: MicFrame) => void) {
   const [status, setStatus] = useState<MicStatus>("off");
   const meterRef = useRef<HTMLDivElement>(null);
-  const release = useRef<(() => void) | null>(null);
+  const close = useRef<(() => void) | null>(null);
   const mounted = useRef(true);
+
+  const release = useCallback(() => {
+    close.current?.();
+    close.current = null;
+  }, []);
 
   useEffect(() => {
     mounted.current = true;
     return () => {
       mounted.current = false;
-      release.current?.();
-      release.current = null;
+      release();
     };
-  }, []);
+  }, [release]);
 
-  const start = useCallback(async () => {
-    if (release.current) return;
+  /** Resolves to true once the mic is open. */
+  async function start() {
+    if (close.current) return true;
     setStatus("asking");
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true } });
-      if (!mounted.current) return stream.getTracks().forEach((track) => track.stop());
-      release.current = watchLevel(stream, (level) => meterRef.current?.style.setProperty("--level", level.toFixed(2)));
+      const closeMic = await openMic((frame) => {
+        meterRef.current?.style.setProperty("--level", loudness(frame).toFixed(2));
+        onFrame?.(frame);
+      });
+      if (!mounted.current) {
+        closeMic();
+        return false;
+      }
+      close.current = closeMic;
       setStatus("on");
+      return true;
     } catch {
       if (mounted.current) setStatus("blocked");
+      return false;
     }
-  }, []);
+  }
 
-  return { status, start, meterRef };
-}
+  function stop() {
+    release();
+    setStatus("off");
+  }
 
-function watchLevel(stream: MediaStream, onLevel: (level: number) => void) {
-  const audio = new AudioContext();
-  const analyser = audio.createAnalyser();
-  audio.createMediaStreamSource(stream).connect(analyser);
-  const samples = new Float32Array(analyser.fftSize);
-  let frame = 0;
-
-  const tick = () => {
-    analyser.getFloatTimeDomainData(samples);
-    const loudness = Math.sqrt(samples.reduce((sum, sample) => sum + sample * sample, 0) / samples.length);
-    onLevel(Math.min(1, loudness * 6));
-    frame = requestAnimationFrame(tick);
-  };
-  tick();
-
-  return () => {
-    cancelAnimationFrame(frame);
-    stream.getTracks().forEach((track) => track.stop());
-    void audio.close();
-  };
+  return { status, start, stop, meterRef };
 }

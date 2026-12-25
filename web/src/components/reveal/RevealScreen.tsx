@@ -7,7 +7,7 @@ import { MOODS } from "@/content/reveal";
 import { useProgress } from "@/hooks/useProgress";
 import { isOpen } from "@/lib/progress";
 import type { Reveal } from "@/lib/protocol";
-import { KeyMoment } from "./KeyMoment";
+import { KeyMoment, type KeyMomentProps } from "./KeyMoment";
 import { PriceTrack } from "./PriceTrack";
 
 const WINS = ["You paid the full price", "You got a discount", "You bargained well", "You nailed the bargain"];
@@ -22,9 +22,10 @@ interface RevealScreenProps {
   level: Level;
   reveal: Reveal;
   onRetry: () => void;
+  onReplay: KeyMomentProps["onReplay"];
 }
 
-export function RevealScreen({ level, reveal, onRetry }: RevealScreenProps) {
+export function RevealScreen({ level, reveal, onRetry, onReplay }: RevealScreenProps) {
   const progress = useProgress();
   const next = LEVELS.find(({ id }) => id === level.id + 1);
   const mood = MOODS[reveal.mood];
@@ -68,7 +69,7 @@ export function RevealScreen({ level, reveal, onRetry }: RevealScreenProps) {
         </article>
 
         <div className="flex flex-col gap-9 text-malai">
-          <KeyMoment moment={reveal.key_moment} />
+          <KeyMoment moment={reveal.key_moment} onReplay={onReplay} />
           <section className="flex items-center gap-5">
             <svg viewBox="-62 -62 124 124" aria-hidden className="w-32 shrink-0 rounded-full bg-haldi">
               <SellerFigure seller={level.seller} expression={reveal.mood} />

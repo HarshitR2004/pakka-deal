@@ -6,7 +6,7 @@ const MESSAGES: Record<MicStatus, string> = {
   off: "Mic is off",
   asking: "Allow the mic when your browser asks",
   on: "Mic is on. Say something and watch the bars.",
-  blocked: "Your browser blocked the mic",
+  blocked: "The mic didn't open",
 };
 
 const BARS = [0.5, 0.8, 1, 0.7, 0.45];
@@ -41,8 +41,8 @@ export function MicPanel({ status, meterRef, onStart }: MicPanelProps) {
       </div>
       {status === "blocked" && (
         <p className="mt-2 max-w-prose">
-          Open the site settings beside the address bar, set Microphone to Allow, then try again. You can also play by
-          typing.
+          Check that a mic is connected, then open the site settings beside the address bar and set Microphone to Allow.
+          The game is played by voice, so it needs the mic.
         </p>
       )}
     </div>

@@ -9,7 +9,7 @@ import { isOpen } from "@/lib/progress";
 import { RoundScreen } from "./RoundScreen";
 
 export function Game({ level }: { level: Level }) {
-  const { state, start, send } = useRound(level);
+  const { state, mic, start, say, replay } = useRound(level);
   const progress = useProgress();
 
   if (!isOpen(level, progress)) {
@@ -22,7 +22,9 @@ export function Game({ level }: { level: Level }) {
     );
   }
 
-  if (state.reveal) return <RevealScreen level={level} reveal={state.reveal} onRetry={start} />;
+  if (state.reveal) {
+    return <RevealScreen level={level} reveal={state.reveal} onRetry={start} onReplay={replay} />;
+  }
 
-  return <RoundScreen level={level} state={state} onStart={start} send={send} />;
+  return <RoundScreen level={level} state={state} mic={mic} onStart={start} onSay={say} />;
 }

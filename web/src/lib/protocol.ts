@@ -1,6 +1,7 @@
 /**
  * Messages between the browser and the game server, as listed in ARCHITECTURE.md section 7.
- * Additions for playing by text: `say`, `accept_tapped`, `heard`, and the `text` of a seller's line.
+ * Audio travels beside them as binary frames: the mic at 16 kHz and the seller at 24 kHz, both mono PCM16.
+ * `say` and `heard` exist only for the stand-in seller, which can't hear or speak.
  */
 import type { LevelId } from "@/content/levels";
 
@@ -30,28 +31,36 @@ export interface Reveal {
   final_price: number | null;
   mood: Mood;
   stars: number;
-  key_moment: { kind: KeyMomentKind; steps: MomentStep[] };
+  key_moment: {
+    kind: KeyMomentKind;
+    steps: MomentStep[];
+    /** Part of the player's recording to replay, counted from the first mic frame of the round. */
+    clip?: { start_ms: number; end_ms: number };
+  };
 }
 
 export type ClientMessage =
   | { type: "start_round"; level: LevelId; first_ever: boolean }
   | { type: "say"; text: string }
-  | { type: "walk_away_tapped" }
-  | { type: "accept_tapped" }
-  | { type: "choice"; pick: "go_back" | "leave" };
+  | { type: "playback_done"; line_id: string };
 
 export type ServerMessage =
   | { type: "round_started"; item: string; first_price: number }
   | { type: "line_started"; line_id: string; text: string }
+  | { type: "line_ended"; line_id: string }
+  | { type: "stop_audio" }
   | { type: "heard"; text: string }
   | { type: "state"; current_price: number; phase: Phase }
   /** `text` marks where the suggested line goes with {SAY}. */
   | { type: "hint"; text: string; say: string }
+  | { type: "trouble"; reason: "crowded" | "lost" }
   | { type: "round_ended"; reveal: Reveal };
 
 export interface RoundConnection {
-  /** False until the server speaks and listens. The screens then lean on captions and typing. */
+  /** False for the stand-in seller, which can neither hear nor speak. */
   hasVoice: boolean;
   send: (message: ClientMessage) => void;
+  /** One 100 ms frame from the mic. */
+  sendAudio: (frame: Int16Array<ArrayBuffer>) => void;
   close: () => void;
 }

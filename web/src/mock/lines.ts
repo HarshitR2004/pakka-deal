@@ -45,4 +45,3 @@ export const LINES: Record<Mood, Record<LineId, string>> = {
 export const CALLBACK = "अरे, सुनिए! सुनिए तो! {PRICE} में ले जाइए।";
 export const NUDGE = "बोलिए?";
 export const DEAL = "पक्का! {PRICE} में आपका।";
-export const WALK_AWAY_LINE = "Rehne do, bhaiya.";

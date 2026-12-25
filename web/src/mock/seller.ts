@@ -14,11 +14,12 @@ import type {
   RoundConnection,
   ServerMessage,
 } from "@/lib/protocol";
-import { CALLBACK, DEAL, GREETINGS, LINES, NUDGE, WALK_AWAY_LINE } from "./lines";
+import { CALLBACK, DEAL, GREETINGS, LINES, NUDGE } from "./lines";
 import { FIRST_ROUND, priceAfterAsk, priceAfterWalkAway, readMove, RULES, starsFor, type Move } from "./rules";
 
 const NUDGE_AFTER_MS = 6000;
 const REPLY_DELAY_MS = 700;
+const REFUSAL = /नहीं|\b(nahi+n?|no|leave)\b/i;
 
 const pick = <T,>(options: T[]) => options[Math.floor(Math.random() * options.length)];
 
@@ -43,6 +44,7 @@ export function openMockRound(emit: (message: ServerMessage) => void): RoundConn
         round?.receive(message);
       }
     },
+    sendAudio: () => {},
     close: () => clearTimeout(timer),
   };
 }
@@ -81,23 +83,20 @@ class MockRound {
 
   receive(message: ClientMessage) {
     if (this.over) return;
-    switch (message.type) {
-      case "say":
-        return this.hear(message.text, readMove(message.text));
-      case "walk_away_tapped":
-        return this.hear(WALK_AWAY_LINE, { kind: "walk_away" });
-      case "accept_tapped":
-        return this.hear("Pakka!", { kind: "accept" });
-      case "choice":
-        if (message.pick === "leave") return this.end("left", null);
-        return this.speak("back", LINES[this.mood].go_back);
-    }
-  }
-
-  private hear(text: string, move: Move) {
+    if (message.type !== "say") return;
+    const { text } = message;
+    const choosing = this.phase === "choice";
     this.emit({ type: "heard", text });
     this.enter("player_talking");
-    this.later(() => this.answer(text, move), REPLY_DELAY_MS);
+    this.later(() => (choosing ? this.choose(text) : this.answer(text, readMove(text))), REPLY_DELAY_MS);
+  }
+
+  /** The seller has let the player go: take the price, leave, or keep talking at the same price. */
+  private choose(text: string) {
+    const { kind } = readMove(text);
+    if (kind === "accept") return this.deal(this.price);
+    if (kind === "walk_away" || REFUSAL.test(text)) return this.end("left", null);
+    this.speak("go_back", LINES[this.mood].go_back);
   }
 
   private answer(text: string, move: Move) {

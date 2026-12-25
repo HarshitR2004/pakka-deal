@@ -5,8 +5,16 @@ import { Button } from "@/components/ui/Button";
 import { KEY_MOMENTS } from "@/content/reveal";
 import type { MomentStep, Reveal } from "@/lib/protocol";
 
-/** Plays the deciding moment back. The player's recording can be attached to the same steps later. */
-export function KeyMoment({ moment }: { moment: Reveal["key_moment"] }) {
+type Moment = Reveal["key_moment"];
+
+export interface KeyMomentProps {
+  moment: Moment;
+  /** Plays the player's own voice, when the server says which part of the recording matters. */
+  onReplay: (clip: NonNullable<Moment["clip"]>) => void;
+}
+
+/** The moment that decided the round, stepped through line by line. */
+export function KeyMoment({ moment, onReplay }: KeyMomentProps) {
   const { title, reason } = KEY_MOMENTS[moment.kind];
   const [playing, setPlaying] = useState<number | null>(null);
 
@@ -16,6 +24,11 @@ export function KeyMoment({ moment }: { moment: Reveal["key_moment"] }) {
     const timer = setTimeout(() => setPlaying(last ? null : playing + 1), moment.steps[playing].seconds * 1000);
     return () => clearTimeout(timer);
   }, [playing, moment.steps]);
+
+  function replay() {
+    if (moment.clip) onReplay(moment.clip);
+    setPlaying(0);
+  }
 
   return (
     <section>
@@ -31,7 +44,7 @@ export function KeyMoment({ moment }: { moment: Reveal["key_moment"] }) {
           </li>
         ))}
       </ol>
-      <Button tone="malai" onClick={() => setPlaying(0)} disabled={playing !== null}>
+      <Button tone="malai" onClick={replay} disabled={playing !== null}>
         {playing === null ? "Replay the moment" : "Replaying…"}
       </Button>
     </section>

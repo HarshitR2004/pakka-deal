@@ -2,7 +2,7 @@
 
 A voice game where shy people practise bargaining with Indian sellers, and learn which words win a better price.
 
-This repo holds the web app only for now. The Python server is not built yet, so a stand-in seller in the browser plays the other side: you type or tap your lines, and the seller answers in captions.
+The game is played by voice only. The web app is in `web/`. Until the Python voice server is connected, a stand-in seller in the browser answers in captions and can't hear you. To play against it, add `?type` to the address, such as http://localhost:3000/play/1/?type. That opens a typing box for developers.
 
 ## Run it
 
@@ -22,14 +22,10 @@ web/src/
   components/   ui (buttons, stars), art (SVG stalls and sellers), start, round, reveal
   content/      levels, moods and the text on the reveal
   hooks/        round state, microphone, saved stars
-  lib/          server messages, connection, progress, formatting
+  lib/          server messages, connection, audio, progress, formatting
   mock/         the stand-in seller
 ```
 
-## Connect the real server
+## Connect the voice server
 
-1. In `web/src/lib/connection.ts`, return a connection that opens a WebSocket to `/ws/round`, sends the `ClientMessage` types and passes each `ServerMessage` to `onMessage`. Both are in `web/src/lib/protocol.ts`.
-2. Set `hasVoice` to `true`. Captions then start off and the "can't hear you" note disappears.
-3. Delete `web/src/mock/`.
-
-Streaming mic audio, playing the seller's voice and replaying the player's own recording still need to be added with the server.
+Copy `web/.env.example` to `web/.env.local`, set `NEXT_PUBLIC_ROUND_URL` to the server's address, such as `ws://localhost:8000/ws/round`, and restart. The messages are listed in `web/src/lib/protocol.ts`. Once the server works, delete `web/src/mock/` and `TypedLine.tsx`.
