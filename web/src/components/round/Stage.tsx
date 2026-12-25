@@ -5,9 +5,9 @@ import { PriceTag } from "@/components/ui/PriceTag";
 import type { Level } from "@/content/levels";
 import type { RoundState } from "@/hooks/useRound";
 
-/** The seller's side. Walking away makes the stall shrink into the dusk until someone breaks the silence. */
+/** The seller's side. When they let the player go, the stall shrinks into the dusk. */
 export function Stage({ level, state }: { level: Level; state: RoundState }) {
-  const away = state.phase === "walked_away" || state.phase === "choice";
+  const away = state.phase === "choice";
   const calledBack = state.sellerLine?.id === "callback" && state.phase === "seller_talking";
 
   return (
@@ -39,11 +39,6 @@ export function Stage({ level, state }: { level: Level; state: RoundState }) {
       </div>
       <div aria-hidden className="kerb h-3 shrink-0" />
 
-      {state.phase === "walked_away" && (
-        <p className="absolute inset-x-0 top-[24%] animate-breathe text-center font-sign text-5xl text-malai lg:text-7xl">
-          Stay quiet
-        </p>
-      )}
       {calledBack && (
         <p
           aria-hidden

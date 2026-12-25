@@ -1,20 +1,19 @@
-/** Price rules from ARCHITECTURE.md section 5, so the screens can be played before the server exists. */
+/** Price rules from ARCHITECTURE.md section 5. Only what the player says moves the price. Kept here so the screens can be played before the server exists. */
 import type { Mood } from "@/lib/protocol";
 
 export interface MoodRules {
   offer: number;
   reason: number;
   asks: number;
-  silence: number;
-  callbackMs: number;
+  walkAway: number;
 }
 
-export const FIRST_ROUND: MoodRules = { offer: 1.25, reason: 1.25, asks: 3, silence: 0.6, callbackMs: 2000 };
+export const FIRST_ROUND: MoodRules = { offer: 1.25, reason: 1.25, asks: 3, walkAway: 0.6 };
 
 export const RULES: Record<Mood, MoodRules> = {
-  cheerful: { offer: 1.25, reason: 1.25, asks: 3, silence: 0.5, callbackMs: 2500 },
-  hurried: { offer: 1, reason: 0.4, asks: 1, silence: 0.7, callbackMs: 2000 },
-  grumpy: { offer: 0.2, reason: 1, asks: 2, silence: 0.7, callbackMs: 4000 },
+  cheerful: { offer: 1.25, reason: 1.25, asks: 3, walkAway: 0.5 },
+  hurried: { offer: 1, reason: 0.4, asks: 1, walkAway: 0.7 },
+  grumpy: { offer: 0.2, reason: 1, asks: 2, walkAway: 0.7 },
 };
 
 const ASK_SHARE = [0.4, 0.25, 0.1];
@@ -26,8 +25,8 @@ export function priceAfterAsk(price: number, secret: number, asksSoFar: number, 
   return price - (price - secret) * ASK_SHARE[asksSoFar] * effect;
 }
 
-export function priceAfterSilence(price: number, secret: number, asked: boolean, rules: MoodRules) {
-  return price - (price - secret) * rules.silence * (asked ? 1 : 0.5);
+export function priceAfterWalkAway(price: number, secret: number, asked: boolean, rules: MoodRules) {
+  return price - (price - secret) * rules.walkAway * (asked ? 1 : 0.5);
 }
 
 export function starsFor(first: number, secret: number, final: number) {

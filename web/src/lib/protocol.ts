@@ -6,20 +6,19 @@ import type { LevelId } from "@/content/levels";
 
 export type Mood = "cheerful" | "hurried" | "grumpy";
 
-export type Phase = "seller_talking" | "waiting" | "player_talking" | "walked_away" | "choice";
+export type Phase = "seller_talking" | "waiting" | "player_talking" | "choice";
 
 export type KeyMomentKind =
-  | "silence_worked"
-  | "spoke_too_soon"
+  | "walk_away_worked"
   | "asked_too_much"
   | "overpaid"
-  | "settled_early"
+  | "never_walked_away"
   | "took_first_price"
   | "offended";
 
 export interface MomentStep {
-  who: "you" | "seller" | "silence";
-  text?: string;
+  who: "you" | "seller";
+  text: string;
   seconds: number;
 }
 
@@ -31,7 +30,6 @@ export interface Reveal {
   final_price: number | null;
   mood: Mood;
   stars: number;
-  long_pauses: number;
   key_moment: { kind: KeyMomentKind; steps: MomentStep[] };
 }
 

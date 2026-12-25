@@ -1,6 +1,6 @@
 import type { Mood } from "@/lib/protocol";
 
-type LineId = "discount" | "last_price" | "too_soon" | "insult" | "unclear" | "no_deal";
+type LineId = "discount" | "last_price" | "go_back" | "insult" | "unclear" | "no_deal";
 
 export const GREETINGS: Record<number, Record<Mood, string>> = {
   1: {
@@ -19,7 +19,7 @@ export const LINES: Record<Mood, Record<LineId, string>> = {
   cheerful: {
     discount: "अरे, आप भी ना! चलिए, {PRICE} दे दीजिए।",
     last_price: "बस जी, {PRICE} last price। इससे कम में मैं घर क्या ले जाऊँगा!",
-    too_soon: "हाँ हाँ, बताइए! {PRICE} में ले जाइए।",
+    go_back: "हाँ हाँ, बताइए! {PRICE} में ले जाइए।",
     insult: "इतने में तो हमें भी नहीं मिलता! ठीक दाम बोलिए।",
     unclear: "क्या बोले आप? कितने में लेंगे?",
     no_deal: "रहने दीजिए जी, इतने में नहीं हो पाएगा।",
@@ -27,7 +27,7 @@ export const LINES: Record<Mood, Record<LineId, string>> = {
   hurried: {
     discount: "ठीक है, {PRICE}। पैक करूँ?",
     last_price: "{PRICE}, last price। लेना है तो लीजिए।",
-    too_soon: "हाँ, {PRICE}। जल्दी।",
+    go_back: "हाँ, {PRICE}। जल्दी।",
     insult: "मज़ाक का टाइम नहीं है। सही दाम बोलिए।",
     unclear: "कितना? साफ़ बोलिए।",
     no_deal: "नहीं होगा। अगला!",
@@ -35,7 +35,7 @@ export const LINES: Record<Mood, Record<LineId, string>> = {
   grumpy: {
     discount: "दुकान का किराया भी देना होता है। {PRICE}, बस।",
     last_price: "कह दिया ना, {PRICE}। एक रुपया कम नहीं।",
-    too_soon: "फिर आ गए? {PRICE} ही लगेगा।",
+    go_back: "फिर आ गए? {PRICE} ही लगेगा।",
     insult: "इतने में धागा भी नहीं आता। ठीक दाम बोलिए।",
     unclear: "क्या? दाम बोलिए, दाम।",
     no_deal: "जाइए, कहीं और देख लीजिए।",

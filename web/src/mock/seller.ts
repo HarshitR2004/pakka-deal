@@ -15,7 +15,7 @@ import type {
   ServerMessage,
 } from "@/lib/protocol";
 import { CALLBACK, DEAL, GREETINGS, LINES, NUDGE, WALK_AWAY_LINE } from "./lines";
-import { FIRST_ROUND, priceAfterAsk, priceAfterSilence, readMove, RULES, starsFor, type Move } from "./rules";
+import { FIRST_ROUND, priceAfterAsk, priceAfterWalkAway, readMove, RULES, starsFor, type Move } from "./rules";
 
 const NUDGE_AFTER_MS = 6000;
 const REPLY_DELAY_MS = 700;
@@ -55,13 +55,10 @@ class MockRound {
   private phase: Phase = "seller_talking";
   private asks = 0;
   private insults = 0;
-  private longPauses = 0;
   private walked = false;
   private lastPrice = false;
   private nudged = false;
   private over = false;
-  private walkedAt = 0;
-  private walkLine = WALK_AWAY_LINE;
   private moment: Reveal["key_moment"] | null = null;
   private lastSellerLine = "";
 
@@ -93,21 +90,19 @@ class MockRound {
         return this.hear("Pakka!", { kind: "accept" });
       case "choice":
         if (message.pick === "leave") return this.end("left", null);
-        return this.speak("back", LINES[this.mood].too_soon);
+        return this.speak("back", LINES[this.mood].go_back);
     }
   }
 
   private hear(text: string, move: Move) {
     this.emit({ type: "heard", text });
-    if (this.phase === "walked_away") return this.breakSilence(text);
-    if (move.kind === "walk_away") return this.walkAway(text);
-
     this.enter("player_talking");
     this.later(() => this.answer(text, move), REPLY_DELAY_MS);
   }
 
-  private answer(text: string, move: Exclude<Move, { kind: "walk_away" }>) {
+  private answer(text: string, move: Move) {
     if (move.kind === "unclear") return this.speak("unclear", LINES[this.mood].unclear);
+    if (move.kind === "walk_away") return this.walkAway(text);
     if (move.kind === "accept") return this.deal(this.price);
 
     const { ask, amount } = move;
@@ -132,37 +127,20 @@ class MockRound {
     this.price = next;
     this.speak("discount", LINES[this.mood].discount, () => {
       if (this.firstEver && !this.walked) {
-        this.emit({ type: "hint", text: "Now say {SAY} and stay quiet", say: "Rehne do, bhaiya." });
+        this.emit({ type: "hint", text: "Now say {SAY}", say: "Rehne do, bhaiya." });
       }
     });
   }
 
+  /** Works once, and not after the last price. Then the seller lets the player go. */
   private walkAway(text: string) {
-    const willCallBack = !this.walked && !this.lastPrice;
+    if (this.walked || this.lastPrice) {
+      return this.speak("no_deal", LINES[this.mood].no_deal, () => this.enter("choice"));
+    }
     this.walked = true;
-    this.walkLine = text;
-    this.walkedAt = Date.now();
-    this.enter("walked_away");
-    this.later(() => (willCallBack ? this.callBack() : this.enter("choice")), this.rules.callbackMs);
-  }
-
-  private callBack() {
-    this.price = priceAfterSilence(this.price, this.secret, this.asks > 0, this.rules);
+    this.price = priceAfterWalkAway(this.price, this.secret, this.asks > 0, this.rules);
     this.speak("callback", CALLBACK);
-    this.remember("silence_worked", [
-      this.step("you", this.walkLine),
-      { who: "silence", seconds: this.rules.callbackMs / 1000 },
-      this.step("seller", this.lastSellerLine),
-    ]);
-  }
-
-  private breakSilence(text: string) {
-    this.remember("spoke_too_soon", [
-      this.step("you", this.walkLine),
-      { who: "silence", seconds: (Date.now() - this.walkedAt) / 1000 },
-      this.step("you", text),
-    ]);
-    this.speak("too_soon", LINES[this.mood].too_soon);
+    this.remember("walk_away_worked", [this.step("you", text), this.step("seller", this.lastSellerLine)]);
   }
 
   private takeOffence(text: string) {
@@ -179,7 +157,7 @@ class MockRound {
 
   private end(outcome: Reveal["outcome"], finalPrice: number | null) {
     this.over = true;
-    const fallback: KeyMomentKind = this.asks ? "settled_early" : "took_first_price";
+    const fallback: KeyMomentKind = this.asks ? "never_walked_away" : "took_first_price";
     this.emit({
       type: "round_ended",
       reveal: {
@@ -189,15 +167,14 @@ class MockRound {
         final_price: finalPrice === null ? null : Math.ceil(finalPrice),
         mood: this.mood,
         stars: finalPrice === null ? 0 : starsFor(this.level.firstPrice, this.secret, finalPrice),
-        long_pauses: this.longPauses,
         key_moment: this.moment ?? { kind: fallback, steps: [this.step("seller", this.lastSellerLine)] },
       },
     });
   }
 
-  /** Mistakes explain a round better than a silence that worked, so they replace it. */
+  /** Mistakes explain a round better than a walk-away that worked, so they replace it. */
   private remember(kind: KeyMomentKind, steps: MomentStep[]) {
-    if (!this.moment || this.moment.kind === "silence_worked") this.moment = { kind, steps };
+    if (!this.moment || this.moment.kind === "walk_away_worked") this.moment = { kind, steps };
   }
 
   private step(who: "you" | "seller", text: string): MomentStep {
@@ -212,13 +189,12 @@ class MockRound {
     this.later(() => {
       this.enter("waiting");
       then?.();
-      if (!this.over && !this.nudged) this.later(() => this.nudge(), NUDGE_AFTER_MS);
+      if (this.phase === "waiting" && !this.over && !this.nudged) this.later(() => this.nudge(), NUDGE_AFTER_MS);
     }, speakingMs(text));
   }
 
   private nudge() {
     this.nudged = true;
-    this.longPauses += 1;
     this.speak("nudge", NUDGE, () => {
       if (!this.firstEver) this.emit({ type: "hint", text: "You could say: {SAY}", say: "Thoda zyada hai, bhaiya." });
     });

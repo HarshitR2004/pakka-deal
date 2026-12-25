@@ -5,7 +5,6 @@ import { Stars } from "@/components/ui/Stars";
 import { LEVELS, type Level } from "@/content/levels";
 import { MOODS } from "@/content/reveal";
 import { useProgress } from "@/hooks/useProgress";
-import { rupees } from "@/lib/format";
 import { isOpen } from "@/lib/progress";
 import type { Reveal } from "@/lib/protocol";
 import { KeyMoment } from "./KeyMoment";
@@ -80,9 +79,6 @@ export function RevealScreen({ level, reveal, onRetry }: RevealScreenProps) {
               <p className="mt-2 text-lg font-semibold">{mood.tactic}</p>
             </div>
           </section>
-          {reveal.long_pauses > 0 && (
-            <p className="text-lg">You took a long pause before answering, and it cost you {rupees(0)}.</p>
-          )}
         </div>
       </main>
     </div>

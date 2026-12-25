@@ -4,40 +4,36 @@ export const MOODS: Record<Mood, { name: string; heard: string; tactic: string }
   cheerful: {
     name: "Cheerful",
     heard: "Jokes and a relaxed pace",
-    tactic: "Keep talking: an offer, then a reason, then silence.",
+    tactic: "Keep talking: an offer, then a reason, then walk away.",
   },
   hurried: {
     name: "Hurried",
     heard: "Fast, short lines",
-    tactic: "Make one clear offer, then go silent. Asking twice ends the discounts.",
+    tactic: "Make one clear offer, then walk away. Asking twice ends the discounts.",
   },
   grumpy: {
     name: "Grumpy",
     heard: "Blunt words and complaints",
-    tactic: "Give a reason before you name a price, then go silent.",
+    tactic: "Give a reason before you name a price, then walk away.",
   },
 };
 
 export const KEY_MOMENTS: Record<KeyMomentKind, { title: string; reason: string }> = {
-  silence_worked: {
-    title: "Your silence worked",
-    reason: "You walked away and stayed quiet, so the seller called you back with a lower price.",
-  },
-  spoke_too_soon: {
-    title: "You spoke too soon",
-    reason: "The seller was about to call you back. Speaking first told them you still wanted it.",
+  walk_away_worked: {
+    title: "Walking away worked",
+    reason: "You showed you could live without it, so the seller called you back with a lower price.",
   },
   asked_too_much: {
     title: "You asked once too often",
-    reason: "The seller ran out of patience and fixed the last price. After that, silence stops working.",
+    reason: "The seller ran out of patience and fixed the last price. After that, walking away doesn't help.",
   },
   overpaid: {
     title: "You offered more than you had to",
     reason: "The seller was ready to go lower than your offer, so they took it at once.",
   },
-  settled_early: {
-    title: "You stopped before the silence",
-    reason: "The price was still moving. Walking away and staying quiet would have brought it down again.",
+  never_walked_away: {
+    title: "You never walked away",
+    reason: "The price was still moving. Saying “rehne do” would have brought it down again.",
   },
   took_first_price: {
     title: "You took the first price",

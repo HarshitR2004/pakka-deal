@@ -5,8 +5,7 @@ const STATUS: Record<RoundState["phase"], string> = {
   seller_talking: "The seller is talking",
   waiting: "Your turn",
   player_talking: "The seller is thinking it over",
-  walked_away: "Wait for it…",
-  choice: "No callback this time",
+  choice: "The seller let you go",
 };
 
 interface ConversationProps {
@@ -41,9 +40,7 @@ export function Conversation({ state, captions, onToggleCaptions }: Conversation
         )}
         {captions
           ? sellerLine &&
-            phase !== "player_talking" &&
-            phase !== "walked_away" &&
-            phase !== "choice" && (
+            phase !== "player_talking" && (
               <p
                 key={`${sellerLine.id}-${sellerLine.text}`}
                 lang="hi"

@@ -34,7 +34,6 @@ export function TalkBar({ state, send }: TalkBarProps) {
   }
 
   const [before, after] = hint?.text.split("{SAY}") ?? [];
-  const away = phase === "walked_away";
   return (
     <div className="flex flex-col gap-4">
       {hint && (
@@ -54,14 +53,14 @@ export function TalkBar({ state, send }: TalkBarProps) {
           autoComplete="off"
           maxLength={160}
           aria-label="Type what you want to say"
-          placeholder={away ? "Shh…" : "Bhaiya, thoda kam karo…"}
+          placeholder="Bhaiya, thoda kam karo…"
           className="min-h-12 min-w-0 flex-1 rounded-lg bg-malai px-4 pt-1 text-lg text-neel placeholder:text-neel/65"
         />
         <Button type="submit" tone="haldi">
           Say it
         </Button>
       </form>
-      <div className={`grid grid-cols-2 gap-3 transition-opacity ${away ? "pointer-events-none opacity-0" : ""}`} inert={away}>
+      <div className="grid grid-cols-2 gap-3">
         <Button tone="mor" onClick={() => send({ type: "walk_away_tapped" })}>
           Walk away
         </Button>

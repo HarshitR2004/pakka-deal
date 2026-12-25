@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/Button";
 import { KEY_MOMENTS } from "@/content/reveal";
 import type { MomentStep, Reveal } from "@/lib/protocol";
 
-/** Plays the deciding moment back in real time. The player's recording can be attached to the same steps later. */
+/** Plays the deciding moment back. The player's recording can be attached to the same steps later. */
 export function KeyMoment({ moment }: { moment: Reveal["key_moment"] }) {
   const { title, reason } = KEY_MOMENTS[moment.kind];
   const [playing, setPlaying] = useState<number | null>(null);
@@ -27,7 +27,7 @@ export function KeyMoment({ moment }: { moment: Reveal["key_moment"] }) {
             key={i}
             className={`transition-opacity duration-300 ${playing === null || playing === i ? "" : "opacity-30"}`}
           >
-            <Step step={step} active={playing === i} />
+            <Step step={step} />
           </li>
         ))}
       </ol>
@@ -38,20 +38,7 @@ export function KeyMoment({ moment }: { moment: Reveal["key_moment"] }) {
   );
 }
 
-function Step({ step, active }: { step: MomentStep; active: boolean }) {
-  if (step.who === "silence") {
-    return (
-      <div className="flex items-center gap-3">
-        <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-malai/25">
-          <span
-            className={`block h-full origin-left bg-haldi transition-transform ease-linear ${active ? "scale-x-100" : "scale-x-0"}`}
-            style={{ transitionDuration: active ? `${step.seconds}s` : "0s" }}
-          />
-        </span>
-        <span className="font-semibold text-haldi">{step.seconds.toFixed(1)} s of silence</span>
-      </div>
-    );
-  }
+function Step({ step }: { step: MomentStep }) {
   const you = step.who === "you";
   return (
     <p

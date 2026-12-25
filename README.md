@@ -1,6 +1,6 @@
 # Pakka Deal
 
-A voice game where shy people practise bargaining with Indian sellers, and learn that staying quiet can win a better price.
+A voice game where shy people practise bargaining with Indian sellers, and learn which words win a better price.
 
 This repo holds the web app only for now. The Python server is not built yet, so a stand-in seller in the browser plays the other side: you type or tap your lines, and the seller answers in captions.
 

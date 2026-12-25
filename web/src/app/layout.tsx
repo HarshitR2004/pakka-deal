@@ -7,7 +7,7 @@ const anek = Anek_Devanagari({ variable: "--font-anek", subsets: ["latin", "deva
 
 export const metadata: Metadata = {
   title: { default: "Pakka Deal", template: "%s | Pakka Deal" },
-  description: "Practise bargaining out loud with Indian sellers, and learn when staying quiet wins a better price.",
+  description: "Practise bargaining out loud with Indian sellers, and learn which words win a better price.",
 };
 
 export const viewport: Viewport = { themeColor: "#ffc01e" };

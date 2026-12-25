@@ -10,10 +10,10 @@ export default function StartPage() {
       <header className="mx-auto w-full max-w-6xl px-6 pt-4 pb-10 text-center">
         <Wordmark />
         <h1 className="mt-6 font-sign text-[2.6rem] leading-[1.05] sm:text-6xl lg:text-7xl">
-          <span className="block">Say your price.</span> <span className="block">Then stay quiet.</span>
+          <span className="block">Say your price.</span> <span className="block">Make it pakka.</span>
         </h1>
         <p className="mx-auto mt-4 max-w-xl text-xl text-pretty">
-          Practise bargaining out loud with Indian sellers, and learn when silence wins you a better price.
+          Practise bargaining out loud with Indian sellers, and learn which words win you a better price.
         </p>
       </header>
       <main>
