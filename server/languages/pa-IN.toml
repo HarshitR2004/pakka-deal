@@ -1,0 +1,191 @@
+# Not checked by a native speaker.
+name = "Punjabi"
+letters = "\u0A00-\u0A7F"
+write = "Write spoken Punjabi in Gurmukhi script, the way people talk in a Ludhiana or Amritsar market, never bookish Punjabi. English words that Punjabi speakers really use stay in Latin letters."
+speech = "Everyday spoken Punjabi with a few English words. Always polite to the customer, with ਤੁਸੀਂ forms. Every sentence is complete."
+not_when_holding = "\"ਠੀਕ ਹੈ\", \"ਚਲੋ\" or \"ok\""
+actor_can_hold = false
+nudge = "ਦੱਸੋ ਜੀ?"
+# The short way to walk away, shown to the player.
+leave = "ਨਹੀਂ ਭਾਜੀ, ਰਹਿਣ ਦਿਓ।"
+leaving = ["ਰਹਿਣ ਦਿਓ", "ਰਹਿਣ ਦਿਓ ਜੀ", "ਨਹੀਂ ਚਾਹੀਦਾ", "ਮੈਨੂੰ ਨਹੀਂ ਚਾਹੀਦਾ", "ਛੱਡੋ", "leave it"]
+
+polite = "ਭਾਜੀ ਪਾਜੀ ਪਾ ਵੀਰ ਵੀਰੇ ਜੀ ਸਰ ਪਲੀਜ਼ ਪਲੀਜ please paaji bhaji sir ਓਕੇ"
+price_words = "ਰੁਪਏ ਰੁਪਏਆਂ ਰੁਪਈਏ ਰੁਪਿਆਂ ਰੁਪਏ ਵਿੱਚ ਵਿਚ ਚ ਦਾ ਦੇ ਦਿਓ ਦਓ ਦੇਵਾਂਗਾ ਦੇਵਾਂਗੀ ਦਿਆਂਗਾ ਦਿਆਂਗੀ ਚੱਲੋ ਚਲੋ ਲਓ rs rupees"
+no = "ਨਹੀਂ ਨਹੀ ਨਾ ਨਾਂ"
+noises = "ਹਾਂ ਹੂੰ ਅੱਛਾ ਓ ਆ"
+
+giving_in = "ਠੀਕ ਚੱਲੋ ਚਲੋ ਓਕੇ ਅੱਛਾ"
+asks_for_yes = ["ਪੈਕ ਕਰ ਦਿਆਂ", "ਪੈਕ ਕਰਾਂ", "pack ਕਰਾਂ", "pack ਕਰ ਦਿਆਂ", "ਤੋਲ ਦਿਆਂ", "ਲਓਗੇ", "ਲੈਣਾ ਹੈ ਜਾਂ", "ਚੱਲੀਏ", "ਠੀਕ ਹੈ ਨਾ", "ਚਾਹੀਦਾ ਹੈ"]
+blocked = "ਪਾਗਲ ਕਮਲਾ ਕਮਲੇ ਖੋਤਾ ਖੋਤੇ ਅਕਲ ਦਿਮਾਗ ਕੰਜੂਸ ਕੁੱਤ ਮੰਗਤ ਉੱਲੂ ਮੂਰਖ ਸਾਲਾ ਸਾਲੇ ਮਾਮਾ ਮਾਮੇ ਮਾਮੀ ਚਾਚਾ ਚਾਚੇ ਚਾਚੀ ਤਾਇਆ ਤਾਈ ਫੁੱਫੜ ਭੂਆ ਮਾਸੀ ਮਾਸੜ ਪੁੱਤ ਧੀਏ ਬਾਪੂ ਬੇਬੇ ਜੀਜਾ ਸੋਹਣਿਆ ਸੋਹਣਿਓ"
+number_words = "ਦੋ ਤਿੰਨ ਚਾਰ ਪੰਜ ਛੇ ਸੱਤ ਅੱਠ ਨੌਂ ਨੌ ਦਸ ਸੌ ਵੀਹ ਪੱਚੀ ਤੀਹ ਚਾਲੀ ਸੱਠ ਸੱਤਰ ਅੱਸੀ ਨੱਬੇ ਲੱਖ ਡੇਢ ਢਾਈ"
+number_starts = "ਹਜ਼ਾਰ ਹਜਾਰ ਪੰਜਾਹ"
+
+judge_examples = [
+  { say = "550 ਵਿੱਚ ਕਰ ਦਿਓਗੇ?", move = "offer", amount = 550 },
+  { say = "ਪੈਸੇ ਘੱਟ ਨੇ, 650 ਵਿੱਚ ਦੇ ਦਿਓ", move = "both", amount = 650, strength = 2, reason_type = "budget" },
+  { say = "ਭਾਜੀ, please 600 ਰੁਪਏ ਵਿੱਚ ਦੇ ਦਿਓ", move = "offer", amount = 600 },
+  { say = "ਰੇਟ ਥੋੜ੍ਹਾ ਘਟਾ ਦਿਓ ਭਾਜੀ", move = "reason", strength = 1, reason_type = "other" },
+  { say = "ਨਾਲ ਦੀ ਦੁਕਾਨ ਤੇ ਇਹੀ 750 ਦਾ ਮਿਲ ਰਿਹਾ", move = "reason", strength = 3, reason_type = "cheaper_elsewhere" },
+  { say = "ਰਹਿਣ ਦਿਓ, ਮੈਂ ਕਿਤੇ ਹੋਰ ਦੇਖ ਲਵਾਂਗਾ", move = "walk_away" },
+  { say = "ਠੀਕ ਹੈ, ਦੇ ਦਿਓ", move = "accept" },
+  { say = "ਥੋੜ੍ਹਾ ਜਿਹਾ ਵੀ ਘੱਟ ਹੋਣ ਦਾ ਕੋਈ chance ਹੈ?", move = "reason", strength = 1, reason_type = "other", hesitant = true },
+  { say = "ਥੋੜ੍ਹਾ ਹੋਰ ਸਸਤਾ ਹੁੰਦਾ ਤਾਂ ਚੰਗਾ ਸੀ, ਪਰ ਕੋਈ ਗੱਲ ਨਹੀਂ", move = "reason", strength = 1, reason_type = "other", hesitant = true },
+  { say = "600 ਵਿੱਚ ਮਿਲ ਜਾਂਦਾ ਤਾਂ ਚੰਗਾ ਸੀ, ਨਹੀਂ ਤਾਂ ਕੋਈ ਗੱਲ ਨਹੀਂ", move = "offer", amount = 600, hesitant = true },
+]
+
+[shop]
+keyterms = ["last price"]
+hint = "ਰੇਟ ਥੋੜ੍ਹਾ ਜ਼ਿਆਦਾ ਹੈ, ਭਾਜੀ।"
+firm_ask = "ਭਾਜੀ, {PRICE} ਰੁਪਏ ਵਿੱਚ ਦੇ ਦਿਓ।"
+firm_request = "ਭਾਜੀ, ਰੇਟ ਥੋੜ੍ਹਾ ਘੱਟ ਕਰੋ।"
+fallback_price = "ਰੇਟ ਸਾਹਮਣੇ ਲਿਖਿਆ ਹੈ, ਦੇਖ ਲਓ।"
+
+[shop.any]
+call_back = "ਸੁਣੋ ਤਾਂ ਜੀ! {PRICE} ਰੁਪਏ ਵਿੱਚ ਲੈ ਜਾਓ।"
+
+[shop.cheerful]
+examples = [
+  "ਤੁਸੀਂ ਤਾਂ ਪੂਰੀ ਤਿਆਰੀ ਨਾਲ ਆਏ ਹੋ! ਚਲੋ, {PRICE} ਰੁਪਏ ਦੇ ਦਿਓ।",
+  "ਤੁਹਾਡੇ ਨਾਲ ਭਾਅ ਵਿੱਚ ਜਿੱਤਿਆ ਨਹੀਂ ਜਾਂਦਾ! {PRICE} ਰੁਪਏ, ਬੱਸ।",
+  "ਤੁਹਾਡੇ ਨਾਲ ਕਾਹਦਾ ਝਗੜਾ! {PRICE} ਰੁਪਏ ਵਿੱਚ ਲੈ ਜਾਓ।",
+]
+lower = "ਓ ਜੀ, ਤੁਸੀਂ ਵੀ ਕਮਾਲ ਹੋ! ਠੀਕ ਹੈ, {PRICE} ਰੁਪਏ ਦੇ ਦਿਓ।"
+hold = "ਇਹ ਤਾਂ ਤੁਸੀਂ ਪਹਿਲਾਂ ਹੀ ਕਿਹਾ ਸੀ! ਰੇਟ {PRICE} ਰੁਪਏ ਹੀ ਹੈ।"
+firm = "ਪਰ ਮਾਲ ਕਿੰਨਾ ਵਧੀਆ ਹੈ! ਰੇਟ {PRICE} ਰੁਪਏ ਹੀ ਹੈ।"
+last_price = "{PRICE} ਰੁਪਏ last price। ਇਸ ਤੋਂ ਘੱਟ ਦਿੱਤਾ ਤਾਂ ਮੈਨੂੰ ਕੀ ਬਚੂ!"
+warn = "ਉਸ ਰੇਟ ਤੇ ਤਾਂ ਮੈਨੂੰ ਵੀ ਨਹੀਂ ਮਿਲਦਾ! ਕੋਈ ਸਹੀ ਰੇਟ ਦੱਸੋ।"
+send_off = "ਰਹਿਣ ਦਿਓ ਜੀ, ਉਸ ਰੇਟ ਤੇ ਮੈਥੋਂ ਨਹੀਂ ਹੋਣਾ।"
+accept = "ਠੀਕ ਹੈ ਜੀ! {PRICE} ਰੁਪਏ ਵਿੱਚ ਇਹ ਤੁਹਾਡੀ।"
+your_call = "ਰੇਟ {PRICE} ਰੁਪਏ ਹੈ ਜੀ। ਅੱਗੇ ਤੁਹਾਡੀ ਮਰਜ਼ੀ!"
+agree = "ਠੀਕ ਹੈ, {PRICE} ਰੁਪਏ ਮੈਨੂੰ ਮਨਜ਼ੂਰ! ਅੱਗੇ ਤੁਹਾਡੀ ਮਰਜ਼ੀ।"
+chat = "ਹਾ ਹਾ, ਗੱਲਾਂ ਤਾਂ ਚੱਲਦੀਆਂ ਰਹਿਣਗੀਆਂ! ਰੇਟ {PRICE} ਰੁਪਏ ਹੈ, ਦੱਸੋ।"
+ask_again = "ਕੀ ਕਿਹਾ ਜੀ? ਕਿੰਨੇ ਵਿੱਚ ਮੰਗਦੇ ਹੋ?"
+let_go = "ਠੀਕ ਹੈ ਜੀ, ਜਿਵੇਂ ਤੁਹਾਡੀ ਮਰਜ਼ੀ।"
+go_back = "ਹਾਂ ਜੀ, ਦੱਸੋ! {PRICE} ਰੁਪਏ ਵਿੱਚ ਲੈ ਜਾਓ।"
+
+[shop.hurried]
+examples = [
+  "{PRICE} ਰੁਪਏ, ਛੇਤੀ ਦੱਸੋ।",
+  "ਚਲੋ, {PRICE} ਰੁਪਏ। ਹੋਰ customer ਖੜ੍ਹੇ ਨੇ।",
+  "ਆਹ ਲਓ, {PRICE} ਰੁਪਏ ਵਿੱਚ ਲੈ ਜਾਓ। ਛੇਤੀ।",
+]
+lower = "ਠੀਕ ਹੈ, {PRICE} ਰੁਪਏ। ਫਟਾਫਟ ਦੇਖ ਲਓ।"
+hold = "ਸੁਣ ਲਿਆ। {PRICE} ਰੁਪਏ, ਛੇਤੀ ਦੱਸੋ।"
+firm = "ਰੇਟ {PRICE} ਰੁਪਏ ਹੀ ਹੈ। ਛੇਤੀ ਦੱਸੋ।"
+last_price = "{PRICE} ਰੁਪਏ, last price। ਤੁਹਾਡੀ ਮਰਜ਼ੀ।"
+warn = "ਮਜ਼ਾਕ ਦਾ ਟਾਈਮ ਨਹੀਂ। ਸਹੀ ਰੇਟ ਦੱਸੋ।"
+send_off = "ਨਹੀਂ ਹੋਣਾ। ਅਗਲੇ ਆ ਜਾਓ!"
+accept = "ਠੀਕ ਹੈ। {PRICE} ਰੁਪਏ ਦਿਓ।"
+your_call = "{PRICE} ਰੁਪਏ। ਤੁਸੀਂ ਆਪ ਸੋਚ ਲਓ।"
+agree = "ਠੀਕ ਹੈ, {PRICE} ਰੁਪਏ। ਤੁਸੀਂ ਸੋਚ ਲਓ।"
+chat = "ਗੱਲਾਂ ਦਾ ਟਾਈਮ ਨਹੀਂ। {PRICE} ਰੁਪਏ, ਦੇਖੋ।"
+ask_again = "ਕਿੰਨੇ? ਸਾਫ਼ ਦੱਸੋ।"
+let_go = "ਠੀਕ ਹੈ। ਅਗਲੇ ਆ ਜਾਓ!"
+go_back = "ਹਾਂ ਜੀ, {PRICE} ਰੁਪਏ। ਛੇਤੀ।"
+
+[shop.grumpy]
+examples = [
+  "ਦੁਕਾਨ ਦਾ ਕਿਰਾਇਆ ਕੌਣ ਦੇਊ? {PRICE} ਰੁਪਏ, ਬੱਸ।",
+  "ਸਵੇਰ ਦਾ ਇਹੀ ਸੁਣ ਰਿਹਾ ਹਾਂ। ਚਲੋ, {PRICE} ਰੁਪਏ।",
+  "ਅਸੀਂ ਵੀ ਕਮਾਉਣਾ ਹੈ ਜੀ। {PRICE} ਰੁਪਏ ਦਿਓ।",
+]
+lower = "ਦੁਕਾਨ ਦਾ ਕਿਰਾਇਆ ਵੀ ਦੇਣਾ ਹੁੰਦਾ। {PRICE} ਰੁਪਏ, ਬੱਸ।"
+hold = "ਇੱਕੋ ਗੱਲ ਕਿੰਨੀ ਵਾਰ ਕਹੋਗੇ? {PRICE} ਰੁਪਏ।"
+firm = "{PRICE} ਰੁਪਏ ਹੀ। ਦੁਕਾਨ ਦਾ ਕਿਰਾਇਆ ਵੀ ਹੈ।"
+last_price = "ਕਹਿ ਤਾਂ ਦਿੱਤਾ, {PRICE} ਰੁਪਏ। ਇੱਕ ਰੁਪਈਆ ਵੀ ਘੱਟ ਨਹੀਂ।"
+warn = "ਉਸ ਰੇਟ ਤੇ ਤਾਂ ਧਾਗਾ ਵੀ ਨਹੀਂ ਆਉਂਦਾ। ਸਹੀ ਰੇਟ ਦੱਸੋ।"
+send_off = "ਜਾਓ ਜੀ, ਕਿਤੇ ਹੋਰ ਦੇਖ ਲਓ।"
+accept = "ਠੀਕ ਹੈ, {PRICE} ਰੁਪਏ। ਲੈ ਜਾਓ।"
+your_call = "{PRICE} ਰੁਪਏ ਕਹਿ ਦਿੱਤੇ। ਲੈਣਾ ਨਾ ਲੈਣਾ ਤੁਹਾਡੀ ਮਰਜ਼ੀ।"
+agree = "ਠੀਕ ਹੈ, {PRICE} ਰੁਪਏ ਹੀ ਸਹੀ। ਹੁਣ ਤੁਸੀਂ ਦੇਖੋ।"
+chat = "ਗੱਲਾਂ ਛੱਡੋ। ਰੇਟ {PRICE} ਰੁਪਏ ਹੈ।"
+ask_again = "ਕੀ? ਰੇਟ ਦੱਸੋ, ਰੇਟ।"
+let_go = "ਜਾਓ ਜੀ, ਜਿਵੇਂ ਤੁਹਾਡੀ ਮਰਜ਼ੀ।"
+go_back = "ਫੇਰ ਆ ਗਏ? {PRICE} ਰੁਪਏ ਹੀ।"
+
+[auto]
+keyterms = ["last price", "meter", "station"]
+hint = "200 ਰੁਪਏ ਵਿੱਚ ਚੱਲੋਗੇ, ਭਾਜੀ?"
+firm_ask = "ਭਾਜੀ, {PRICE} ਰੁਪਏ ਵਿੱਚ ਚੱਲੋ।"
+firm_request = "ਭਾਜੀ, ਕਿਰਾਇਆ ਥੋੜ੍ਹਾ ਘੱਟ ਕਰੋ।"
+fallback_price = "ਕਿਰਾਇਆ ਸਾਹਮਣੇ ਲਿਖਿਆ ਹੈ, ਦੇਖ ਲਓ।"
+
+[auto.any]
+call_back = "ਸੁਣੋ ਤਾਂ ਜੀ! {PRICE} ਰੁਪਏ ਵਿੱਚ ਬੈਠ ਜਾਓ।"
+
+[auto.hurried]
+examples = [
+  "{PRICE} ਰੁਪਏ। ਛੇਤੀ ਬੈਠੋ।",
+  "ਚਲੋ, {PRICE} ਰੁਪਏ। ਦੇਰ ਹੋ ਰਹੀ ਹੈ।",
+  "{PRICE} ਰੁਪਏ ਵਿੱਚ ਚੱਲਾਂਗਾ। ਦੇਰ ਨਾ ਕਰੋ।",
+]
+greeting = "ਸਟੇਸ਼ਨ? {PRICE} ਰੁਪਏ ਲੱਗਣਗੇ। ਛੇਤੀ ਦੱਸੋ।"
+lower = "ਠੀਕ ਹੈ, {PRICE} ਰੁਪਏ। ਛੇਤੀ ਬੈਠੋ।"
+hold = "ਸੁਣ ਲਿਆ। {PRICE} ਰੁਪਏ, ਛੇਤੀ ਦੱਸੋ।"
+firm = "{PRICE} ਰੁਪਏ ਹੀ ਲੱਗਣਗੇ। ਛੇਤੀ ਦੱਸੋ।"
+last_price = "{PRICE} ਰੁਪਏ, last price। ਜਾਣਾ ਹੈ ਤਾਂ ਬੈਠੋ।"
+warn = "ਐਨੇ ਵਿੱਚ ਨਹੀਂ ਜਾਂਦਾ। ਸਹੀ ਕਿਰਾਇਆ ਦੱਸੋ।"
+send_off = "ਮੈਂ ਨਹੀਂ ਜਾਣਾ। ਹੋਰ ਆਟੋ ਦੇਖ ਲਓ।"
+accept = "ਠੀਕ ਹੈ, {PRICE} ਰੁਪਏ। ਬੈਠੋ।"
+your_call = "{PRICE} ਰੁਪਏ ਲੱਗਣਗੇ। ਤੁਸੀਂ ਆਪ ਸੋਚ ਲਓ।"
+agree = "ਠੀਕ ਹੈ, {PRICE} ਵਿੱਚ ਚੱਲਾਂਗਾ। ਤੁਸੀਂ ਸੋਚ ਲਓ।"
+chat = "ਰਾਹ ਵਿੱਚ ਗੱਲ ਕਰਾਂਗੇ। {PRICE} ਰੁਪਏ ਲੱਗਣਗੇ।"
+ask_again = "ਕੀ? ਇੱਕ ਗੱਲ ਸਾਫ਼ ਦੱਸੋ।"
+let_go = "ਨਹੀਂ ਹੋਣਾ। ਹੋਰ ਆਟੋ ਦੇਖ ਲਓ।"
+go_back = "ਹਾਂ ਜੀ, {PRICE} ਰੁਪਏ। ਬੈਠੋ, ਛੇਤੀ।"
+
+[auto.grumpy]
+examples = [
+  "ਟ੍ਰੈਫਿਕ ਦੇਖਿਆ ਹੈ ਤੁਸੀਂ... {PRICE} ਰੁਪਏ ਲੱਗਣਗੇ।",
+  "ਐਨੇ ਟ੍ਰੈਫਿਕ ਵਿੱਚ... ਚਲੋ, {PRICE} ਰੁਪਏ ਦੇ ਦਿਓ।",
+  "ਸਵੇਰ ਦਾ ਇਹੀ ਚੱਲ ਰਿਹਾ... ਠੀਕ ਹੈ, ਮੰਨ ਲਿਆ, {PRICE} ਰੁਪਏ।",
+  "ਗੈਸ ਦਾ ਰੇਟ ਪਤਾ ਹੈ... ਠੀਕ ਹੈ, {PRICE} ਰੁਪਏ।",
+]
+greeting = "ਸਟੇਸ਼ਨ... {PRICE} ਰੁਪਏ ਲੱਗਣਗੇ। ਟ੍ਰੈਫਿਕ ਦੇਖਿਆ ਹੈ ਤੁਸੀਂ।"
+lower = "ਗੈਸ ਦੇ ਰੇਟ ਵੀ ਦੇਖੋ... ਠੀਕ ਹੈ, {PRICE} ਰੁਪਏ।"
+hold = "ਇੱਕੋ ਗੱਲ ਕਿੰਨੀ ਵਾਰ ਕਹੋਗੇ... {PRICE} ਰੁਪਏ ਲੱਗਣਗੇ।"
+firm = "{PRICE} ਰੁਪਏ ਹੀ... ਗੈਸ ਦਾ ਰੇਟ ਤੁਹਾਨੂੰ ਪਤਾ ਹੈ।"
+last_price = "ਕਹਿ ਤਾਂ ਦਿੱਤਾ, {PRICE} ਰੁਪਏ। ਇੱਕ ਰੁਪਈਆ ਵੀ ਘੱਟ ਨਹੀਂ।"
+warn = "ਐਨੇ ਦੀ ਤਾਂ ਗੈਸ ਵੀ ਨਹੀਂ ਆਉਂਦੀ। ਸਹੀ ਕਿਰਾਇਆ ਦੱਸੋ।"
+send_off = "ਜਾਓ ਜੀ, ਹੋਰ ਆਟੋ ਦੇਖ ਲਓ।"
+accept = "ਠੀਕ ਹੈ, {PRICE} ਰੁਪਏ। ਬੈਠੋ।"
+your_call = "{PRICE} ਰੁਪਏ ਲੱਗਣਗੇ... ਜਾਣਾ ਨਾ ਜਾਣਾ ਤੁਹਾਡੀ ਮਰਜ਼ੀ।"
+agree = "ਠੀਕ ਹੈ... {PRICE} ਰੁਪਏ ਵਿੱਚ ਚੱਲਾਂਗਾ। ਹੁਣ ਤੁਸੀਂ ਦੇਖੋ।"
+chat = "ਗੱਲਾਂ ਛੱਡੋ... {PRICE} ਰੁਪਏ ਲੱਗਣਗੇ।"
+ask_again = "ਕੀ... ਕਿਰਾਇਆ ਕਿੰਨਾ ਦਿਓਗੇ, ਉਹ ਦੱਸੋ।"
+let_go = "ਇਸ ਤੋਂ ਘੱਟ ਨਹੀਂ ਜਾਣਾ। ਜਿਵੇਂ ਤੁਹਾਡੀ ਮਰਜ਼ੀ।"
+go_back = "ਫੇਰ ਆ ਗਏ... {PRICE} ਰੁਪਏ ਹੀ।"
+
+[sellers.sabzi_seller]
+speaker = "anand_pa_conversation"
+offer_hint = "ਭਾਜੀ, 40 ਰੁਪਏ ਵਿੱਚ ਦੇ ਦਿਓ।"
+fact_words = ["", "ਲਾਲ"]
+fallback_accept = "ਠੀਕ ਹੈ ਜੀ! ਇਹ ਤੁਹਾਡੇ।"
+
+[sellers.sabzi_seller.cheerful]
+greeting = "ਆਓ ਜੀ ਆਓ! ਟਮਾਟਰ ਦੇਖੋ, ਕਿੰਨੇ ਲਾਲ ਨੇ! {PRICE} ਰੁਪਏ ਕਿਲੋ।"
+firm = "ਪਰ ਟਮਾਟਰ ਕਿੰਨੇ ਲਾਲ ਨੇ! ਰੇਟ {PRICE} ਰੁਪਏ ਹੀ ਹੈ।"
+accept = "ਠੀਕ ਹੈ ਜੀ! {PRICE} ਰੁਪਏ ਵਿੱਚ ਇਹ ਤੁਹਾਡੇ।"
+
+[sellers.sabzi_seller.hurried]
+greeting = "ਦੱਸੋ ਜੀ, ਟਮਾਟਰ {PRICE} ਰੁਪਏ ਕਿਲੋ। ਛੇਤੀ ਦੱਸੋ।"
+
+[sellers.jacket_seller]
+speaker = "jaspal_pa_banking"
+fact_words = ["", "ਕਿਰਾਇਆ ਕਿਰਾਏ rent", "customer ਗਾਹਕ ਕਸਟਮਰ"]
+fallback_accept = "ਠੀਕ ਹੈ ਜੀ! ਇਹ ਤੁਹਾਡੀ।"
+
+[sellers.jacket_seller.cheerful]
+greeting = "ਆਓ ਜੀ ਆਓ! ਇਹ jacket ਤੁਹਾਨੂੰ ਬਹੁਤ ਜਚੂ। ਸਿਰਫ਼ {PRICE} ਰੁਪਏ।"
+
+[sellers.jacket_seller.hurried]
+greeting = "Jacket {PRICE} ਰੁਪਏ ਦੀ। ਛੇਤੀ ਦੱਸੋ, ਹੋਰ customer ਖੜ੍ਹੇ ਨੇ।"
+
+[sellers.jacket_seller.grumpy]
+greeting = "{PRICE} ਰੁਪਏ। ਸਵੇਰ ਦੇ ਸਾਰੇ ਬੱਸ ਰੇਟ ਹੀ ਪੁੱਛ ਰਹੇ ਨੇ।"
+
+[sellers.auto_driver]
+speaker = "anand_pa_customer"
+fact_words = ["station ਸਟੇਸ਼ਨ", "ready ਤਿਆਰ", "traffic ਟ੍ਰੈਫਿਕ ਟਰੈਫਿਕ", "gas ਗੈਸ"]
+fallback_accept = "ਠੀਕ ਹੈ, ਬੈਠੋ।"

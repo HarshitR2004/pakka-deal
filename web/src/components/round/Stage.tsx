@@ -4,15 +4,18 @@ import { Toran } from "@/components/art/Toran";
 import { PriceTag } from "@/components/ui/PriceTag";
 import type { Level } from "@/content/levels";
 import type { RoundState } from "@/hooks/useRound";
+import { useText } from "@/hooks/useText";
 
 /** The seller's side. When they let the player go, the stall shrinks into the dusk. */
 export function Stage({ level, state }: { level: Level; state: RoundState }) {
+  const text = useText();
+  const { title, item } = text.sellers[level.seller];
   const away = state.phase === "choice";
   const calledBack = state.sellerLine?.id === "callback" && state.phase === "seller_talking";
 
   return (
     <section
-      aria-label={`${level.title}'s stall`}
+      aria-label={title}
       className={`relative flex flex-col overflow-hidden transition-colors duration-1000 ${away ? "bg-[#0e0833]" : "bg-haldi"}`}
     >
       <Toran className={`transition-opacity duration-1000 ${away ? "opacity-25" : ""}`} />
@@ -21,9 +24,9 @@ export function Stage({ level, state }: { level: Level; state: RoundState }) {
           href="/"
           className={`rounded font-semibold underline underline-offset-4 ${away ? "text-malai" : "text-neel"}`}
         >
-          Leave stall
+          {text.leaveStall}
         </Link>
-        <p className={`text-right leading-snug font-semibold ${away ? "text-malai" : "text-neel"}`}>{level.item}</p>
+        <p className={`text-right leading-snug font-semibold ${away ? "text-malai" : "text-neel"}`}>{item}</p>
       </div>
 
       <div className="flex flex-1 items-end justify-center px-6 pt-10">
@@ -44,7 +47,9 @@ export function Stage({ level, state }: { level: Level; state: RoundState }) {
           aria-hidden
           className="painted absolute inset-x-0 top-[22%] animate-pop lg:top-[11%] text-center text-5xl text-haldi [--shade:var(--color-sindoor)] lg:text-8xl"
         >
-          <span className="inline-block -rotate-3 rounded-2xl bg-neel px-6 pt-3 pb-2 lg:px-10 lg:pt-5 lg:pb-5">अरे, सुनिए!</span>
+          <span className="inline-block -rotate-3 rounded-2xl bg-neel px-6 pt-3 pb-2 lg:px-10 lg:pt-5 lg:pb-5">
+            {text.callback}
+          </span>
         </p>
       )}
     </section>

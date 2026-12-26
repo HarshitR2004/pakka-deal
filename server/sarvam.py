@@ -2,6 +2,7 @@
 
 import json
 import os
+import re
 from collections.abc import AsyncIterator
 from functools import cache
 from pathlib import Path
@@ -37,6 +38,16 @@ async def judge(instructions: str, line: str, schema: dict) -> dict:
     return json.loads(response.choices[0].message.content)
 
 
+async def feel(line: str, questions: dict[str, str]) -> dict[str, float]:
+    """How likely each question is a yes for this line, from Prism. It answers in about 0.1 s."""
+    response = await client().decisions.create(
+        model="sarvam-prism",
+        state={"setting": "A customer is bargaining with a seller in an Indian market.", "customer_said": line},
+        questions={name: {"type": "noul", "instructions": text} for name, text in questions.items()},
+    )
+    return {name: response.answers[name].noul for name in questions}
+
+
 async def act(instructions: str, turn: str, round_id: str) -> str:
     """One seller line, or an empty string if it was cut off."""
     response = await client().chat.completions_v2(
@@ -50,12 +61,31 @@ async def act(instructions: str, turn: str, round_id: str) -> str:
     return (choice.message.content or "").strip() if choice.finish_reason == "stop" else ""
 
 
-async def speak(text: str, speaker: str, delivery: dict, rate: int = VOICE_RATE) -> AsyncIterator[bytes]:
+KANNADA_HUNDREDS = " ನೂರ ಇನ್ನೂರ ಮುನ್ನೂರ ನಾನೂರ ಐನೂರ ಆರುನೂರ ಏಳುನೂರ ಎಂಟುನೂರ ಒಂಬೈನೂರ".split(" ")
+KANNADA_TENS = " ಹತ್ತು ಇಪ್ಪತ್ತು ಮೂವತ್ತು ನಲವತ್ತು ಐವತ್ತು ಅರವತ್ತು ಎಪ್ಪತ್ತು ಎಂಬತ್ತು ತೊಂಬತ್ತು".split(" ")
+
+
+def aloud(text: str, language: str) -> str:
+    """What to give the voice. In Kannada, Bulbul reads 230 as "two hundred" and 1,170 as "eleven hundred", so those go as words."""
+    if language != "kn-IN":
+        return text
+
+    def in_words(match: re.Match) -> str:
+        thousands, rest = divmod(int(match[0].replace(",", "")), 1000)
+        hundreds, rest = divmod(rest, 100)
+        if thousands > 1 or not hundreds or not rest or rest % 10:
+            return match[0]  # Bulbul reads these correctly
+        return f"{'ಸಾವಿರದ ' if thousands else ''}{KANNADA_HUNDREDS[hundreds]} {KANNADA_TENS[rest // 10]}"
+
+    return re.sub(r"\d[\d,]*\d", in_words, text)
+
+
+async def speak(text: str, speaker: str, delivery: dict, rate: int = VOICE_RATE, language: str = "hi-IN") -> AsyncIterator[bytes]:
     """Raw 16-bit mono audio, arriving while Bulbul is still speaking. Never splits a sample."""
     left = b""
     async for chunk in client().text_to_speech.convert_stream(
-        text=text,
-        language_code="hi-IN",
+        text=aloud(text, language),
+        language_code=language,
         model="bulbul:v4-flash",
         speaker=speaker,
         pace=delivery["pace"],
@@ -72,10 +102,10 @@ async def speak(text: str, speaker: str, delivery: dict, rate: int = VOICE_RATE)
             yield chunk[:whole]
 
 
-def listen(keyterms: list[str]):
+def listen(keyterms: list[str], language: str = "hi-IN"):
     """One live connection to Saaras for the round. Leave item names out of `keyterms`: "jacket" once replaced a price."""
     return client().speech_to_text_realtime_streaming.connect(
-        language_code="hi-IN",
+        language_code="or-IN" if language == "od-IN" else language,  # only live listening calls Odia that
         model="saaras:v4",
         mode="codemix",
         stream_type="fast",

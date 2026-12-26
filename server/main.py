@@ -3,6 +3,7 @@
 import asyncio
 import json
 import logging
+import os
 from contextlib import asynccontextmanager
 from pathlib import Path
 
@@ -22,9 +23,15 @@ WEB = Path(__file__).parent.parent / "web" / "out"
 open_rounds: set[WebSocket] = set()
 
 
+async def prepare_clips() -> None:
+    """Hindi first, then one language at a time, so a round being played never waits behind all of them."""
+    for code in sorted(characters.LANGUAGES, key=lambda code: code != characters.HINDI):
+        await clips.prepare([characters.load(name, code) for name in LEVELS.values()])
+
+
 @asynccontextmanager
 async def lifespan(_: FastAPI):
-    preparing = asyncio.create_task(clips.prepare([characters.load(name) for name in LEVELS.values()]))
+    preparing = asyncio.create_task(prepare_clips())
     yield
     preparing.cancel()
 
@@ -49,7 +56,7 @@ async def play_round(socket: WebSocket) -> None:
                 raise ValueError
             manager = RoundManager(socket.send_json, socket.send_bytes, before.level, False, before)
         elif start["type"] == "start_round" and type(start["level"]) is int and start["level"] in LEVELS:
-            manager = RoundManager(socket.send_json, socket.send_bytes, start["level"], start["first_ever"] is True)
+            manager = RoundManager(socket.send_json, socket.send_bytes, start["level"], start["first_ever"] is True, language=characters.pick(start.get("language")))
         else:
             raise ValueError
     except WebSocketDisconnect:
@@ -102,4 +109,4 @@ if WEB.is_dir():
 
 if __name__ == "__main__":
     logging.basicConfig(level=logging.WARNING)
-    uvicorn.run(app, host="localhost", port=8000)
+    uvicorn.run(app, host="localhost", port=int(os.environ.get("PORT", 8000)))

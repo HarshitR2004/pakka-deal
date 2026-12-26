@@ -1,7 +1,9 @@
-import type { ReactNode } from "react";
+import { Spoken } from "@/components/ui/Spoken";
+import { useText } from "@/hooks/useText";
 
 /** One line of the bargaining, with the player on the right and the seller on the left. */
-export function Bubble({ who, children }: { who: "you" | "seller"; children: ReactNode }) {
+export function Bubble({ who, children }: { who: "you" | "seller"; children: string }) {
+  const text = useText();
   const you = who === "you";
   return (
     <p
@@ -9,8 +11,8 @@ export function Bubble({ who, children }: { who: "you" | "seller"; children: Rea
         you ? "ml-auto rounded-br-none bg-rani" : "rounded-bl-none bg-malai text-neel"
       }`}
     >
-      <span className="block text-sm font-semibold">{you ? "You" : "Seller"}</span>
-      {children}
+      <span className="block text-sm font-semibold">{text[who]}</span>
+      <Spoken>{children}</Spoken>
     </p>
   );
 }

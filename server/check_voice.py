@@ -42,9 +42,9 @@ def trim_end(sound: bytes) -> bytes:
     return samples[:end].tobytes()
 
 
-async def hear(sound: bytes, keyterms: list[str]) -> tuple[str, float, float, float]:
+async def hear(sound: bytes, keyterms: list[str], language: str = "hi-IN") -> tuple[str, float, float, float]:
     """The final text, then when the voice stopped, when Saaras noticed, and when the text arrived."""
-    async with sarvam.listen(keyterms) as ears:
+    async with sarvam.listen(keyterms, language) as ears:
         stopped = noticed = None
 
         async def talk():

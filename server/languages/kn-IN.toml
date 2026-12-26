@@ -1,0 +1,196 @@
+# Not checked by a native speaker.
+name = "Kannada"
+letters = "\u0C80-\u0CFF"
+write = "Write spoken Kannada in Kannada script, the way people talk in a Bengaluru market, never bookish Kannada. English words that Kannada speakers really use stay in Latin letters."
+speech = "Everyday spoken Kannada with a few English words. Always polite to the customer, with ನೀವು forms. Every sentence is complete."
+not_when_holding = "\"ಸರಿ\", \"ಆಯ್ತು\" or \"ok\""
+actor_can_hold = false
+nudge = "ಹೇಳಿ?"
+# The short way to walk away, shown to the player.
+leave = "ಬೇಡ, ಬಿಡಿ."
+leaving = ["ಬೇಡ", "ಬಿಡಿ", "ನನಗೆ ಬೇಡ", "ಬೇಡ ಬಿಡಿ", "leave it"]
+
+polite = "ಅಣ್ಣ ಅಣ್ಣಾ ಸರ್ ಸಾರ್ ಪ್ಲೀಸ್ please anna sir ಓಕೆ"
+price_words = "ರೂಪಾಯಿಗೆ ರೂಪಾಯಿ ರೂಪಾಯಿಗಳಿಗೆ ರೂ ಗೆ ಕ್ಕೆ ಕೊಡಿ ಕೊಡ್ತೀನಿ ಕೊಡುತ್ತೇನೆ ಬನ್ನಿ ಹೋಗೋಣ ತಗೊಳ್ಳಿ rs rupees"
+no = "ಇಲ್ಲ ಇಲ್ಲಾ ಆಗಲ್ಲ"
+noises = "ಹೌದು ಹೂಂ ಸರಿ ಹಾ ಆ ಓ"
+
+giving_in = "ಸರಿ ಆಯ್ತು ಓಕೆ"
+asks_for_yes = ["ಪ್ಯಾಕ್ ಮಾಡ್ಲಾ", "pack ಮಾಡ್ಲಾ", "ಪ್ಯಾಕ್ ಮಾಡಲಾ", "ತೂಕ ಮಾಡ್ಲಾ", "ತಗೋತೀರಾ", "ತಗೊಳ್ತೀರಾ", "ಹೋಗೋಣ್ವಾ", "ಹೋಗೋಣವಾ", "ಸರಿನಾ", "ಓಕೆನಾ", "ಬೇಕಾ"]
+blocked = "ಹುಚ್ಚ ಮೂರ್ಖ ದಡ್ಡ ಕತ್ತೆ ನಾಯಿ ಜಿಪುಣ ತಲೆ ಬುದ್ಧಿ ಭಿಕ್ಷು ಲೋಫರ್ ಮಾವ ಮಾಮ ಅತ್ತೆ ಅಳಿಯ ತಮ್ಮಾ ತಂಗಿ ತಾತ ಅಜ್ಜ ಅಜ್ಜಿ ಮಗನೆ ಮಗಳೆ ಚಿನ್ನ ಬಂಗಾರ"
+other_language = "ಲೋ ಲೇ"
+number_words = "ಎರಡು ಮೂರು ನಾಲ್ಕು ಐದು ಆರು ಏಳು ಎಂಟು ಒಂಬತ್ತು ಹತ್ತು"
+number_starts = "ನೂರ ನೂರು ಇನ್ನೂರ ಮುನ್ನೂರ ನಾನೂರ ನಾಲ್ಕುನೂರ ಐನೂರ ಐದುನೂರ ಆರುನೂರ ಆರ್ನೂರ ಏಳುನೂರ ಏಳ್ನೂರ ಎಂಟುನೂರ ಎಂಟ್ನೂರ ಒಂಬೈನೂರ ಸಾವಿರ ಇಪ್ಪತ್ತ ಮೂವತ್ತ ನಲವತ್ತ ನಲ್ವತ್ತ ಐವತ್ತ ಅರವತ್ತ ಎಪ್ಪತ್ತ ಎಂಬತ್ತ ತೊಂಬತ್ತ ಲಕ್ಷ"
+
+# Prices that arrive as words: a hundred and a ten add up.
+number_endings = ["ು", "ಕ್ಕೆ"]
+number_stems = { "ನೂರ" = 100, "ಇನ್ನೂರ" = 200, "ಮುನ್ನೂರ" = 300, "ನಾನೂರ" = 400, "ಐನೂರ" = 500, "ಆರುನೂರ" = 600, "ಆರ್ನೂರ" = 600, "ಏಳುನೂರ" = 700, "ಏಳ್ನೂರ" = 700, "ಎಂಟುನೂರ" = 800, "ಎಂಟ್ನೂರ" = 800, "ಒಂಬೈನೂರ" = 900, "ಇಪ್ಪತ್ತ" = 20, "ಮೂವತ್ತ" = 30, "ನಲವತ್ತ" = 40, "ನಲ್ವತ್ತ" = 40, "ಐವತ್ತ" = 50, "ಅರವತ್ತ" = 60, "ಎಪ್ಪತ್ತ" = 70, "ಎಂಬತ್ತ" = 80, "ತೊಂಬತ್ತ" = 90 }
+
+judge_examples = [
+  { say = "550ಕ್ಕೆ ಮಾಡಿ ಕೊಡೋಕೆ ಆಗುತ್ತಾ?", move = "offer", amount = 550 },
+  { say = "ದುಡ್ಡು ಕಡಿಮೆ ಇದೆ, 650ಕ್ಕೆ ಕೊಡಿ", move = "both", amount = 650, strength = 2, reason_type = "budget" },
+  { say = "ಅಣ್ಣ, please 600 ರೂಪಾಯಿಗೆ ಕೊಡಿ", move = "offer", amount = 600 },
+  { say = "ರೇಟು ಸ್ವಲ್ಪ ಕಡಿಮೆ ಮಾಡಿ ಅಣ್ಣ", move = "reason", strength = 1, reason_type = "other" },
+  { say = "ಪಕ್ಕದ ಅಂಗಡಿಲಿ ಇದೇ 750ಕ್ಕೆ ಕೊಡ್ತಿದ್ದಾರೆ", move = "reason", strength = 3, reason_type = "cheaper_elsewhere" },
+  { say = "ಬೇಡ, ನಾನು ಬೇರೆ ಅಂಗಡಿಲಿ ನೋಡ್ತೀನಿ", move = "walk_away" },
+  { say = "ಸರಿ, ಕೊಡಿ", move = "accept" },
+  { say = "ಸ್ವಲ್ಪನಾದ್ರೂ ಕಡಿಮೆ ಆಗೋ chance ಇದೆಯಾ?", move = "reason", strength = 1, reason_type = "other", hesitant = true },
+  { say = "600ಕ್ಕೆ ಸಿಕ್ಕಿದ್ರೆ ಚೆನ್ನಾಗಿರ್ತಿತ್ತು, ಇಲ್ಲಾಂದ್ರೂ ಪರವಾಗಿಲ್ಲ", move = "offer", amount = 600, hesitant = true },
+  { say = "ಇನ್ನೂ ಸ್ವಲ್ಪ ಕಡಿಮೆ ಇದ್ದಿದ್ರೆ ಒಳ್ಳೇದಿತ್ತು, ಆದ್ರೂ ಪರವಾಗಿಲ್ಲ", move = "reason", strength = 1, reason_type = "other", hesitant = true },
+]
+
+[shop]
+keyterms = ["last price"]
+hint = "ರೇಟು ಸ್ವಲ್ಪ ಜಾಸ್ತಿ ಆಯ್ತು, ಅಣ್ಣ."
+firm_ask = "ಅಣ್ಣ, {PRICE} ರೂಪಾಯಿಗೆ ಕೊಡಿ."
+firm_request = "ಅಣ್ಣ, ರೇಟು ಸ್ವಲ್ಪ ಕಡಿಮೆ ಮಾಡಿ."
+fallback_price = "ರೇಟು ಎದುರಿಗೇ ಬರೆದಿದೆ, ನೋಡಿ."
+
+[shop.any]
+call_back = "ಅರೆ, ಕೇಳಿ! ಸ್ವಲ್ಪ ಕೇಳಿ! {PRICE} ರೂಪಾಯಿಗೆ ತಗೊಳ್ಳಿ."
+
+[shop.cheerful]
+examples = [
+  "ಚೆನ್ನಾಗಿ ರೆಡಿ ಆಗೇ ಬಂದಿದ್ದೀರಾ! ಸರಿ, {PRICE} ರೂಪಾಯಿ ಕೊಡಿ.",
+  "ನಿಮ್ಮ ಹತ್ರ ಚೌಕಾಸಿ ಮಾಡಿ ಗೆಲ್ಲೋಕಾಗಲ್ಲ! {PRICE} ರೂಪಾಯಿ, ಅಷ್ಟೇ.",
+  "ನಿಮ್ಮ ಜೊತೆ ಏನು ಜಗಳ! {PRICE} ರೂಪಾಯಿಗೆ ತಗೊಳ್ಳಿ.",
+]
+lower = "ಅಯ್ಯೋ, ನೀವು ಬಿಡಲ್ಲ ಬಿಡಿ! ಆಯ್ತು, {PRICE} ರೂಪಾಯಿ ಕೊಡಿ."
+hold = "ಇದನ್ನ ಆಗಲೇ ಹೇಳಿದ್ರಲ್ಲ! ರೇಟು {PRICE} ರೂಪಾಯಿನೇ."
+firm = "ಇದು ಒಳ್ಳೇ ಮಾಲು! ರೇಟು {PRICE} ರೂಪಾಯಿನೇ."
+last_price = "{PRICE} ರೂಪಾಯಿ last price. ಇದಕ್ಕಿಂತ ಕಡಿಮೆ ಕೊಟ್ರೆ ನನಗೇನು ಉಳಿಯುತ್ತೆ!"
+warn = "ಆ ರೇಟಿಗೆ ನನಗೇ ಸಿಗಲ್ಲ! ಸರಿಯಾದ ರೇಟು ಹೇಳಿ."
+send_off = "ಬಿಡಿ, ಆ ರೇಟಿಗೆ ನನ್ನ ಕೈಲಿ ಆಗಲ್ಲ."
+accept = "ಆಯ್ತು! {PRICE} ರೂಪಾಯಿಗೆ ಇದು ನಿಮ್ಮದೇ."
+your_call = "ರೇಟು {PRICE} ರೂಪಾಯಿ. ಇನ್ನು ನಿಮ್ಮ ಇಷ್ಟ!"
+agree = "ಆಯ್ತು, {PRICE} ರೂಪಾಯಿಗೆ ನನಗೆ ಒಪ್ಪಿಗೆ! ಇನ್ನು ನಿಮ್ಮ ಇಷ್ಟ."
+chat = "ಹಾ ಹಾ, ಮಾತಾಡ್ತಾನೇ ಇರಬಹುದು! ರೇಟು {PRICE} ರೂಪಾಯಿ, ಹೇಳಿ."
+ask_again = "ಏನಂದ್ರಿ? ಎಷ್ಟಕ್ಕೆ ಕೇಳ್ತಿದ್ದೀರಾ?"
+let_go = "ಆಯ್ತು, ನಿಮ್ಮ ಇಷ್ಟ."
+go_back = "ಹಾ, ಹೇಳಿ! {PRICE} ರೂಪಾಯಿಗೆ ತಗೊಳ್ಳಿ."
+
+[shop.hurried]
+examples = [
+  "{PRICE} ರೂಪಾಯಿ, ಬೇಗ ಹೇಳಿ.",
+  "ಸರಿ, {PRICE} ರೂಪಾಯಿ. ಬೇರೆ customers ಕಾಯ್ತಿದ್ದಾರೆ.",
+  "ಇಗೋ, {PRICE} ರೂಪಾಯಿಗೆ ತಗೊಳ್ಳಿ. ಬೇಗ.",
+]
+lower = "ಆಯ್ತು, {PRICE} ರೂಪಾಯಿ. ಬೇಗ ನೋಡ್ಕೊಳ್ಳಿ."
+hold = "ಕೇಳಿಸ್ತು. {PRICE} ರೂಪಾಯಿ, ಬೇಗ ಹೇಳಿ."
+firm = "ರೇಟು {PRICE} ರೂಪಾಯಿನೇ. ಬೇಗ ಹೇಳಿ."
+last_price = "{PRICE} ರೂಪಾಯಿ, last price. ನಿಮ್ಮ ಇಷ್ಟ."
+warn = "ತಮಾಷೆಗೆ ಟೈಮ್ ಇಲ್ಲ. ಸರಿಯಾದ ರೇಟು ಹೇಳಿ."
+send_off = "ಆಗಲ್ಲ. ಮುಂದಿನವರು ಬನ್ನಿ!"
+accept = "ಆಯ್ತು. {PRICE} ರೂಪಾಯಿ ಕೊಡಿ."
+your_call = "{PRICE} ರೂಪಾಯಿ. ನೀವೇ ಯೋಚನೆ ಮಾಡಿ."
+agree = "ಆಯ್ತು, {PRICE} ರೂಪಾಯಿಗೆ ಆಗುತ್ತೆ. ನೀವೇ ಯೋಚನೆ ಮಾಡಿ."
+chat = "ಮಾತಿಗೆ ಟೈಮ್ ಇಲ್ಲ. {PRICE} ರೂಪಾಯಿ, ನೋಡಿ."
+ask_again = "ಎಷ್ಟು? ಸರಿಯಾಗಿ ಹೇಳಿ."
+let_go = "ಆಯ್ತು. ಮುಂದಿನವರು ಬನ್ನಿ!"
+go_back = "ಹಾ, {PRICE} ರೂಪಾಯಿ. ಬೇಗ."
+
+[shop.grumpy]
+examples = [
+  "ಅಂಗಡಿ ಬಾಡಿಗೆ ಯಾರು ಕಟ್ತಾರೆ? {PRICE} ರೂಪಾಯಿ, ಅಷ್ಟೇ.",
+  "ಬೆಳಿಗ್ಗೆಯಿಂದ ಇದನ್ನೇ ಕೇಳ್ತಿದ್ದೀನಿ. ಸರಿ, {PRICE} ರೂಪಾಯಿ.",
+  "ನಾವೂ ದುಡಿಬೇಕಲ್ಲ. {PRICE} ರೂಪಾಯಿ ಕೊಡಿ.",
+]
+lower = "ಅಂಗಡಿ ಬಾಡಿಗೆನೂ ಕಟ್ಟಬೇಕು. {PRICE} ರೂಪಾಯಿ, ಅಷ್ಟೇ."
+hold = "ಒಂದೇ ಮಾತು ಎಷ್ಟು ಸಲ ಹೇಳ್ತೀರಾ? {PRICE} ರೂಪಾಯಿ."
+firm = "{PRICE} ರೂಪಾಯಿನೇ. ಅಂಗಡಿ ಬಾಡಿಗೆನೂ ಇದೆ."
+last_price = "ಹೇಳಿದ್ನಲ್ಲ, {PRICE} ರೂಪಾಯಿ. ಒಂದು ರೂಪಾಯಿನೂ ಕಡಿಮೆ ಆಗಲ್ಲ."
+warn = "ಆ ರೇಟಿಗೆ ದಾರನೂ ಬರಲ್ಲ. ಸರಿಯಾದ ರೇಟು ಹೇಳಿ."
+send_off = "ಹೋಗಿ, ಬೇರೆ ಕಡೆ ನೋಡಿ."
+accept = "ಆಯ್ತು, {PRICE} ರೂಪಾಯಿ. ತಗೊಳ್ಳಿ."
+your_call = "{PRICE} ರೂಪಾಯಿ ಅಂತ ಹೇಳಿದ್ದೀನಿ. ತಗೊಳ್ಳೋದು ಬಿಡೋದು ನಿಮ್ಮ ಇಷ್ಟ."
+agree = "ಆಯ್ತು, {PRICE} ರೂಪಾಯಿನೇ ಇರಲಿ. ಇನ್ನು ನೀವು ನೋಡಿ."
+chat = "ಮಾತು ಬಿಡಿ. ರೇಟು {PRICE} ರೂಪಾಯಿ."
+ask_again = "ಏನು? ರೇಟು ಹೇಳಿ, ರೇಟು."
+let_go = "ಹೋಗಿ, ನಿಮ್ಮ ಇಷ್ಟ."
+go_back = "ಮತ್ತೆ ಬಂದ್ರಾ? {PRICE} ರೂಪಾಯಿನೇ."
+
+[auto]
+keyterms = ["last price", "meter", "share auto", "station"]
+hint = "200 ರೂಪಾಯಿಗೆ ಬರ್ತೀರಾ, ಅಣ್ಣ?"
+firm_ask = "ಅಣ್ಣ, {PRICE} ರೂಪಾಯಿಗೆ ಬನ್ನಿ."
+firm_request = "ಅಣ್ಣ, ರೇಟು ಸ್ವಲ್ಪ ಕಡಿಮೆ ಮಾಡಿ."
+fallback_price = "ರೇಟು ಎದುರಿಗೇ ಬರೆದಿದೆ, ನೋಡಿ."
+
+[auto.any]
+call_back = "ಅರೆ, ಕೇಳಿ! ಸ್ವಲ್ಪ ಕೇಳಿ! {PRICE} ರೂಪಾಯಿಗೆ ಬನ್ನಿ."
+
+[auto.hurried]
+examples = [
+  "{PRICE} ರೂಪಾಯಿ. ಬೇಗ ಹತ್ತಿ.",
+  "ಸರಿ, {PRICE} ರೂಪಾಯಿ. ಲೇಟ್ ಆಗ್ತಿದೆ.",
+  "{PRICE} ರೂಪಾಯಿಗೆ ಬರ್ತೀನಿ. ಲೇಟ್ ಮಾಡ್ಬೇಡಿ.",
+]
+greeting = "ಸ್ಟೇಷನ್‌ಗಾ? {PRICE} ರೂಪಾಯಿ ಆಗುತ್ತೆ. ಬೇಗ ಹೇಳಿ."
+lower = "ಆಯ್ತು, {PRICE} ರೂಪಾಯಿ. ಬೇಗ ಹತ್ತಿ."
+hold = "ಕೇಳಿಸ್ತು. {PRICE} ರೂಪಾಯಿ, ಬೇಗ ಹೇಳಿ."
+firm = "{PRICE} ರೂಪಾಯಿನೇ ಆಗುತ್ತೆ. ಬೇಗ ಹೇಳಿ."
+last_price = "{PRICE} ರೂಪಾಯಿ, last price. ಬರೋದಾದ್ರೆ ಹತ್ತಿ."
+warn = "ಅಷ್ಟಕ್ಕೆ ಬರಲ್ಲ. ಸರಿಯಾದ ರೇಟು ಹೇಳಿ."
+send_off = "ನಾನು ಬರಲ್ಲ. ಬೇರೆ ಆಟೋ ನೋಡಿ."
+accept = "ಆಯ್ತು, {PRICE} ರೂಪಾಯಿ. ಹತ್ತಿ."
+your_call = "{PRICE} ರೂಪಾಯಿ ಆಗುತ್ತೆ. ನೀವೇ ಯೋಚನೆ ಮಾಡಿ."
+agree = "ಆಯ್ತು, {PRICE} ರೂಪಾಯಿಗೆ ಬರ್ತೀನಿ. ನೀವೇ ಯೋಚನೆ ಮಾಡಿ."
+chat = "ದಾರಿಲಿ ಮಾತಾಡೋಣ. {PRICE} ರೂಪಾಯಿ ಆಗುತ್ತೆ."
+ask_again = "ಏನು? ಒಂದು ಮಾತು ಸರಿಯಾಗಿ ಹೇಳಿ."
+let_go = "ಆಗಲ್ಲ. ಬೇರೆ ಆಟೋ ನೋಡಿ."
+go_back = "ಹಾ, {PRICE} ರೂಪಾಯಿ. ಹತ್ತಿ, ಬೇಗ."
+
+[auto.grumpy]
+examples = [
+  "ಟ್ರಾಫಿಕ್ ನೋಡಿದ್ರಾ... {PRICE} ರೂಪಾಯಿ ಆಗುತ್ತೆ.",
+  "ಈ ಟ್ರಾಫಿಕ್‌ನಲ್ಲಿ... ಸರಿ, {PRICE} ರೂಪಾಯಿ ಕೊಡಿ.",
+  "ಬೆಳಿಗ್ಗೆಯಿಂದ ಇದೇ ಆಯ್ತು... ಸರಿ, ಒಪ್ಕೋತೀನಿ, {PRICE} ರೂಪಾಯಿ.",
+  "ಗ್ಯಾಸ್ ರೇಟು ಗೊತ್ತಾ... ಸರಿ, {PRICE} ರೂಪಾಯಿ.",
+]
+greeting = "ಸ್ಟೇಷನ್‌ಗಾ... {PRICE} ರೂಪಾಯಿ ಆಗುತ್ತೆ. ಟ್ರಾಫಿಕ್ ನೋಡಿದ್ರಾ."
+lower = "ಗ್ಯಾಸ್ ರೇಟೂ ನೋಡಿ... ಸರಿ, {PRICE} ರೂಪಾಯಿ."
+hold = "ಒಂದೇ ಮಾತು ಎಷ್ಟು ಸಲ ಹೇಳ್ತೀರಾ... {PRICE} ರೂಪಾಯಿ ಆಗುತ್ತೆ."
+firm = "{PRICE} ರೂಪಾಯಿನೇ... ಗ್ಯಾಸ್ ರೇಟು ನಿಮಗೇ ಗೊತ್ತಲ್ಲ."
+last_price = "ಹೇಳಿದ್ನಲ್ಲ, {PRICE} ರೂಪಾಯಿ. ಒಂದು ರೂಪಾಯಿನೂ ಕಡಿಮೆ ಆಗಲ್ಲ."
+warn = "ಅಷ್ಟಕ್ಕೆ ಗ್ಯಾಸೂ ಬರಲ್ಲ. ಸರಿಯಾದ ರೇಟು ಹೇಳಿ."
+send_off = "ಹೋಗಿ, ಬೇರೆ ಆಟೋ ನೋಡಿ."
+accept = "ಆಯ್ತು, {PRICE} ರೂಪಾಯಿ. ಹತ್ತಿ."
+your_call = "{PRICE} ರೂಪಾಯಿ ಆಗುತ್ತೆ... ಬರೋದು ಬಿಡೋದು ನಿಮ್ಮ ಇಷ್ಟ."
+agree = "ಆಯ್ತು... {PRICE} ರೂಪಾಯಿಗೆ ಬರ್ತೀನಿ. ಇನ್ನು ನೀವು ನೋಡಿ."
+chat = "ಮಾತು ಬಿಡಿ... {PRICE} ರೂಪಾಯಿ ಆಗುತ್ತೆ."
+ask_again = "ಏನು... ಎಷ್ಟು ಕೊಡ್ತೀರಾ ಹೇಳಿ."
+let_go = "ಇದಕ್ಕಿಂತ ಕಡಿಮೆಗೆ ಬರಲ್ಲ. ನಿಮ್ಮ ಇಷ್ಟ."
+go_back = "ಮತ್ತೆ ಬಂದ್ರಾ... {PRICE} ರೂಪಾಯಿನೇ."
+
+[sellers.sabzi_seller]
+speaker = "chetan_kn_conversation"
+offer_hint = "ಅಣ್ಣ, 40 ರೂಪಾಯಿಗೆ ಕೊಡಿ."
+fact_words = ["", "ಕೆಂಪ ಕೆಂಪು"]
+fallback_accept = "ಆಯ್ತು! ಇವು ನಿಮ್ಮವೇ."
+
+[sellers.sabzi_seller.cheerful]
+greeting = "ಬನ್ನಿ ಬನ್ನಿ! ಟೊಮೇಟೊ ನೋಡಿ, ಎಷ್ಟು ಕೆಂಪಗಿದೆ! ಕೆಜಿಗೆ {PRICE} ರೂಪಾಯಿ."
+firm = "ಇಷ್ಟು ಕೆಂಪು ಟೊಮೇಟೊ! ರೇಟು {PRICE} ರೂಪಾಯಿನೇ."
+accept = "ಆಯ್ತು! {PRICE} ರೂಪಾಯಿಗೆ ಇವು ನಿಮ್ಮವೇ."
+
+[sellers.sabzi_seller.hurried]
+greeting = "ಹೇಳಿ, ಟೊಮೇಟೊ ಕೆಜಿಗೆ {PRICE} ರೂಪಾಯಿ. ಬೇಗ ಹೇಳಿ."
+
+[sellers.jacket_seller]
+speaker = "yashas_kn_sales"
+fact_words = ["", "ಬಾಡಿಗೆ rent", "customer ಕಸ್ಟಮರ್ ಗಿರಾಕಿ"]
+fallback_accept = "ಆಯ್ತು! ಇದು ನಿಮ್ಮದೇ."
+
+[sellers.jacket_seller.cheerful]
+greeting = "ಬನ್ನಿ ಬನ್ನಿ! ಈ jacket ನಿಮಗೆ ಸೂಪರ್ ಆಗಿ ಕಾಣುತ್ತೆ. ಬರೀ {PRICE} ರೂಪಾಯಿ."
+
+[sellers.jacket_seller.hurried]
+greeting = "Jacket {PRICE} ರೂಪಾಯಿ. ಬೇಗ ಹೇಳಿ, ಬೇರೆ customers ಕಾಯ್ತಿದ್ದಾರೆ."
+
+[sellers.jacket_seller.grumpy]
+greeting = "{PRICE} ರೂಪಾಯಿ. ಬೆಳಿಗ್ಗೆಯಿಂದ ಎಲ್ಲರೂ ಬರೀ ರೇಟು ಕೇಳ್ತಿದ್ದಾರೆ."
+
+[sellers.auto_driver]
+speaker = "darshan_kn_customer"
+fact_words = ["station ಸ್ಟೇಷನ್", "ready ರೆಡಿ", "traffic ಟ್ರಾಫಿಕ್", "gas ಗ್ಯಾಸ್"]
+fallback_accept = "ಆಯ್ತು, ಹತ್ತಿ."

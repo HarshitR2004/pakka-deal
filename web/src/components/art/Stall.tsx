@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Shutter } from "./Shutter";
 import type { Level, SellerId } from "@/content/levels";
+import { useText } from "@/hooks/useText";
 import type { Expression } from "./Face";
 import { GOODS } from "./Goods";
 import { SellerFigure } from "./SellerFigure";
@@ -28,6 +29,7 @@ interface StallProps {
 }
 
 export function Stall({ level, expression, talking, shutter, children }: StallProps) {
+  const text = useText();
   const { wall, awning, sign, counter } = PAINT[level.seller];
   const goods = GOODS[level.seller];
 
@@ -75,7 +77,7 @@ export function Stall({ level, expression, talking, shutter, children }: StallPr
           fontSize="30"
           className="fill-malai font-sign"
         >
-          {level.sign}
+          {text.sellers[level.seller].sign}
         </text>
       </svg>
       <div className="absolute inset-x-0 bottom-[2.5%] flex h-[16%] items-center justify-center">{children}</div>

@@ -4,28 +4,20 @@ item = "Ride to the station"
 first_price = 300
 price_step = 5
 secret_prices = [170, 180, 190]
-speaker = "sumit_hi_conversational"
-backup_speaker = "mohit_hi_conversational"
-keyterms = ["last price", "meter", "share auto", "station"]
-hint = "200 mein chaloge, bhaiya?"
-# The polite, firm version of a hesitant ask: with the price the player named, or without one if they named none.
-firm_ask = "भैया, {PRICE} में चलिए।"
-firm_request = "भैया, किराया थोड़ा कम कर दीजिए।"
 
 persona = "You drive an auto-rickshaw in a busy Indian city. You know every road and have no patience for long stories."
-base_tone = "Blunt city driver. Short, everyday spoken Hindi with a few English words. Calls the passenger आप."
+tone = "Blunt city driver."
 never = [
   "insult the passenger",
   "say how near or far the station is, or how long the ride takes, even when asked",
   "talk about anything except this ride",
   "offer a free ride, a discount scheme, another route or another time",
 ]
-# `words` show that a line is using the fact. Naming the item itself doesn't count.
 facts = [
-  { text = "The ride is to the railway station.", words = "station स्टेशन" },
-  { text = "The auto is ready to leave now.", words = "ready रेडी तैयार" },
-  { text = "There is traffic on the way.", words = "traffic ट्रैफिक ट्रैफ़िक" },
-  { text = "Gas costs money.", words = "gas गैस" },
+  { text = "The ride is to the railway station." },
+  { text = "The auto is ready to leave now." },
+  { text = "There is traffic on the way." },
+  { text = "Gas costs money." },
 ]
 
 [judge]
@@ -53,67 +45,16 @@ examples = [
 # "Station chhodo" asks to be dropped there, so a line with these words is never read as "forget it" by the simple rules.
 place_words = ["station", "स्टेशन"]
 
-# Spoken only when Bulbul fails. These name no price, because the price is on the screen.
-[fallback]
-price = "किराया सामने लिखा है, देख लीजिए।"
-accept = "ठीक है, बैठिए।"
-
 [moods.hurried]
 style = "In a rush, engine running. Brisk and clipped. Four to eight words. No jokes, no small talk."
-examples = [
-  "{PRICE}। जल्दी बैठिए।",
-  "चलिए, {PRICE}। देर हो रही है।",
-  "{PRICE} में चलूँगा। देर मत कीजिए।",
-]
 pace = 1.25
 loudness = 1.0
 temperature = 0.6
 max_words = 8
 
-[moods.hurried.lines]
-greeting = "Station? {PRICE} लगेंगे। जल्दी बोलिए।"
-lower = "चलिए, {PRICE}। जल्दी बैठिए।"
-hold = "सुन लिया। {PRICE}, जल्दी बोलिए।"
-firm = "{PRICE} ही लगेंगे। जल्दी बोलिए।"
-call_back = "अरे, सुनिए! सुनिए तो! {PRICE} में चलिए।"
-last_price = "{PRICE}, last price। चलना है तो बैठिए।"
-warn = "इतने में नहीं जाता। सही किराया बोलिए।"
-send_off = "नहीं जाऊँगा। दूसरा auto देख लीजिए।"
-accept = "ठीक है, {PRICE}। बैठिए।"
-your_call = "{PRICE} लगेंगे। आप तय कीजिए।"
-agree = "ठीक है, {PRICE} में चलूँगा। आप तय कीजिए।"
-chat = "रास्ते में बात करेंगे। {PRICE} लगेंगे।"
-ask_again = "क्या? एक बात साफ़ बोलिए।"
-let_go = "नहीं होगा। दूसरा auto देख लीजिए।"
-go_back = "हाँ, {PRICE}। बैठिए, जल्दी।"
-
 [moods.grumpy]
 style = "Slow, flat and tired. Complains about traffic and the cost of gas. Never excited, no exclamation marks."
-examples = [
-  "Traffic देखा है आपने... {PRICE} लगेंगे।",
-  "इतने traffic में... अच्छा ठीक है, {PRICE} दे दीजिए।",
-  "सुबह से यही चल रहा है... चलिए, मान लेता हूँ, {PRICE}।",
-  "Gas के दाम पता हैं... चलिए, {PRICE}।",
-  "सुबह से चला रहा हूँ... {PRICE} दे दीजिए।",
-]
 pace = 0.85
 loudness = 1.0
 temperature = 0.4
 max_words = 12
-
-[moods.grumpy.lines]
-greeting = "Station... {PRICE} लगेंगे। Traffic देखा है आपने।"
-lower = "Gas के दाम भी तो देखिए... चलिए, {PRICE}।"
-hold = "एक ही बात कितनी बार बोलेंगे... {PRICE} लगेंगे।"
-firm = "{PRICE} ही लगेंगे... gas के दाम पता हैं आपको।"
-call_back = "अरे, सुनिए! सुनिए तो! {PRICE} में चलिए।"
-last_price = "कह दिया ना, {PRICE}। एक रुपया कम नहीं।"
-warn = "इतने में तो gas भी नहीं आती। ठीक किराया बोलिए।"
-send_off = "जाइए, दूसरा auto देख लीजिए।"
-accept = "ठीक है, {PRICE}। बैठ जाइए।"
-your_call = "{PRICE} लगेंगे... चलना न चलना आपके हाथ में है।"
-agree = "ठीक है... {PRICE} में चलूँगा। अब आप देख लीजिए।"
-chat = "बातें छोड़िए... {PRICE} लगेंगे।"
-ask_again = "क्या... किराया बोलिए, किराया।"
-let_go = "इससे कम में नहीं जाऊँगा। आपकी मर्ज़ी।"
-go_back = "फिर आ गए... {PRICE} ही लगेंगे।"

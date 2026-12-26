@@ -4,27 +4,22 @@ import { SellerFigure } from "@/components/art/SellerFigure";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { Stars } from "@/components/ui/Stars";
 import { LEVELS, type Level } from "@/content/levels";
-import { MOODS } from "@/content/reveal";
-import { useProgress } from "@/hooks/useProgress";
+import type { Text } from "@/content/text";
+import { useText } from "@/hooks/useText";
 import { shortOfThreeStars } from "@/lib/bargain";
-import { rupees } from "@/lib/format";
-import { isOpen } from "@/lib/progress";
+import { fill, rupees } from "@/lib/format";
 import type { Reveal } from "@/lib/protocol";
 import { KeyMoment, type KeyMomentProps } from "./KeyMoment";
 import { PriceTrack } from "./PriceTrack";
 
-const WINS = ["You paid the full price", "You got a discount", "You bargained well", "You nailed the bargain"];
-
-function headline({ outcome, stars }: Reveal) {
-  if (outcome === "offended") return "The seller sent you off";
-  if (outcome === "left") return "You left without a deal";
-  return WINS[stars];
+function headline({ outcome, stars }: Reveal, text: Text) {
+  return outcome === "deal" ? text.wins[stars] : text[outcome];
 }
 
 /** How close a deal came to 3 stars. Nothing to say after a perfect round or one without a deal. */
-function nearMiss({ priceStep }: Level, { first_price, secret_price, final_price, stars }: Reveal) {
+function nearMiss({ priceStep }: Level, { first_price, secret_price, final_price, stars }: Reveal, text: Text) {
   if (final_price === null || stars === 3) return null;
-  return `${rupees(shortOfThreeStars(first_price, secret_price, final_price, priceStep))} less would have been 3 stars.`;
+  return fill(text.nearMiss, { PRICE: rupees(shortOfThreeStars(first_price, secret_price, final_price, priceStep)) });
 }
 
 interface RevealScreenProps {
@@ -37,11 +32,12 @@ interface RevealScreenProps {
 }
 
 export function RevealScreen({ level, reveal, onRetry, onReplay, children }: RevealScreenProps) {
-  const progress = useProgress();
+  const text = useText();
+  const { title, item } = text.sellers[level.seller];
   const next = LEVELS.find(({ id }) => id === level.id + 1);
-  const mood = MOODS[reveal.mood];
+  const mood = text.moods[reveal.mood];
   const deal = reveal.final_price !== null;
-  const missed = nearMiss(level, reveal);
+  const missed = nearMiss(level, reveal, text);
 
   return (
     <div className="min-h-dvh bg-mor">
@@ -50,32 +46,31 @@ export function RevealScreen({ level, reveal, onRetry, onReplay, children }: Rev
         <article className="bill relative bg-malai px-6 pt-7 pb-12 sm:px-10">
           <header className="flex items-center justify-between gap-4 border-b-2 border-dashed border-neel/40 pb-4">
             <p className="leading-tight font-semibold">
-              {level.title}
+              {title}
               <br />
-              {level.item}
+              {item}
             </p>
             <p
-              lang="hi"
               className={`-rotate-12 animate-stamp rounded-md border-4 px-3 pt-2 font-sign text-3xl leading-none ${
                 deal ? "border-mehndi text-mehndi" : "border-sindoor text-sindoor"
               }`}
             >
-              {deal ? "पक्का" : "रद्द"}
+              {deal ? text.stamps.deal : text.stamps.noDeal}
             </p>
           </header>
-          <h1 className="mt-6 font-sign text-4xl leading-tight text-balance sm:text-5xl">{headline(reveal)}</h1>
+          <h1 className="mt-6 font-sign text-4xl leading-tight text-balance sm:text-5xl">{headline(reveal, text)}</h1>
           <Stars won={reveal.stars} animate className="mt-3 h-12" />
           <PriceTrack first={reveal.first_price} secret={reveal.secret_price} final={reveal.final_price} />
           <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-3">
-            <Button onClick={onRetry}>Try again</Button>
+            <Button onClick={onRetry}>{text.tryAgain}</Button>
             {missed && <p className="text-lg font-semibold">{missed}</p>}
-            {next && !next.comingSoon && isOpen(next, progress) ? (
+            {next && !next.comingSoon ? (
               <ButtonLink href={`/play/${next.id}/`} tone="haldi">
-                Next: {next.title}
+                {fill(text.next, { SELLER: text.sellers[next.seller].title })}
               </ButtonLink>
             ) : (
               <ButtonLink href="/" tone="haldi">
-                Back to the bazaar
+                {text.back}
               </ButtonLink>
             )}
           </div>
@@ -89,8 +84,8 @@ export function RevealScreen({ level, reveal, onRetry, onReplay, children }: Rev
               <SellerFigure seller={level.seller} expression={reveal.mood} />
             </svg>
             <div>
-              <h2 className="font-sign text-3xl text-haldi">{mood.name} seller</h2>
-              <p className="text-lg">What gave it away: {mood.heard.toLowerCase()}.</p>
+              <h2 className="font-sign text-3xl text-haldi">{mood.name}</h2>
+              <p className="text-lg">{mood.clue}</p>
               <p className="mt-2 text-lg font-semibold">{mood.tactic}</p>
             </div>
           </section>

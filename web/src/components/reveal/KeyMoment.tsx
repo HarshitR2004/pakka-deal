@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/Button";
-import { KEY_MOMENTS } from "@/content/reveal";
-import { rupees } from "@/lib/format";
+import { useText } from "@/hooks/useText";
+import { fill, rupees } from "@/lib/format";
 import type { KeyMoment as Moment } from "@/lib/protocol";
 import { Bubble } from "./Bubble";
 
@@ -15,7 +15,8 @@ export interface KeyMomentProps {
 
 /** The moment that decided the round, stepped through line by line. */
 export function KeyMoment({ moment, onReplay }: KeyMomentProps) {
-  const { title, reason } = KEY_MOMENTS[moment.kind];
+  const text = useText();
+  const { title, reason } = text.moments[moment.kind];
   const [playing, setPlaying] = useState<number | null>(null);
 
   useEffect(() => {
@@ -34,7 +35,7 @@ export function KeyMoment({ moment, onReplay }: KeyMomentProps) {
     <section>
       <h2 className="font-sign text-3xl text-haldi lg:text-4xl">{title}</h2>
       <p className="mt-1 text-lg text-pretty">
-        {moment.kind === "hesitant" ? reason.replace("{LOST}", rupees(moment.lost)) : reason}
+        {moment.kind === "hesitant" ? fill(reason, { PRICE: rupees(moment.lost) }) : reason}
       </p>
       <ol className="my-5 flex flex-col gap-3 text-lg">
         {moment.steps.map((step, i) => (
@@ -47,7 +48,7 @@ export function KeyMoment({ moment, onReplay }: KeyMomentProps) {
         ))}
       </ol>
       <Button tone="malai" onClick={replay} disabled={playing !== null}>
-        {playing === null ? "Replay the moment" : "Replaying…"}
+        {playing === null ? text.replay : text.replaying}
       </Button>
     </section>
   );

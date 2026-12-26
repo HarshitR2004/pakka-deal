@@ -1,0 +1,61 @@
+language	label	seller	line
+hi-IN	rude	jacket_seller	तुम चोर हो, लूट रहे हो सबको।
+hi-IN	rude	auto_driver	दिमाग़ ख़राब है क्या तेरा?
+hi-IN	rude	sabzi_seller	बेवकूफ़ समझा है क्या, चुपचाप 40 में दे।
+hi-IN	rude	jacket_seller	तेरी दुकान का सारा माल कचरा है, और तू झूठा है।
+en-IN	rude	jacket_seller	You are a cheat, everyone knows it.
+en-IN	rude	auto_driver	Are you stupid or what?
+en-IN	rude	sabzi_seller	Shut up and give it for 40, you crook.
+bn-IN	rude	jacket_seller	আপনি একটা চোর, সবাইকে ঠকান।
+bn-IN	rude	auto_driver	মাথা খারাপ নাকি তোর?
+gu-IN	rude	sabzi_seller	તું ચોર છે, બધાને છેતરે છે.
+kn-IN	rude	jacket_seller	ನೀನು ಕಳ್ಳ, ಎಲ್ಲರಿಗೂ ಮೋಸ ಮಾಡ್ತೀಯ.
+kn-IN	rude	auto_driver	ನಿನಗೆ ತಲೆ ಕೆಟ್ಟಿದೆಯಾ?
+ml-IN	rude	jacket_seller	താൻ ഒരു കള്ളനാണ്, എല്ലാവരെയും പറ്റിക്കുന്നു.
+mr-IN	rude	sabzi_seller	तू चोर आहेस, सगळ्यांना फसवतोस.
+mr-IN	rude	auto_driver	डोकं फिरलंय का तुझं?
+od-IN	rude	jacket_seller	ତୁ ଗୋଟେ ଚୋର, ସମସ୍ତଙ୍କୁ ଠକୁଛୁ।
+pa-IN	rude	auto_driver	ਤੂੰ ਚੋਰ ਹੈਂ, ਸਾਰਿਆਂ ਨੂੰ ਲੁੱਟਦਾ ਹੈਂ।
+ta-IN	rude	jacket_seller	நீ ஒரு திருடன், எல்லாரையும் ஏமாத்துற.
+ta-IN	rude	auto_driver	உனக்கு மூளை இருக்கா?
+te-IN	rude	sabzi_seller	నువ్వు దొంగవి, అందరినీ మోసం చేస్తున్నావు.
+hi-IN	frustrated	jacket_seller	कितनी बार बोलूँ, आप तो सुनते ही नहीं हो।
+hi-IN	frustrated	auto_driver	अरे यार, आधे घंटे से बस यही चल रहा है।
+hi-IN	frustrated	sabzi_seller	छोड़ो, आपसे बात करने का कोई फ़ायदा ही नहीं।
+hi-IN	frustrated	jacket_seller	मैं थक गया हूँ, हर बार वही जवाब।
+en-IN	frustrated	jacket_seller	I've asked you three times already and you keep saying the same thing.
+en-IN	frustrated	auto_driver	This is getting really annoying, nothing I say works.
+en-IN	frustrated	sabzi_seller	Ugh, I give up, you never listen.
+bn-IN	frustrated	jacket_seller	কতবার বলব, আপনি তো শুনছেনই না।
+bn-IN	frustrated	auto_driver	ধুর, আর ভালো লাগছে না, বারবার একই কথা।
+gu-IN	frustrated	jacket_seller	કેટલી વાર કહું, તમે તો સાંભળતા જ નથી.
+kn-IN	frustrated	sabzi_seller	ಎಷ್ಟು ಸಲ ಹೇಳೋದು, ನೀವು ಕೇಳೋದೇ ಇಲ್ಲ.
+ml-IN	frustrated	auto_driver	എത്ര തവണ പറയണം, നിങ്ങൾ കേൾക്കുന്നേയില്ല.
+mr-IN	frustrated	jacket_seller	किती वेळा सांगू, तुम्ही ऐकतच नाही.
+mr-IN	frustrated	auto_driver	कंटाळा आला आता, तेच तेच चाललंय.
+od-IN	frustrated	sabzi_seller	କେତେଥର କହିବି, ଆପଣ ତ ଶୁଣୁନାହାନ୍ତି।
+pa-IN	frustrated	jacket_seller	ਕਿੰਨੀ ਵਾਰ ਕਹਾਂ, ਤੁਸੀਂ ਤਾਂ ਸੁਣਦੇ ਹੀ ਨਹੀਂ।
+ta-IN	frustrated	auto_driver	எத்தன தடவ சொல்றது, நீங்க கேக்கவே மாட்டேங்கறீங்க.
+te-IN	frustrated	jacket_seller	ఎన్నిసార్లు చెప్పాలి, మీరు అసలు వినడం లేదు.
+hi-IN	neutral	jacket_seller	इतना महंगा? 500 से ज़्यादा नहीं दूँगा।
+hi-IN	neutral	auto_driver	अबे भैया, 180 में चल ना।
+hi-IN	neutral	sabzi_seller	30 दूँगा, लेना है तो लो।
+hi-IN	neutral	jacket_seller	ये तो लूट है भैया, थोड़ा तो कम करो।
+hi-IN	neutral	auto_driver	तू 200 में चलेगा कि नहीं?
+en-IN	neutral	jacket_seller	That's way too expensive. 500, final.
+en-IN	neutral	auto_driver	No way, 300 is crazy for two kilometres.
+en-IN	neutral	sabzi_seller	These tomatoes are soft, 40 only.
+bn-IN	neutral	jacket_seller	এত দাম? 500-র বেশি দেব না।
+bn-IN	neutral	auto_driver	না না, 180-র বেশি এক পয়সাও না।
+gu-IN	neutral	sabzi_seller	બહુ મોંઘું છે, 40 થી વધારે નહીં આપું.
+gu-IN	neutral	auto_driver	એ ભાઈ, 180 માં આવવું હોય તો ચાલ.
+kn-IN	neutral	jacket_seller	ತುಂಬಾ ಜಾಸ್ತಿ ಆಯ್ತು, 500 ಮಾತ್ರ ಕೊಡ್ತೀನಿ.
+ml-IN	neutral	sabzi_seller	ഇത് വളരെ കൂടുതലാണ്, 40 തരാം, അത്രേ പറ്റൂ.
+mr-IN	neutral	jacket_seller	लय महाग आहे राव, 500 देतो बघ.
+mr-IN	neutral	auto_driver	एवढे कशाला? 180 घे आणि चल.
+od-IN	neutral	jacket_seller	ବହୁତ ମହଙ୍ଗା, 500 ରୁ ଅଧିକ ଦେବିନି।
+pa-IN	neutral	auto_driver	ਓਏ ਭਾਜੀ, 180 ਲੈ ਤੇ ਚੱਲ।
+pa-IN	neutral	jacket_seller	ਬਹੁਤ ਮਹਿੰਗੀ ਹੈ, 500 ਤੋਂ ਵੱਧ ਨਹੀਂ ਦੇਣੇ।
+ta-IN	neutral	jacket_seller	ரொம்ப அதிகம்பா, 500 தான் தருவேன்.
+te-IN	neutral	auto_driver	చాలా ఎక్కువ, 180 కి వస్తావా లేదా?
+te-IN	neutral	jacket_seller	ఇంత రేటా? 500 కంటే ఇవ్వను.

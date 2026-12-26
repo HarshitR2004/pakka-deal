@@ -6,20 +6,13 @@ import { MicPanel } from "@/components/ui/MicPanel";
 import type { Level } from "@/content/levels";
 import type { useMic } from "@/hooks/useMic";
 import type { RoundState } from "@/hooks/useRound";
+import { useText } from "@/hooks/useText";
 import { useTyping } from "@/hooks/useTyping";
-import { rupees } from "@/lib/format";
-import type { Trouble } from "@/lib/protocol";
+import { fill, rupees } from "@/lib/format";
 import { Conversation } from "./Conversation";
 import { Prompt } from "./Prompt";
 import { Stage } from "./Stage";
 import { TypedLine } from "./TypedLine";
-
-const TROUBLE: Record<Trouble, string> = {
-  crowded: "The market is crowded. Try again in a minute.",
-  lost: "The line to the seller dropped. That round doesn't count, so start again.",
-  refused: "This seller isn't in the market today. Pick another stall.",
-  unreachable: "The seller hasn't opened shop. Check that the game server is running, then try again.",
-};
 
 interface RoundScreenProps {
   level: Level;
@@ -31,6 +24,8 @@ interface RoundScreenProps {
 }
 
 export function RoundScreen({ level, state, mic, onStart, onBuy, onSay }: RoundScreenProps) {
+  const text = useText();
+  const { title, story, teaches } = text.sellers[level.seller];
   const typing = useTyping();
   // Words can give the mood away, so captions start off unless there is no voice to listen to.
   const [captionsChoice, setCaptions] = useState<boolean | null>(null);
@@ -40,30 +35,27 @@ export function RoundScreen({ level, state, mic, onStart, onBuy, onSay }: RoundS
     <main className="grid min-h-dvh grid-rows-[auto_1fr] lg:grid-cols-[3fr_2fr] lg:grid-rows-1">
       <Stage level={level} state={state} />
       <section
-        aria-label="Your side"
+        aria-label={text.yourSide}
         className="flex flex-col gap-4 bg-neel px-5 py-4 text-malai sm:px-8 lg:justify-center lg:gap-5 lg:px-12"
       >
         {state.phase === "ready" ? (
           <>
             <div>
-              <h1 className="font-sign text-4xl leading-tight lg:text-5xl">{level.title}</h1>
-              <p className="mt-3 text-xl text-pretty">{level.story}</p>
-              <p className="mt-3 text-lg font-semibold text-haldi">{level.teaches}.</p>
+              <h1 className="font-sign text-4xl leading-tight lg:text-5xl indic:leading-snug">{title}</h1>
+              <p className="mt-3 text-xl text-pretty">{story}</p>
+              <p className="mt-3 text-lg font-semibold text-haldi">{teaches}</p>
             </div>
             {state.trouble && (
               <p role="alert" className="text-lg font-semibold">
-                {TROUBLE[state.trouble]}
+                {text.trouble[state.trouble]}
               </p>
             )}
             {mic.status === "off" || mic.status === "on" ? (
               <>
                 <Button onClick={onStart} className="self-start">
-                  Start bargaining
+                  {text.startBargaining}
                 </Button>
-                <p>
-                  Bargain by speaking, in Hindi, English or a mix. Polite is fine, but unsure costs you. When you like
-                  the price, press Buy.
-                </p>
+                <p>{text.howTo}</p>
               </>
             ) : (
               <MicPanel status={mic.status} meterRef={mic.meterRef} onStart={onStart} />
@@ -75,7 +67,7 @@ export function RoundScreen({ level, state, mic, onStart, onBuy, onSay }: RoundS
             <Prompt {...state} />
             <Button onClick={onBuy} disabled={!state.canBuy} className="w-full">
               <span key={state.price} className="inline-block animate-pop pt-1 text-2xl">
-                Buy for {rupees(state.price)}
+                {fill(text.buy, { PRICE: rupees(state.price) })}
               </span>
             </Button>
             {typing && !state.hasVoice && <TypedLine onSay={onSay} />}

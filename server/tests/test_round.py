@@ -31,7 +31,7 @@ class FakeEars:
         self.audio = 0
 
     @asynccontextmanager
-    async def listen(self, _):
+    async def listen(self, *_):
         self.connections += 1
         yield self
 
@@ -205,7 +205,7 @@ class WholeRounds(RoundTest):
     async def test_auto_driver_round(self):
         reveal = await self.play("200 में चलो", "रहने दो", BUY, level=3, first_ever=True, mood="hurried", secret=180)
         self.assertEqual(self.prices(), [300, 255, 205])  # exactly 252, then 201.6
-        self.assertEqual(self.sent[0], {"type": "round_started", "item": "Ride to the station", "first_price": 300})
+        self.assertEqual(self.sent[0], {"type": "round_started", "item": "Ride to the station", "first_price": 300, "leave": "Rehne do"})
         self.assertEqual((reveal["final_price"], reveal["stars"], reveal["mood"]), (205, 3, "hurried"))
 
     async def test_seller_holds_when_rounding_hides_the_discount(self):
@@ -399,7 +399,7 @@ class Button(RoundTest):
             await self.run_until(lambda: len(self.spoken()) > turn and self.sent[-1] == {**self.sent[-1], "type": "state", "phase": phase}, *before, "ठीक है")
             price = self.prices()[-1]
             self.assertEqual(self.spoken()[-1], "your_call")
-            self.assertIn({"type": "hint", "text": f"Press Buy for ₹{price:,}", "say": ""}, self.sent)
+            self.assertIn({"type": "hint", "kind": "buy", "text": f"Press Buy for ₹{price:,}", "say": ""}, self.sent)
             self.assertIsNone(self.round.game.outcome)
             await self.press(price)
             await self.finish()
@@ -408,7 +408,7 @@ class Button(RoundTest):
     async def test_own_offer_accepted_then_pressed(self):
         await self.run_until(lambda: self.turns("waiting") == 2, "1100 में दे दो")
         self.assertEqual((self.spoken()[-1], self.round.game.outcome), ("agree", None))
-        self.assertIn({"type": "hint", "text": "Press Buy for ₹1,100", "say": ""}, self.sent)
+        self.assertIn({"type": "hint", "kind": "buy", "text": "Press Buy for ₹1,100", "say": ""}, self.sent)
         await self.press(1100)
         await self.finish()
         self.assertEqual(self.closed(1100)["key_moment"]["kind"], "overpaid")

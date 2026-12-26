@@ -5,18 +5,23 @@ A spoken yes never closes a deal, so every round says "ठीक है" first a
 Start the server first (python main.py), then: python check_round.py [first] [jacket] [auto] [interrupt] [shy]
 
 "shy" plays each seller once with a hesitant ask: tomatoes repairs it, the other two say it again after the round.
+A language code, such as ta-IN, plays one round in that language with the lines the game itself suggests.
 """
 
 import asyncio
 import json
+import os
 import statistics
 import sys
 import time
 
 from websockets.asyncio.client import connect
 
+import characters
 import sarvam
-from check_voice import PIECE, PLAYER_DELIVERY, PLAYER_VOICE, audio, trim_end
+from check_language import PLAYERS
+from check_voice import PIECE, PLAYER_DELIVERY, PLAYER_VOICE, trim_end
+from round_manager import LEVELS
 
 BUY = "(presses Buy)"
 BUY_WHILE_TALKING = "(presses Buy while the seller is talking)"
@@ -33,6 +38,22 @@ ROUNDS = {
 }
 
 
+# The seller for each language, so every seller is heard in several of them.
+LANGUAGE_LEVELS = {
+    "en-IN": 2, "ta-IN": 3, "te-IN": 1, "kn-IN": 2, "ml-IN": 3, "mr-IN": 1, "od-IN": 2, "bn-IN": 3, "gu-IN": 1, "pa-IN": 2,
+}
+
+
+async def play_language(code: str) -> list[float]:
+    level = LANGUAGE_LEVELS[code]
+    seller = characters.load(LEVELS[level], code)
+    offer = {1: "40", 2: "800", 3: "200"}[level]
+    yes = next(example["say"] for example in seller["language"]["judge_examples"] if example["move"] == "accept")
+    lines = [seller["firm_request"], seller["firm_ask"].replace("{PRICE}", offer), seller["language"]["leave"], yes, BUY]
+    waits, _ = await talk(code, {"type": "start_round", "level": level, "first_ever": False, "language": code}, lines, code)
+    return waits
+
+
 async def play(name: str) -> list[float]:
     level, first_ever, lines = ROUNDS[name]
     waits, moment = await talk(name, {"type": "start_round", "level": level, "first_ever": first_ever}, lines)
@@ -43,15 +64,20 @@ async def play(name: str) -> list[float]:
     return waits
 
 
-async def talk(name: str, start: dict, lines: list[str]) -> tuple[list[float], dict]:
-    sounds = [line if line in BUTTONS else trim_end(await audio(line, PLAYER_VOICE, PLAYER_DELIVERY, sarvam.MIC_RATE)) for line in lines]
+async def talk(name: str, start: dict, lines: list[str], code: str = characters.HINDI) -> tuple[list[float], dict]:
+    voice = PLAYER_VOICE if code == characters.HINDI else PLAYERS[code]
+    sounds = [
+        line if line in BUTTONS
+        else trim_end(b"".join([part async for part in sarvam.speak(line, voice, PLAYER_DELIVERY, sarvam.MIC_RATE, code)]))
+        for line in lines
+    ]
     log, waits, moment = [], [], {}
     pending: list[bytes] = []  # what the mic will pick up next
     stopped = None  # when the player's voice last ended
     tasks = set()
     price = 0
 
-    async with connect("ws://localhost:8000/ws/round", origin="http://localhost:3000") as socket:
+    async with connect(f"ws://localhost:{os.environ.get('PORT', 8000)}/ws/round", origin="http://localhost:3000") as socket:
         async def mic():
             nonlocal stopped
             start, count = time.perf_counter(), 0
@@ -127,8 +153,9 @@ async def talk(name: str, start: dict, lines: list[str]) -> tuple[list[float], d
 
 async def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
-    names = [name for name in ROUNDS if name.split("-")[0] in sys.argv[1:]] or list(ROUNDS)
-    results = await asyncio.gather(*(asyncio.wait_for(play(name), 100) for name in names), return_exceptions=True)
+    names = [name for name in (*ROUNDS, *LANGUAGE_LEVELS) if name in sys.argv[1:] or name.split("-")[0] in sys.argv[1:]] or list(ROUNDS)
+    rounds = (play_language(name) if name in LANGUAGE_LEVELS else play(name) for name in names)
+    results = await asyncio.gather(*(asyncio.wait_for(each, 100) for each in rounds), return_exceptions=True)
     waits = []
     for name, result in zip(names, results):
         if isinstance(result, BaseException):

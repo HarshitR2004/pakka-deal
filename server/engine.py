@@ -15,6 +15,7 @@ class Move:
     reason_type: str | None = None
     repeated: bool = False
     hesitant: bool = False  # asked as if it might be refused; judged from the words only
+    tone: str | None = None  # "rude" (insults the seller) or "frustrated", also from the words only
 
 
 @dataclass(frozen=True)
@@ -85,6 +86,7 @@ class Round:
     price: Fraction = field(init=False)
     agreed: int | None = None  # an offer of the player's that the seller took: the price shown is never above it again
     asks: int = 0
+    lost_ask: bool = False  # the seller hears one ask fewer after an insult, once a round
     best_offer: int | None = None
     reasons: list[str] = field(default_factory=list)
     insults: int = 0
@@ -127,6 +129,12 @@ class Round:
     def play(self, move: Move) -> Result:
         if self.outcome:
             raise ValueError("The round is over")
+        result = self._play(move)
+        if move.tone == "rude" and not self.lost_ask and self.rules.asks - self.asks > 1:
+            self.lost_ask = True  # after the line itself is answered, and never the only ask left
+        return result
+
+    def _play(self, move: Move) -> Result:
         if move.kind == "accept":
             return self._say("your_call")  # Speech never closes a deal.
         if self.choosing:
@@ -139,6 +147,9 @@ class Round:
         return self._say("chat" if move.kind == "small_talk" else "ask_again")
 
     def _ask(self, move: Move) -> Result:
+        if move.tone == "rude" and move.kind == "reason" and (move.strength == 1 or move.reason_type == "other"):
+            # Only an insult. The judge may rate "you rob everyone" as a strong reason, but its type is always "other".
+            return self._say("last_price" if self.last_price else "firm")
         amount = move.amount if move.kind != "reason" else None
         if amount is not None and amount >= self.price:
             self.agreed = min(amount, self.shown)
@@ -157,7 +168,7 @@ class Round:
             return self._say("last_price")
         if not effects:
             return self._say("hold")
-        if self.asks >= self.rules.asks:
+        if self.asks >= self.rules.asks - self.lost_ask:
             self.last_price = True
             self.waiting = None
             self._remember("asked_too_much")

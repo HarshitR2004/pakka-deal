@@ -1,8 +1,10 @@
 /**
  * Messages between the browser and the game server, as listed in ARCHITECTURE.md section 7.
  * Audio travels beside them as binary frames: the mic at 16 kHz and the seller at 24 kHz, both mono PCM16.
- * `say` and `heard` exist only for the stand-in seller, which can't hear or speak.
+ * Seller lines and lines for the player to say come in the language of the round.
+ * The `say` and `heard` messages exist only for the stand-in seller, which can't hear or speak.
  */
+import type { LanguageCode } from "@/content/languages";
 import type { LevelId } from "@/content/levels";
 
 export type Mood = "cheerful" | "hurried" | "grumpy";
@@ -16,6 +18,8 @@ export type KeyMomentKind =
   | "never_walked_away"
   | "took_first_price"
   | "offended";
+
+export type HintKind = "try" | "now" | "could" | "buy";
 
 export interface MomentStep {
   who: "you" | "seller";
@@ -54,7 +58,8 @@ export interface Reveal {
 }
 
 export type ClientMessage =
-  | { type: "start_round"; level: LevelId; first_ever: boolean }
+  /** The seller speaks `language`. "Say it again" keeps it. */
+  | { type: "start_round"; level: LevelId; first_ever: boolean; language: LanguageCode }
   /** Opens a connection instead of `start_round`: the seller hears a hesitant line said again. */
   | { type: "say_again"; id: string }
   /** The only way to close a deal. If the seller has just come down further, the player pays the lower price. */
@@ -63,14 +68,15 @@ export type ClientMessage =
   | { type: "playback_done"; line_id: string };
 
 export type ServerMessage =
-  | { type: "round_started"; item: string; first_price: number }
+  /** `leave` is what to say to walk away for good. */
+  | { type: "round_started"; item: string; first_price: number; leave: string }
   | { type: "line_started"; line_id: string; text: string }
   | { type: "line_ended"; line_id: string }
   | { type: "stop_audio" }
   | { type: "heard"; text: string }
   | { type: "state"; current_price: number; phase: Phase }
-  /** `text` marks where a line to say goes with {SAY}. Without one, it is the whole hint. */
-  | { type: "hint"; text: string; say: string }
+  /** `say` is a line to try, or empty for "buy". The words around it are in content/text. */
+  | { type: "hint"; kind: HintKind; say: string }
   | { type: "trouble"; reason: Trouble }
   | { type: "round_ended"; reveal: Reveal }
   /** Ends a `say_again` connection. Never changes the stars or the result. */

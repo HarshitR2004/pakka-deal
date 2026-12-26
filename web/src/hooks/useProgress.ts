@@ -1,12 +1,8 @@
-"use client";
-
-import { useMemo, useSyncExternalStore } from "react";
-import { parseProgress, readSaved, subscribe } from "@/lib/progress";
+import { useMemo } from "react";
+import { parseProgress, savedStars } from "@/lib/progress";
+import { useSaved } from "./useSaved";
 
 export function useProgress() {
-  const saved = useSyncExternalStore(subscribe, readSaved, () => "{}");
+  const saved = useSaved(savedStars);
   return useMemo(() => parseProgress(saved), [saved]);
 }
-
-/** False while the page first loads, before the saved stars can be read. */
-export const useProgressLoaded = () => useSyncExternalStore(subscribe, () => true, () => false);

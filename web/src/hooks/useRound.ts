@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useReducer, useRef, useState } from "react";
+import type { LanguageCode } from "@/content/languages";
 import type { Level } from "@/content/levels";
 import { Recording } from "@/lib/audio/recording";
 import { openRound } from "@/lib/connection";
-import { parseProgress, readSaved, saveStars } from "@/lib/progress";
+import { parseProgress, savedStars, saveStars } from "@/lib/progress";
 import { isLast } from "@/lib/protocol";
-import type { Phase, Reveal, RoundConnection, ServerMessage, Trouble } from "@/lib/protocol";
+import type { HintKind, Phase, Reveal, RoundConnection, ServerMessage, Trouble } from "@/lib/protocol";
 import { useMic } from "./useMic";
 
 /** Saying a hesitant line again: not tried yet, being said, or how the seller took it. */
@@ -21,7 +22,9 @@ export interface RoundState {
   canBuy: boolean;
   sellerLine: { id: string; text: string } | null;
   playerLine: string | null;
-  hint: { text: string; say: string } | null;
+  hint: { kind: HintKind; say: string } | null;
+  /** What to say to walk away, in the language of the round. */
+  leave: string;
   trouble: Trouble | null;
   reveal: Reveal | null;
   again: Again;
@@ -37,6 +40,7 @@ const newRound = (level: Level): RoundState => ({
   sellerLine: null,
   playerLine: null,
   hint: null,
+  leave: "",
   trouble: null,
   reveal: null,
   again: "untried",
@@ -60,7 +64,7 @@ function reduce(state: RoundState, action: Action): RoundState {
     case "saying_again":
       return { ...state, phase: "waiting", sellerLine: null, playerLine: null, trouble: null, again: "live" };
     case "round_started":
-      return { ...state, price: action.first_price };
+      return { ...state, price: action.first_price, leave: action.leave };
     case "line_started":
       return {
         ...state,
@@ -79,7 +83,7 @@ function reduce(state: RoundState, action: Action): RoundState {
         canBuy: state.canBuy || action.phase === "waiting" || action.current_price !== state.price,
       };
     case "hint":
-      return { ...state, hint: { text: action.text, say: action.say } };
+      return { ...state, hint: { kind: action.kind, say: action.say } };
     case "trouble":
       return { ...state, phase: "ready", trouble: action.reason, again: "untried" };
     case "line_ended":
@@ -93,7 +97,7 @@ function reduce(state: RoundState, action: Action): RoundState {
 }
 
 /** Runs rounds of a level. The mic is open only while a round is on. */
-export function useRound(level: Level) {
+export function useRound(level: Level, language: LanguageCode) {
   const [state, dispatch] = useReducer(reduce, level, newRound);
   const connection = useRef<RoundConnection | null>(null);
   const [recording] = useState(() => new Recording());
@@ -124,10 +128,10 @@ export function useRound(level: Level) {
     if (!(await mic.start())) return;
     connection.current?.close();
     recording.clear();
-    const firstEver = level.id === 1 && parseProgress(readSaved())[level.id] === undefined;
+    const firstEver = level.id === 1 && parseProgress(savedStars.read())[level.id] === undefined;
     const opened = connect();
     dispatch({ type: "opened", hasVoice: opened.hasVoice });
-    opened.send({ type: "start_round", level: level.id, first_ever: firstEver });
+    opened.send({ type: "start_round", level: level.id, first_ever: firstEver, language });
   }
 
   /** After the reveal, the player says their hesitant line again and hears the seller's answer. */

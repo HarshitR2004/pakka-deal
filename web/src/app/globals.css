@@ -32,9 +32,14 @@
 }
 
 @theme inline {
-  --font-sign: var(--font-yatra);
-  --font-sans: var(--font-anek);
+  --font-sign: var(--font-yatra), var(--font-sans);
+  --font-sans:
+    var(--font-anek), var(--font-bangla), var(--font-gujarati), var(--font-gurmukhi), var(--font-kannada),
+    var(--font-malayalam), var(--font-odia), var(--font-tamil), var(--font-telugu);
 }
+
+/* Screens in an Indian language. Those scripts reach further above and below the line. */
+@custom-variant indic (&:not(:lang(en)));
 
 @layer base {
   body {
@@ -55,9 +60,21 @@
   background-color: var(--plate);
 }
 
+/* Scripts the sign painter's typeface lacks are drawn in bold instead, never artificially thickened. */
+@utility font-sign {
+  font-weight: 700;
+  font-synthesis: none;
+
+  /* Its Marathi rules leave out the joined letters, so Marathi is set by its Hindi ones. */
+  &:lang(mr) {
+    -webkit-locale: "hi";
+    font-language-override: "HIN";
+  }
+}
+
 /* Hand-painted lettering with the solid drop shade used on trucks and shop boards. */
 @utility painted {
-  font-family: var(--font-sign);
+  @apply font-sign;
   text-shadow:
     0.02em 0.02em 0 var(--shade),
     0.04em 0.04em 0 var(--shade),

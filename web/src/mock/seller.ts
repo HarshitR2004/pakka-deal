@@ -3,6 +3,7 @@
  * Delete this folder once lib/connection.ts opens the real WebSocket.
  */
 import { getLevel, type Level } from "@/content/levels";
+import { en } from "@/content/text/en";
 import { roundUp } from "@/lib/bargain";
 import { rupees } from "@/lib/format";
 import type {
@@ -106,9 +107,9 @@ class MockRound {
     this.secret = firstEver ? 50 : Math.round(level.firstPrice * pick([0.56, 0.58, 0.6, 0.63, 0.65]));
     this.price = level.firstPrice;
 
-    emit({ type: "round_started", item: level.item, first_price: level.firstPrice });
+    emit({ type: "round_started", item: en.sellers[level.seller].item, first_price: level.firstPrice, leave: "Rehne do" });
     this.speak("greeting", () => {
-      if (firstEver) emit({ type: "hint", text: "Try: {SAY}", say: "Bhaiya, 40 mein do." });
+      if (firstEver) emit({ type: "hint", kind: "try", say: "Bhaiya, 40 mein do." });
     });
   }
 
@@ -191,7 +192,7 @@ class MockRound {
   /** Says the lower price. The first round also suggests what to say next. */
   private comeDown(next = "Rehne do, bhaiya.") {
     this.speak("discount", () => {
-      if (this.firstEver && !this.walked) this.emit({ type: "hint", text: "Now say {SAY}", say: next });
+      if (this.firstEver && !this.walked) this.emit({ type: "hint", kind: "now", say: next });
     });
   }
 
@@ -239,7 +240,7 @@ class MockRound {
   }
 
   private remindToBuy() {
-    this.emit({ type: "hint", text: `Press Buy for ${rupees(this.shown)}`, say: "" });
+    this.emit({ type: "hint", kind: "buy", say: "" });
   }
 
   private sell(price: number) {
@@ -300,7 +301,7 @@ class MockRound {
   private nudge() {
     this.nudged = true;
     this.speak("nudge", () => {
-      if (!this.firstEver) this.emit({ type: "hint", text: "You could say: {SAY}", say: "Thoda zyada hai, bhaiya." });
+      if (!this.firstEver) this.emit({ type: "hint", kind: "could", say: "Thoda zyada hai, bhaiya." });
     });
   }
 

@@ -22,10 +22,11 @@ class Before:
     game: Round
     recent: list[str]
     ask: Move | None = None
+    language: str = "hi-IN"
 
     def as_first_asked(self, move: Move) -> Move:
         """The suggested line leaves out any reason the player gave the first time. It still counts."""
-        firm = replace(self.ask, hesitant=False)
+        firm = replace(self.ask, hesitant=False, tone=move.tone)
         if firm.amount is None:
             suggested = move.kind == "reason" and move.reason_type == "other"
         else:

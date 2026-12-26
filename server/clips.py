@@ -9,7 +9,6 @@ import sarvam
 from replies import REACTIONS, format_price
 
 FOLDER = Path(__file__).with_name("clips")
-NUDGE = "बोलिए?"
 
 _few_at_once = asyncio.Semaphore(4)
 
@@ -18,17 +17,21 @@ async def get(text: str, character: dict, mood: str) -> bytes:
     """The whole clip. Raises if it isn't ready and Bulbul can't make it."""
     feel = character["moods"][mood]
     delivery = {name: feel[name] for name in ("pace", "loudness", "temperature")}
-    name = hashlib.sha256(repr((text, character["speaker"], delivery, sarvam.VOICE_RATE)).encode()).hexdigest()[:32]
+    name = hashlib.sha256(repr((sarvam.aloud(text, character["language"]["code"]), character["speaker"], delivery, sarvam.VOICE_RATE)).encode()).hexdigest()[:32]
     path = FOLDER / f"{name}.pcm"
     if path.exists():
         return path.read_bytes()
     async with _few_at_once:
-        audio = b"".join([chunk async for chunk in sarvam.speak(text, character["speaker"], delivery)])
+        audio = b"".join([chunk async for chunk in sarvam.speak(text, character["speaker"], delivery, sarvam.VOICE_RATE, character["language"]["code"])])
     if not audio:
         raise RuntimeError("Bulbul sent no audio")
     FOLDER.mkdir(exist_ok=True)
     path.write_bytes(audio)
     return audio
+
+
+def nudge(character: dict) -> str:
+    return character["language"]["nudge"]
 
 
 def greeting(character: dict, mood: str) -> str:
@@ -53,7 +56,7 @@ async def prepare(characters: list[dict]) -> None:
         for character in characters
         for mood in character["moods"]
         for text in [
-            NUDGE,
+            nudge(character),
             greeting(character, mood),
             call_back_opening(character, mood),
             *(fallback(character, mood, reaction) for reaction in REACTIONS),

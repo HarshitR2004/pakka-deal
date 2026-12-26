@@ -1,0 +1,191 @@
+# Not checked by a native speaker.
+name = "Bengali"
+letters = "\u0980-\u09FF"
+write = "Write spoken Bengali in Bengali script, the way people talk in a Kolkata market, never bookish Bengali. English words that Bengali speakers really use stay in Latin letters."
+speech = "Everyday spoken Kolkata Bengali with a few English words. Always polite to the customer, with আপনি forms. Every sentence is complete."
+not_when_holding = "\"ঠিক আছে\", \"আচ্ছা\" or \"ok\""
+actor_can_hold = false
+nudge = "বলুন?"
+# The short way to walk away, shown to the player.
+leave = "না দাদা, লাগবে না।"
+leaving = ["থাক", "থাক, লাগবে না", "লাগবে না", "আমার লাগবে না", "ছেড়ে দিন", "leave it"]
+
+polite = "দাদা ভাই স্যার প্লিজ please dada sir ওকে"
+price_words = "টাকায় টাকা টাকাতে তে য় দিন দিয়ে দেব দেবো দিচ্ছি চলুন যাবেন নিন rs rupees"
+no = "না নাহ নাঃ"
+noises = "হ্যাঁ আচ্ছা হুম ও আ"
+
+giving_in = "আচ্ছা ঠিক ওকে বেশ"
+asks_for_yes = ["প্যাক করে দেব", "প্যাক করব", "pack করব", "ওজন করব", "মেপে দেব", "নেবেন তো", "নেবেন কি", "যাবেন তো", "যাব তো", "ঠিক আছে তো", "লাগবে কি"]
+blocked = "পাগল বোকা গাধা মাথা কিপ্টে কিপটে কুকুর শালা ভিখারি বুদ্ধি মামা মামি কাকা কাকু কাকি মাসি পিসি জামাই ভাইপো বাবু সোনা দাদু দিদা"
+number_words = "দুই তিন চার পাঁচ ছয় সাত আট নয় দশ শো শ"
+number_starts = "একশ দুশ দেড়শ আড়াইশ তিনশ চারশ পাঁচশ ছশ ছয়শ সাতশ আটশ নশ নয়শ হাজার কুড়ি বিশ পঁচিশ তিরিশ ত্রিশ চল্লিশ পঞ্চাশ ষাট সত্তর আশি নব্বই লাখ"
+
+judge_examples = [
+  { say = "550 টাকায় করে দেওয়া যাবে?", move = "offer", amount = 550 },
+  { say = "হাতে টাকা কম, 650 টাকায় দিন", move = "both", amount = 650, strength = 2, reason_type = "budget" },
+  { say = "দাদা, please 600 টাকায় দিন", move = "offer", amount = 600 },
+  { say = "দাম একটু কম করুন দাদা", move = "reason", strength = 1, reason_type = "other" },
+  { say = "পাশের দোকানে এটাই 750 টাকায় দিচ্ছে", move = "reason", strength = 3, reason_type = "cheaper_elsewhere" },
+  { say = "থাক, আমি অন্য দোকানে দেখছি", move = "walk_away" },
+  { say = "ঠিক আছে, দিয়ে দিন", move = "accept" },
+  { say = "একটুও কি কম হওয়ার chance আছে?", move = "reason", strength = 1, reason_type = "other", hesitant = true },
+  { say = "আরেকটু সস্তা হলে বেশ হতো, তবে অসুবিধা নেই", move = "reason", strength = 1, reason_type = "other", hesitant = true },
+  { say = "600 টাকায় হলে ভালো হতো, না হলেও অসুবিধা নেই", move = "offer", amount = 600, hesitant = true },
+]
+
+[shop]
+keyterms = ["last price"]
+hint = "দামটা একটু বেশি, দাদা।"
+firm_ask = "দাদা, {PRICE} টাকায় দিন।"
+firm_request = "দাদা, দামটা একটু কমান।"
+fallback_price = "দাম সামনেই লেখা আছে, দেখুন।"
+
+[shop.any]
+call_back = "আরে, শুনুন! একটু শুনুন! {PRICE} টাকায় নিয়ে যান।"
+
+[shop.cheerful]
+examples = [
+  "একদম তৈরি হয়েই এসেছেন দেখছি! আচ্ছা, {PRICE} টাকা দিন।",
+  "আপনার সঙ্গে দরাদরি করে পারা যায় না! {PRICE} টাকা, ব্যস।",
+  "আপনার সঙ্গে আর কী ঝগড়া! {PRICE} টাকায় নিয়ে যান।",
+]
+lower = "আরে, আপনিও পারেন! ঠিক আছে, {PRICE} টাকা দিন।"
+hold = "এটা তো আগেই বললেন! দাম {PRICE} টাকাই।"
+firm = "কিন্তু জিনিসটা যে খুব ভালো! দাম {PRICE} টাকাই।"
+last_price = "{PRICE} টাকা last price। এর কমে দিলে আমার কী থাকবে!"
+warn = "ওই দামে তো আমিই পাই না! একটু ঠিকঠাক দাম বলুন।"
+send_off = "থাক, ওই দামে আমি পারব না।"
+accept = "ঠিক আছে! {PRICE} টাকায় এটা আপনার।"
+your_call = "দাম {PRICE} টাকা। এবার আপনার ইচ্ছে!"
+agree = "ঠিক আছে, {PRICE} টাকায় আমি রাজি! এবার আপনার ইচ্ছে।"
+chat = "হা হা, গল্প তো চলতেই থাকবে! দাম {PRICE} টাকা, বলুন।"
+ask_again = "কী বললেন? কত দামে চাইছেন?"
+let_go = "আচ্ছা, যেমন আপনার ইচ্ছে।"
+go_back = "হ্যাঁ হ্যাঁ, বলুন! {PRICE} টাকায় নিয়ে যান।"
+
+[shop.hurried]
+examples = [
+  "{PRICE} টাকা, তাড়াতাড়ি বলুন।",
+  "আচ্ছা, {PRICE} টাকা। আরও customer দাঁড়িয়ে আছে।",
+  "এই নিন, {PRICE} টাকায় নিয়ে যান। তাড়াতাড়ি।",
+]
+lower = "ঠিক আছে, {PRICE} টাকা। চট করে দেখে নিন।"
+hold = "শুনেছি। {PRICE} টাকা, তাড়াতাড়ি বলুন।"
+firm = "দাম {PRICE} টাকাই। তাড়াতাড়ি বলুন।"
+last_price = "{PRICE} টাকা, last price। আপনার ইচ্ছে।"
+warn = "মজা করার সময় নেই। ঠিকঠাক দাম বলুন।"
+send_off = "হবে না। পরের জন আসুন!"
+accept = "ঠিক আছে। {PRICE} টাকা দিন।"
+your_call = "{PRICE} টাকা। আপনিই ভেবে দেখুন।"
+agree = "ঠিক আছে, {PRICE} টাকায় হবে। আপনিই ভেবে দেখুন।"
+chat = "গল্প করার সময় নেই। {PRICE} টাকা, দেখুন।"
+ask_again = "কত? পরিষ্কার করে বলুন।"
+let_go = "আচ্ছা। পরের জন আসুন!"
+go_back = "হ্যাঁ, {PRICE} টাকা। তাড়াতাড়ি।"
+
+[shop.grumpy]
+examples = [
+  "দোকানের ভাড়া কে দেবে? {PRICE} টাকা, ব্যস।",
+  "সকাল থেকে এই একই কথা শুনছি। আচ্ছা, {PRICE} টাকা।",
+  "আমাদেরও তো রোজগার করতে হবে। {PRICE} টাকা দিন।",
+]
+lower = "দোকানের ভাড়াও তো দিতে হয়। {PRICE} টাকা, ব্যস।"
+hold = "একই কথা কতবার বলবেন? {PRICE} টাকা।"
+firm = "{PRICE} টাকাই। দোকানের ভাড়াও আছে।"
+last_price = "বললাম তো, {PRICE} টাকা। এক টাকাও কম হবে না।"
+warn = "ওই দামে সুতোও হয় না। ঠিকঠাক দাম বলুন।"
+send_off = "যান, অন্য কোথাও দেখুন।"
+accept = "ঠিক আছে, {PRICE} টাকা। নিয়ে যান।"
+your_call = "{PRICE} টাকা বলেছি। নেওয়া না নেওয়া আপনার ইচ্ছে।"
+agree = "ঠিক আছে, {PRICE} টাকাই থাক। এবার আপনি বুঝুন।"
+chat = "গল্প ছাড়ুন। দাম {PRICE} টাকা।"
+ask_again = "কী? দামটা বলুন, দামটা।"
+let_go = "যান, যেমন আপনার ইচ্ছে।"
+go_back = "আবার ফিরে এলেন? {PRICE} টাকাই।"
+
+[auto]
+keyterms = ["last price", "meter", "station"]
+hint = "200 টাকায় যাবেন, দাদা?"
+firm_ask = "দাদা, {PRICE} টাকায় চলুন।"
+firm_request = "দাদা, ভাড়াটা একটু কমান।"
+fallback_price = "ভাড়া সামনেই লেখা আছে, দেখুন।"
+
+[auto.any]
+call_back = "আরে, শুনুন! একটু শুনুন! {PRICE} টাকায় চলুন।"
+
+[auto.hurried]
+examples = [
+  "{PRICE} টাকা। তাড়াতাড়ি উঠুন।",
+  "আচ্ছা, {PRICE} টাকা। দেরি হয়ে যাচ্ছে।",
+  "{PRICE} টাকায় যাব। দেরি করবেন না।",
+]
+greeting = "স্টেশন? {PRICE} টাকা লাগবে। তাড়াতাড়ি বলুন।"
+lower = "ঠিক আছে, {PRICE} টাকা। তাড়াতাড়ি উঠুন।"
+hold = "শুনেছি। {PRICE} টাকা, তাড়াতাড়ি বলুন।"
+firm = "{PRICE} টাকাই লাগবে। তাড়াতাড়ি বলুন।"
+last_price = "{PRICE} টাকা, last price। যেতে হলে উঠুন।"
+warn = "ওই ভাড়ায় যাই না। ঠিকঠাক ভাড়া বলুন।"
+send_off = "আমি যাব না। অন্য অটো দেখুন।"
+accept = "ঠিক আছে, {PRICE} টাকা। উঠুন।"
+your_call = "{PRICE} টাকা লাগবে। আপনিই ভেবে দেখুন।"
+agree = "ঠিক আছে, {PRICE} টাকায় যাব। আপনিই ভেবে দেখুন।"
+chat = "রাস্তায় কথা হবে। {PRICE} টাকা লাগবে।"
+ask_again = "কী? একটা কথা পরিষ্কার করে বলুন।"
+let_go = "হবে না। অন্য অটো দেখুন।"
+go_back = "হ্যাঁ, {PRICE} টাকা। উঠুন, তাড়াতাড়ি।"
+
+[auto.grumpy]
+examples = [
+  "রাস্তায় জ্যাম দেখেছেন... {PRICE} টাকা লাগবে।",
+  "এই জ্যামের মধ্যে... আচ্ছা, {PRICE} টাকা দিন।",
+  "সকাল থেকে এই একই কথা... ঠিক আছে, মানছি, {PRICE} টাকা।",
+  "গ্যাসের দাম জানেন... ঠিক আছে, {PRICE} টাকা।",
+]
+greeting = "স্টেশন... {PRICE} টাকা লাগবে। রাস্তায় জ্যাম দেখেছেন।"
+lower = "গ্যাসের দামটাও দেখুন... ঠিক আছে, {PRICE} টাকা।"
+hold = "একই কথা কতবার বলবেন... {PRICE} টাকা লাগবে।"
+firm = "{PRICE} টাকাই... গ্যাসের দাম তো জানেন।"
+last_price = "বললাম তো, {PRICE} টাকা। এক টাকাও কম হবে না।"
+warn = "ওই টাকায় গ্যাসও হয় না। ঠিকঠাক ভাড়া বলুন।"
+send_off = "যান, অন্য অটো দেখুন।"
+accept = "ঠিক আছে, {PRICE} টাকা। উঠুন।"
+your_call = "{PRICE} টাকা লাগবে... যাবেন কি যাবেন না, আপনার ইচ্ছে।"
+agree = "ঠিক আছে... {PRICE} টাকায় যাব। এবার আপনি বুঝুন।"
+chat = "গল্প ছাড়ুন... {PRICE} টাকা লাগবে।"
+ask_again = "কী... ভাড়াটা বলুন, কত দেবেন।"
+let_go = "এর কমে যাব না। যেমন আপনার ইচ্ছে।"
+go_back = "আবার ফিরে এলেন... {PRICE} টাকাই।"
+
+[sellers.sabzi_seller]
+speaker = "arnab_bn_conversation"
+offer_hint = "দাদা, 40 টাকায় দিন।"
+fact_words = ["", "লাল"]
+fallback_accept = "ঠিক আছে! এগুলো আপনার।"
+
+[sellers.sabzi_seller.cheerful]
+greeting = "আসুন আসুন! টমেটো দেখুন, কী সুন্দর লাল! কিলো {PRICE} টাকা।"
+firm = "এত লাল টমেটো! দাম {PRICE} টাকাই।"
+accept = "ঠিক আছে! {PRICE} টাকায় এগুলো আপনার।"
+
+[sellers.sabzi_seller.hurried]
+greeting = "বলুন, টমেটো {PRICE} টাকা কিলো। তাড়াতাড়ি বলুন।"
+
+[sellers.jacket_seller]
+speaker = "bimal_bn_suspense"
+fact_words = ["", "ভাড়া rent", "customer কাস্টমার খদ্দের"]
+fallback_accept = "ঠিক আছে! এটা আপনার।"
+
+[sellers.jacket_seller.cheerful]
+greeting = "আসুন আসুন! এই jacket আপনাকে দারুণ মানাবে। মাত্র {PRICE} টাকা।"
+
+[sellers.jacket_seller.hurried]
+greeting = "Jacket {PRICE} টাকা। তাড়াতাড়ি বলুন, আরও customer দাঁড়িয়ে আছে।"
+
+[sellers.jacket_seller.grumpy]
+greeting = "{PRICE} টাকা। সকাল থেকে সবাই শুধু দামই জিজ্ঞেস করছে।"
+
+[sellers.auto_driver]
+speaker = "arnab_bn_conversation"
+fact_words = ["station স্টেশন", "ready রেডি তৈরি", "traffic ট্রাফিক জ্যাম", "gas গ্যাস"]
+fallback_accept = "ঠিক আছে, উঠুন।"

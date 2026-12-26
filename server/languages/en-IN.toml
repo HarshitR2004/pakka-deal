@@ -1,0 +1,192 @@
+# Not checked by a native speaker.
+name = "English"
+letters = "A-Za-z"
+write = "Write everyday Indian market English, in Latin letters only."
+speech = "Everyday Indian English, the way a street seller speaks it. Speaks to the customer directly, but never puts a loose \"you\" at the end of a sentence."
+not_when_holding = "\"okay\", \"fine\" or \"alright\""
+word_scale = 1.5  # "I'll" counts as two words
+nudge = "Yes, tell me?"
+# The short way to walk away, shown to the player.
+leave = "No thanks, leave it."
+leaving = ["leave it", "forget it", "never mind leave it", "I don't want it"]
+
+# Words the simple rules may ignore, and the only other words allowed beside a bare price.
+polite = "bhaiya brother boss sir uncle please okay ok so hey thanks thank you arre"
+price_words = "rs rupees rupee i ll will give it go for pay only take final do at my offer is just to the station you"
+no = "no nope nah"
+noises = "yes yeah right okay ok hmm uh um"
+
+giving_in = "fine alright"
+asks_for_yes = ["shall i pack", "should i pack", "pack it for you", "shall i weigh", "shall we go", "will you take it", "do you want it", "yes or no", "do we have a deal", "ready to go", "you taking it"]
+blocked = "stupid idiot fool crazy dumb cheapskate miser beggar brain shut damn uncle aunty auntie beta son dear darling"
+# Whole words that show the actor has slipped into another language.
+other_language = "hai hain ho kya kyun kitna kitne toh raha rahe rahi nahi aap mera kaunsa kaun bhi ki ke ka ko jana chahiye lo karo venam enna enikku illa vendam bolo"
+number_words = "two three four five six seven eight nine ten eleven twelve fifteen half"
+number_starts = "hundred thousand twenty thirty forty fifty sixty seventy eighty ninety"
+
+judge_examples = [
+  { say = "Can you make it 550?", move = "offer", amount = 550 },
+  { say = "I'm short of money, do it for 650", move = "both", amount = 650, strength = 2, reason_type = "budget" },
+  { say = "Bhaiya, please give it for 600", move = "offer", amount = 600 },
+  { say = "Please bring the price down a bit", move = "reason", strength = 1, reason_type = "other" },
+  { say = "The next stall sells the same one for 750", move = "reason", strength = 3, reason_type = "cheaper_elsewhere" },
+  { say = "No thanks, I'll look somewhere else", move = "walk_away" },
+  { say = "Okay, I'll take it", move = "accept" },
+  { say = "Is there any chance of a small discount?", move = "reason", strength = 1, reason_type = "other", hesitant = true },
+  { say = "600 maybe, but it's fine if not", move = "offer", amount = 600, hesitant = true },
+]
+
+[shop]
+keyterms = []
+hint = "It's a bit too much, bhaiya."
+firm_ask = "Bhaiya, please give it for {PRICE}."
+firm_request = "Bhaiya, please reduce the price a little."
+fallback_price = "The price is written right there, please look."
+
+[shop.any]
+call_back = "Hey, listen! Listen, please! Take it for {PRICE}."
+
+[shop.cheerful]
+examples = [
+  "Oh, you came fully prepared! Come on, give me {PRICE}.",
+  "You drive a hard bargain! {PRICE}, that's it.",
+  "How can I fight with you! Take it for {PRICE}.",
+]
+lower = "Oh, you're too good! Come on, give me {PRICE}."
+hold = "You said that already, my friend! It's still {PRICE}."
+firm = "But it's such good stuff! It's still {PRICE}."
+last_price = "{PRICE} is my last price. Any lower and what do I take home!"
+warn = "Even I don't get it at that price! Please tell me a proper price."
+send_off = "Let it be, my friend, I can't do it at that price."
+accept = "Done! It's yours for {PRICE}."
+your_call = "It's {PRICE}, my friend. The rest is up to you!"
+agree = "Alright, {PRICE} works for me! Now it's up to you."
+chat = "Haha, we can chat all day! It's {PRICE}, tell me."
+ask_again = "Sorry, what did you say? What price do you want?"
+let_go = "Alright, my friend, as you wish."
+go_back = "Yes, yes, tell me! Take it for {PRICE}."
+
+[shop.hurried]
+examples = [
+  "{PRICE}, quickly please.",
+  "Come, {PRICE}. Other customers are waiting.",
+  "Fine, {PRICE}. Have a quick look.",
+]
+lower = "Fine, {PRICE}. Have a quick look."
+hold = "I heard you. {PRICE}, quickly please."
+firm = "It's still {PRICE}. Quickly please."
+last_price = "{PRICE}, last price. Up to you."
+warn = "No time for jokes. Tell me a proper price."
+send_off = "Not possible. Next!"
+accept = "Done. {PRICE} please."
+your_call = "It's {PRICE}. You decide."
+agree = "Fine, {PRICE} is okay. You decide."
+chat = "No time to chat. {PRICE}, have a look."
+ask_again = "How much? Say it clearly."
+let_go = "Fine. Next!"
+go_back = "Yes, {PRICE}. Quickly."
+
+[shop.grumpy]
+examples = [
+  "Who will pay my shop rent? {PRICE}, that's it.",
+  "I've been hearing this since morning. Fine, {PRICE}.",
+  "I also have to earn something. Give me {PRICE}.",
+]
+lower = "I have shop rent to pay too. {PRICE}, that's it."
+hold = "How many times will you say the same thing? {PRICE}."
+firm = "It's still {PRICE}. I have rent to pay too."
+last_price = "I told you, {PRICE}. Not one rupee less."
+warn = "That won't even pay for the thread. Tell me a proper price."
+send_off = "Go, please look somewhere else."
+accept = "Okay, {PRICE}. Take it."
+your_call = "I said {PRICE}. Taking it or not is up to you."
+agree = "Okay, {PRICE} it is. Now you decide."
+chat = "Leave the chatting. It's {PRICE}."
+ask_again = "What? The price, tell me the price."
+let_go = "Go then, as you wish."
+go_back = "Back again? It's still {PRICE}."
+
+[auto]
+keyterms = ["meter", "share auto", "station"]
+hint = "Will you go for 200, bhaiya?"
+firm_ask = "Bhaiya, please go for {PRICE}."
+firm_request = "Bhaiya, please reduce the fare a little."
+fallback_price = "The fare is written right there, please look."
+
+[auto.any]
+call_back = "Hey, listen! Listen, please! Come, {PRICE}."
+
+[auto.hurried]
+examples = [
+  "{PRICE}. Get in quickly.",
+  "Come, {PRICE}. I'm getting late.",
+  "I'll go for {PRICE}. Don't be late.",
+]
+greeting = "Station? It's {PRICE}. Tell me quickly."
+lower = "Come, {PRICE}. Get in quickly."
+hold = "I heard you. {PRICE}, tell me quickly."
+firm = "It's still {PRICE}. Tell me quickly."
+last_price = "{PRICE}, last price. Get in if you're coming."
+warn = "I don't go for that. Tell me the right fare."
+send_off = "I won't go. Find another auto."
+accept = "Okay, {PRICE}. Get in."
+your_call = "It's {PRICE}. You decide."
+agree = "Okay, I'll go for {PRICE}. You decide."
+chat = "We'll talk on the way. It's {PRICE}."
+ask_again = "What? Say one thing clearly."
+let_go = "Not possible. Find another auto."
+go_back = "Yes, {PRICE}. Get in, quickly."
+
+[auto.grumpy]
+examples = [
+  "Have you seen the traffic... it's {PRICE}.",
+  "In this traffic... okay, give me {PRICE}.",
+  "Same thing since morning... fine, I'll do {PRICE}.",
+  "You know what gas costs... fine, {PRICE}.",
+]
+greeting = "Station... it's {PRICE}. Have you seen the traffic."
+lower = "Look at what gas costs... fine, {PRICE}."
+hold = "How many times will you say the same thing... it's {PRICE}."
+firm = "It's still {PRICE}... you know what gas costs."
+last_price = "I told you, {PRICE}. Not one rupee less."
+warn = "That won't even pay for the gas. Tell me the right fare."
+send_off = "Go, find another auto."
+accept = "Okay, {PRICE}. Get in."
+your_call = "It's {PRICE}... coming or not is up to you."
+agree = "Okay... I'll go for {PRICE}. Now you decide."
+chat = "Leave the chatting... it's {PRICE}."
+ask_again = "What... the fare, tell me the fare."
+let_go = "I won't go for less. As you wish."
+go_back = "Back again... it's still {PRICE}."
+
+[sellers.sabzi_seller]
+speaker = "dev_en_conversational"
+offer_hint = "Bhaiya, give it for 40."
+fact_words = ["", "red"]
+fallback_accept = "Done! These are yours."
+
+[sellers.sabzi_seller.cheerful]
+greeting = "Come, come! Look at these tomatoes, so red! {PRICE} rupees a kilo."
+firm = "But they are such red tomatoes! It's still {PRICE}."
+
+[sellers.sabzi_seller.hurried]
+greeting = "Yes, tomatoes, {PRICE} rupees a kilo. Tell me quickly."
+
+[sellers.jacket_seller]
+speaker = "sunny_en_social"
+fact_words = ["", "rent", "customer"]
+fallback_accept = "Done! It's yours."
+
+[sellers.jacket_seller.cheerful]
+greeting = "Come, come! This jacket will look great on you. Just {PRICE} rupees."
+
+[sellers.jacket_seller.hurried]
+greeting = "The jacket is {PRICE}. Quickly please, other customers are waiting."
+
+[sellers.jacket_seller.grumpy]
+greeting = "{PRICE} rupees. Since morning everyone is only asking the price."
+
+[sellers.auto_driver]
+speaker = "deven_en_conversation"
+fact_words = ["station", "ready", "traffic", "gas"]
+fallback_accept = "Okay, get in."

@@ -2,13 +2,13 @@
 
 **A voice game that teaches you to bargain, where asking as if you expect a "no" costs you money.**
 
-Plenty of people know a price is too high and pay it anyway, because asking feels awkward. Reading tips doesn't fix that, since the hard part is saying it aloud to someone who is waiting for an answer. Pakka Deal lets you practise on Indian sellers who talk back, in Hindi, English or a mix.
+Plenty of people know a price is too high and pay it anyway, because asking feels awkward. Reading tips doesn't fix that, since the hard part is saying it aloud to someone who is waiting for an answer. Pakka Deal lets you practise on Indian sellers who talk back, in 11 languages.
 
 Built for the [Sarvam Year-End Hackathon](https://www.sarvam.ai/year-end-hackathon), track **Learn a New Skill**.
 
 <!-- Add the live link and the demo video here. -->
 
-![The start page, with the sabzi seller, the jacket seller and the auto driver at their stalls](docs/images/start.png)
+![The start page, with a choice of 11 languages above the sabzi seller, the jacket seller and the auto driver](docs/images/start.png)
 
 ## What makes it different
 
@@ -21,16 +21,23 @@ Built for the [Sarvam Year-End Hackathon](https://www.sarvam.ai/year-end-hackath
 
 - **Polite is not hesitant.** "Please", "ji" and "sorry" cost nothing. If the game isn't sure, it counts you as firm.
 - **Only your words count.** Your accent, pauses and tone of voice are never judged.
-- **You can fix it.** Ask for the same thing again without the doubt, and you get the other half.
+- **Rudeness doesn't pay.** Insult the seller and he loses patience sooner. An insult on its own earns no discount. If you sound fed up, he answers more gently, at the same price.
+- **You can fix a hesitant ask.** Ask for the same thing again without the doubt, and you get the other half.
 
 After the round, the game shows the hesitant line that cost you most, plays it back in your own voice, and lets you say it again like you mean it.
 
 ![The end of a round: 2 stars, the secret price, and the hesitant line that cost ₹90](docs/images/reveal.png)
 
+## Bargain in your own language
+
+Pick a language on the start page: **Hindi, English, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil or Telugu**. All three sellers speak it, and you can mix in English as people do in a real market. The screens follow in the same script, except that Hindi keeps English screens with Hindi shop signs.
+
+![The start page in Tamil](docs/images/tamil.png)
+
 ## How a round works
 
 1. The seller names a price. His mood is never shown, so you have to hear it in his voice.
-2. You bargain by speaking. Make an offer, give a reason, or walk away with "rehne do, bhaiya". You can walk away for a discount once per round.
+2. You bargain by speaking. Make an offer, give a reason, or walk away with "rehne do, bhaiya" or the same in your language. You can walk away for a discount once per round.
 3. When you like the price, press **Buy for ₹X**. Speech never closes a deal, so a stray "theek hai" can't cost you.
 4. You see his secret lowest price, his mood, the moment that decided the round, and your stars.
 
@@ -50,15 +57,18 @@ Three sellers are playable: the **sabzi seller** (tomatoes, ₹80), the **jacket
 
 | Step | Sarvam model | What it does |
 |---|---|---|
-| Listen | Saaras v4 (`saaras:v4`, streaming, code-mixed) | Turns Hindi, English or a mix into text while you speak |
+| Listen | Saaras v4 (`saaras:v4`, streaming, code-mixed) | Turns your language, with any English mixed in, into text while you speak |
 | Understand | Sarvam 105B (`sarvam-105b`) | Labels the line: offer, reason or walk-away, how strong the reason is, and whether it was hesitant |
+| Sense the mood of your words | Sarvam Prism (`sarvam-prism`) | Tells whether the line was rude or frustrated |
 | Reply | Sarvam 105B Conversations (`sarvam-105b-conversations`) | Writes the seller's next line in character |
-| Speak | Bulbul v4 Flash (`bulbul:v4-flash`, streaming) | Says it, with a different pace and delivery for each mood |
+| Speak | Bulbul v4 Flash (`bulbul:v4-flash`, streaming) | Says it in your language, with a different pace and delivery for each mood |
 
 ```mermaid
 flowchart LR
     You([You speak]) --> Saaras[Saaras v4<br/>speech to text]
     Saaras --> Judge[Rules, then Sarvam 105B<br/>what did you say?]
+    Saaras --> Prism[Sarvam Prism<br/>rude or frustrated?]
+    Prism --> Engine
     Judge --> Engine[Price engine<br/>plain Python]
     Engine --> Actor[105B Conversations<br/>the seller's words]
     Actor --> Bulbul[Bulbul v4 Flash<br/>the seller's voice]
@@ -67,7 +77,9 @@ flowchart LR
 
 **The AI never sets a price.** It says what your line means, and plain code in [`server/engine.py`](server/engine.py) works out the new price. Simple lines, such as a bare price or "rehne do", are read by rules without calling a model.
 
-**Every seller line is checked before it is spoken.** A line that names the wrong number, insults you or pushes you for a yes is replaced with a prepared one. If the reply or the voice fails or is slow, a prepared line or recording takes its place.
+**Prism works beside the 105B model.** The game acts on its answer only when it is very sure, and never waits for it. If Prism is late, the round goes on without it.
+
+**Every seller line is checked before it is spoken.** A line that names the wrong number, insults you, pushes you for a yes or slips into the wrong script is replaced with a prepared one. If the reply or the voice fails or is slow, a prepared line or recording takes its place.
 
 You can talk over the seller, and he stops to listen.
 
@@ -112,17 +124,11 @@ cd ../server
 python main.py
 ```
 
-Open **http://localhost:8000** and allow the microphone. Use `localhost`, not `127.0.0.1`, which the server refuses. The first start records the sellers' common lines with Bulbul, which uses some Sarvam credits, and saves them for later.
-
-Any discount from the sabzi seller opens the jacket seller, and 2 stars there open the auto driver. To open all three at once, run this in the browser's console and reload:
-
-```js
-localStorage.setItem("pakka-deal-stars", '{"1":3,"2":3}')
-```
+Open **http://localhost:8000** and allow the microphone. Use `localhost`, not `127.0.0.1`, which the server refuses. The first start records the sellers' common lines in all 11 languages with Bulbul, Hindi first. This uses Sarvam credits once, and the recordings are saved for later. You can play while it runs.
 
 ### Try it without a key
 
-Leave out both settings files and run `npm run dev` in `web/`. Then open http://localhost:3000/play/1/?type to type your lines to a simpler stand-in seller. He answers in captions, with no voice and no AI.
+Leave out both settings files and run `npm run dev` in `web/`. Then open http://localhost:3000/play/1/?type to type your lines to a simpler stand-in seller. He answers in Hindi captions, with no voice and no AI.
 
 ### Tests
 
@@ -143,18 +149,21 @@ server/
   engine.py          price rules, with no AI
   replies.py         the seller's words, and the checks on them
   sarvam.py          every call to Sarvam
-  characters/        one file per seller: prices, moods, voice and lines
+  characters/        one file per seller: prices, moods and voice
+  languages/         one file per language: the sellers' lines and the words to listen for
 web/src/
   app/               the start page and /play/[level]
   components/        the stalls, the round and the reveal
+  content/text/      the words on screen, one file per language
   lib/protocol.ts    the messages between browser and server
   mock/              the stand-in seller
 ```
 
 Built with Python and FastAPI, and Next.js, React and Tailwind CSS.
 
-## Limits today
+## Limits
 
+- Outside Hindi, no native speaker has checked the wording yet.
 - It is made for a laptop browser and has not been tested on phones.
-- Most testing so far used recorded and computer-made voices, so real accents and noisy rooms may trip it up.
+- Most testing used recorded and computer-made voices, so real accents and noisy rooms may trip it up.
 - One server runs up to three rounds at a time, to stay inside Sarvam's rate limit.

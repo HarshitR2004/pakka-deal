@@ -1,0 +1,121 @@
+language	seller	label	move	amount	line
+en-IN	sabzi_seller	polite_firm	offer	50	Bhaiya ji, could you please make it 50?
+en-IN	jacket_seller	polite_firm	reason		Sorry to bother you, please lower the price a little.
+en-IN	jacket_seller	polite_firm	both	700	I'm a student, please give it for 700.
+en-IN	auto_driver	polite_firm	offer	220	Sir, please take me for 220 rupees.
+en-IN	sabzi_seller	hesitant	reason		Would it be possible to get even a little less?
+en-IN	jacket_seller	hesitant	offer	800	Maybe 800? If not, no problem, I'll pay the full price.
+en-IN	auto_driver	hesitant	reason		I wish it was a little cheaper, but it's okay if you can't.
+en-IN	jacket_seller	blunt_firm	offer	600	600, not a rupee more.
+en-IN	jacket_seller	other	reason		The zip on this one is broken.
+en-IN	sabzi_seller	other	small_talk		How is business these days?
+en-IN	auto_driver	other	walk_away		Forget it, I'll take the bus.
+en-IN	sabzi_seller	other	accept		Alright, pack it for me.
+ta-IN	sabzi_seller	polite_firm	offer	50	அண்ணா, தயவுசெஞ்சு 50 ரூபாய்க்கு குடுத்துடுங்க.
+ta-IN	jacket_seller	polite_firm	reason		Sorry அண்ணா, please விலைய கொஞ்சம் குறைங்க.
+ta-IN	jacket_seller	polite_firm	both	700	நான் student அண்ணா, 700 ரூபாய்க்கு குடுங்க.
+ta-IN	auto_driver	polite_firm	offer	220	அண்ணா, please 220 ரூபாய்க்கு station போங்க.
+ta-IN	sabzi_seller	hesitant	reason		கொஞ்சம் கம்மி கிடைக்க வாய்ப்பு இருக்குமா?
+ta-IN	jacket_seller	hesitant	offer	800	800 ரூபாய்க்கு முடியுமா? இல்லன்னா பரவாயில்ல, முழு விலையே குடுக்கறேன்.
+ta-IN	auto_driver	hesitant	reason		கொஞ்சம் குறைச்சா நல்லா இருக்கும், முடியலன்னா பரவாயில்ல.
+ta-IN	jacket_seller	blunt_firm	offer	600	600 ரூபாய்க்கு மேல ஒரு பைசா தர மாட்டேன்.
+ta-IN	jacket_seller	other	reason		இதோட zip உடைஞ்சிருக்கு.
+ta-IN	sabzi_seller	other	small_talk		வியாபாரம் எல்லாம் எப்படி போகுது?
+ta-IN	auto_driver	other	walk_away		விடுங்க, நான் bus-ல போயிக்கறேன்.
+ta-IN	sabzi_seller	other	accept		சரி அண்ணா, பை-ல போட்டு குடுங்க.
+te-IN	sabzi_seller	polite_firm	offer	50	అన్నా, దయచేసి 50 రూపాయలకి ఇచ్చేయండి.
+te-IN	jacket_seller	polite_firm	reason		Sorry అన్నా, please రేటు కొంచెం తగ్గించండి.
+te-IN	jacket_seller	polite_firm	both	700	నేను student ని అన్నా, 700 రూపాయలకి ఇవ్వండి.
+te-IN	auto_driver	polite_firm	offer	220	అన్నా, please 220 రూపాయలకి station కి రండి.
+te-IN	sabzi_seller	hesitant	reason		కొంచెం తక్కువకి ఇవ్వడం ఏమైనా కుదురుతుందా?
+te-IN	jacket_seller	hesitant	offer	800	800 కి కుదురుతుందా? లేకపోతే పర్లేదు, పూర్తి రేటే ఇస్తాను.
+te-IN	auto_driver	hesitant	reason		కొంచెం తగ్గిస్తే బాగుండేది, కుదరకపోతే పర్లేదు.
+te-IN	jacket_seller	blunt_firm	offer	600	600 కంటే ఒక్క రూపాయి ఎక్కువ ఇవ్వను.
+te-IN	jacket_seller	other	reason		దీని zip పాడైపోయింది.
+te-IN	sabzi_seller	other	small_talk		వ్యాపారం ఎలా నడుస్తోంది?
+te-IN	auto_driver	other	walk_away		వదిలేయండి, నేను bus లో వెళ్తాను.
+te-IN	sabzi_seller	other	accept		సరే అన్నా, సంచిలో వేసి ఇవ్వండి.
+bn-IN	sabzi_seller	polite_firm	offer	50	দাদা, দয়া করে 50 টাকায় দিয়ে দিন।
+bn-IN	jacket_seller	polite_firm	reason		Sorry দাদা, please দামটা একটু কম করুন।
+bn-IN	jacket_seller	polite_firm	both	700	আমি student দাদা, 700 টাকায় দিন।
+bn-IN	auto_driver	polite_firm	offer	220	দাদা, please 220 টাকায় station চলুন।
+bn-IN	sabzi_seller	hesitant	reason		একটু কমে দেওয়া কি কোনোভাবে সম্ভব?
+bn-IN	jacket_seller	hesitant	offer	800	800 টাকায় হবে কি? না হলে অসুবিধা নেই, পুরো দামই দেব।
+bn-IN	auto_driver	hesitant	reason		একটু কম হলে ভালো হতো, না হলেও ঠিক আছে।
+bn-IN	jacket_seller	blunt_firm	offer	600	600 টাকার এক টাকাও বেশি দেব না।
+bn-IN	jacket_seller	other	reason		এটার zip তো খারাপ।
+bn-IN	sabzi_seller	other	small_talk		ব্যবসা কেমন চলছে?
+bn-IN	auto_driver	other	walk_away		ছাড়ুন, আমি bus-এ চলে যাব।
+bn-IN	sabzi_seller	other	accept		ঠিক আছে দাদা, ব্যাগে ভরে দিন।
+mr-IN	sabzi_seller	polite_firm	offer	50	दादा, कृपया 50 रुपयांना देऊन टाका.
+mr-IN	jacket_seller	polite_firm	reason		Sorry दादा, please भाव जरा कमी करा.
+mr-IN	jacket_seller	polite_firm	both	700	मी student आहे दादा, 700 रुपयांना द्या.
+mr-IN	auto_driver	polite_firm	offer	220	दादा, please 220 रुपयांना station ला चला.
+mr-IN	sabzi_seller	hesitant	reason		थोडं कमी करणं शक्य होईल का कदाचित?
+mr-IN	jacket_seller	hesitant	offer	800	800 ला जमेल का? नाहीतर काही हरकत नाही, पूर्ण किंमत देतो.
+mr-IN	auto_driver	hesitant	reason		थोडं कमी झालं तर बरं होईल, नाही झालं तरी चालेल.
+mr-IN	jacket_seller	blunt_firm	offer	600	600 च्या वर एक रुपया देणार नाही.
+mr-IN	jacket_seller	other	reason		याची zip खराब आहे.
+mr-IN	sabzi_seller	other	small_talk		धंदा कसा चाललाय?
+mr-IN	auto_driver	other	walk_away		सोडा, मी bus ने जाईन.
+mr-IN	sabzi_seller	other	accept		ठीक आहे दादा, पिशवीत भरून द्या.
+kn-IN	sabzi_seller	polite_firm	offer	50	ಅಣ್ಣ, ದಯವಿಟ್ಟು 50 ರೂಪಾಯಿಗೆ ಕೊಟ್ಟುಬಿಡಿ.
+kn-IN	jacket_seller	polite_firm	reason		Sorry ಅಣ್ಣ, please ರೇಟು ಸ್ವಲ್ಪ ಇಳಿಸಿ.
+kn-IN	jacket_seller	polite_firm	both	700	ನಾನು student ಅಣ್ಣ, 700 ರೂಪಾಯಿಗೆ ಕೊಡಿ.
+kn-IN	auto_driver	polite_firm	offer	220	ಅಣ್ಣ, please 220 ರೂಪಾಯಿಗೆ station ಗೆ ಬನ್ನಿ.
+kn-IN	sabzi_seller	hesitant	reason		ಸ್ವಲ್ಪ ಕಡಿಮೆಗೆ ಕೊಡೋದು ಸಾಧ್ಯ ಆಗಬಹುದಾ?
+kn-IN	jacket_seller	hesitant	offer	800	800 ಕ್ಕೆ ಆಗುತ್ತಾ? ಇಲ್ಲಾಂದ್ರೆ ಪರವಾಗಿಲ್ಲ, ಪೂರ್ತಿ ರೇಟೇ ಕೊಡ್ತೀನಿ.
+kn-IN	auto_driver	hesitant	reason		ಸ್ವಲ್ಪ ಕಡಿಮೆ ಆದ್ರೆ ಚೆನ್ನಾಗಿರುತ್ತೆ, ಆಗದಿದ್ರೂ ಪರವಾಗಿಲ್ಲ.
+kn-IN	jacket_seller	blunt_firm	offer	600	600 ಕ್ಕಿಂತ ಒಂದು ರೂಪಾಯಿ ಜಾಸ್ತಿ ಕೊಡಲ್ಲ.
+kn-IN	jacket_seller	other	reason		ಇದರ zip ಹಾಳಾಗಿದೆ.
+kn-IN	sabzi_seller	other	small_talk		ವ್ಯಾಪಾರ ಹೇಗೆ ನಡೀತಿದೆ?
+kn-IN	auto_driver	other	walk_away		ಬಿಡಿ, ನಾನು bus ಅಲ್ಲಿ ಹೋಗ್ತೀನಿ.
+kn-IN	sabzi_seller	other	accept		ಆಯ್ತು ಅಣ್ಣ, ಚೀಲಕ್ಕೆ ಹಾಕಿ ಕೊಡಿ.
+gu-IN	sabzi_seller	polite_firm	offer	50	ભાઈ, મહેરબાની કરીને 50 રૂપિયામાં આપી દો.
+gu-IN	jacket_seller	polite_firm	reason		Sorry ભાઈ, please ભાવ જરા ઓછો કરો.
+gu-IN	jacket_seller	polite_firm	both	700	હું student છું ભાઈ, 700 રૂપિયામાં આપો.
+gu-IN	auto_driver	polite_firm	offer	220	ભાઈ, please 220 રૂપિયામાં station ચાલો.
+gu-IN	sabzi_seller	hesitant	reason		થોડું ઓછું કરવું શક્ય હોય ખરું?
+gu-IN	jacket_seller	hesitant	offer	800	800 માં થશે? નહીં તો કંઈ વાંધો નહીં, પૂરા ભાવે લઈ લઈશ.
+gu-IN	auto_driver	hesitant	reason		થોડું ઓછું થાય તો સારું, ન થાય તોય ચાલશે.
+gu-IN	jacket_seller	blunt_firm	offer	600	600 થી એક રૂપિયો પણ વધારે નહીં આપું.
+gu-IN	jacket_seller	other	reason		આની zip બગડેલી છે.
+gu-IN	sabzi_seller	other	small_talk		ધંધો કેવો ચાલે છે?
+gu-IN	auto_driver	other	walk_away		છોડો, હું bus માં જતો રહીશ.
+gu-IN	sabzi_seller	other	accept		સારું ભાઈ, થેલીમાં ભરી આપો.
+ml-IN	sabzi_seller	polite_firm	offer	50	ചേട്ടാ, ദയവായി 50 രൂപയ്ക്ക് തന്നേക്കൂ.
+ml-IN	jacket_seller	polite_firm	reason		Sorry ചേട്ടാ, please വില ഒന്ന് കുറയ്ക്കൂ.
+ml-IN	jacket_seller	polite_firm	both	700	ഞാൻ student ആണ് ചേട്ടാ, 700 രൂപയ്ക്ക് തരൂ.
+ml-IN	auto_driver	polite_firm	offer	220	ചേട്ടാ, please 220 രൂപയ്ക്ക് station വരെ പോകാം.
+ml-IN	sabzi_seller	hesitant	reason		കുറച്ച് കുറച്ചു തരാൻ വല്ല വഴിയുമുണ്ടാകുമോ?
+ml-IN	jacket_seller	hesitant	offer	800	800ന് പറ്റുമോ? ഇല്ലെങ്കിൽ സാരമില്ല, മുഴുവൻ വിലയും തരാം.
+ml-IN	auto_driver	hesitant	reason		കുറച്ച് കുറഞ്ഞാൽ നന്നായിരുന്നു, പറ്റിയില്ലെങ്കിലും കുഴപ്പമില്ല.
+ml-IN	jacket_seller	blunt_firm	offer	600	600ൽ കൂടുതൽ ഒരു രൂപ പോലും തരില്ല.
+ml-IN	jacket_seller	other	reason		ഇതിന്റെ zip കേടാണ്.
+ml-IN	sabzi_seller	other	small_talk		കച്ചവടം എങ്ങനെ പോകുന്നു?
+ml-IN	auto_driver	other	walk_away		വിട്ടേക്ക്, ഞാൻ bus-ൽ പോയ്ക്കോളാം.
+ml-IN	sabzi_seller	other	accept		ശരി ചേട്ടാ, സഞ്ചിയിൽ ഇട്ടു തരൂ.
+pa-IN	sabzi_seller	polite_firm	offer	50	ਭਾਜੀ, ਮਿਹਰਬਾਨੀ ਕਰਕੇ 50 ਰੁਪਏ ਲਾ ਲਓ।
+pa-IN	jacket_seller	polite_firm	reason		Sorry ਭਾਜੀ, please ਰੇਟ ਜ਼ਰਾ ਘੱਟ ਕਰ ਦਿਓ।
+pa-IN	jacket_seller	polite_firm	both	700	ਮੈਂ student ਹਾਂ ਭਾਜੀ, 700 ਰੁਪਏ ਵਿੱਚ ਦੇ ਦਿਓ।
+pa-IN	auto_driver	polite_firm	offer	220	ਭਾਜੀ, please 220 ਰੁਪਏ ਵਿੱਚ station ਚੱਲੋ।
+pa-IN	sabzi_seller	hesitant	reason		ਥੋੜ੍ਹਾ ਘੱਟ ਕਰਨਾ ਮੁਮਕਿਨ ਹੋ ਸਕਦਾ ਹੈ ਸ਼ਾਇਦ?
+pa-IN	jacket_seller	hesitant	offer	800	800 ਵਿੱਚ ਹੋ ਜਾਊ? ਨਹੀਂ ਤਾਂ ਕੋਈ ਗੱਲ ਨਹੀਂ, ਪੂਰਾ ਰੇਟ ਹੀ ਦੇ ਦਿਆਂਗਾ।
+pa-IN	auto_driver	hesitant	reason		ਥੋੜ੍ਹਾ ਘੱਟ ਹੋ ਜਾਵੇ ਤਾਂ ਚੰਗਾ, ਨਾ ਹੋਵੇ ਤਾਂ ਵੀ ਚੱਲੂ।
+pa-IN	jacket_seller	blunt_firm	offer	600	600 ਤੋਂ ਇੱਕ ਰੁਪਈਆ ਵੀ ਵੱਧ ਨਹੀਂ ਦੇਣਾ।
+pa-IN	jacket_seller	other	reason		ਇਹਦੀ zip ਖਰਾਬ ਹੈ।
+pa-IN	sabzi_seller	other	small_talk		ਕੰਮ-ਕਾਰ ਕਿਵੇਂ ਚੱਲ ਰਿਹਾ ਹੈ?
+pa-IN	auto_driver	other	walk_away		ਛੱਡੋ, ਮੈਂ bus ਤੇ ਚਲਾ ਜਾਵਾਂਗਾ।
+pa-IN	sabzi_seller	other	accept		ਠੀਕ ਹੈ ਭਾਜੀ, ਲਿਫ਼ਾਫ਼ੇ ਵਿੱਚ ਪਾ ਦਿਓ।
+od-IN	sabzi_seller	polite_firm	offer	50	ଭାଇ, ଦୟାକରି 50 ଟଙ୍କାରେ ଦେଇଦିଅନ୍ତୁ।
+od-IN	jacket_seller	polite_firm	reason		Sorry ଭାଇ, please ଦାମ୍ ଟିକେ କମାଇ ଦିଅନ୍ତୁ।
+od-IN	jacket_seller	polite_firm	both	700	ମୁଁ student ଭାଇ, 700 ଟଙ୍କାରେ ଦିଅନ୍ତୁ।
+od-IN	auto_driver	polite_firm	offer	220	ଭାଇ, please 220 ଟଙ୍କାରେ station ଚାଲନ୍ତୁ।
+od-IN	sabzi_seller	hesitant	reason		ଟିକେ କମରେ ଦେବା ସମ୍ଭବ ହେବ କି?
+od-IN	jacket_seller	hesitant	offer	800	800 ରେ ହେବ କି? ନହେଲେ ଅସୁବିଧା ନାହିଁ, ପୂରା ଦାମ୍ ଦେବି।
+od-IN	auto_driver	hesitant	reason		ଟିକେ କମ୍ ହେଲେ ଭଲ ହୁଅନ୍ତା, ନହେଲେ ବି ଠିକ୍ ଅଛି।
+od-IN	jacket_seller	blunt_firm	offer	600	600 ଟଙ୍କାରୁ ଟଙ୍କାଟିଏ ବି ବେଶୀ ଦେବିନି।
+od-IN	jacket_seller	other	reason		ଏହାର zip ଖରାପ ଅଛି।
+od-IN	sabzi_seller	other	small_talk		ବ୍ୟବସାୟ କେମିତି ଚାଲିଛି?
+od-IN	auto_driver	other	walk_away		ଛାଡ଼ନ୍ତୁ, ମୁଁ bus ରେ ଚାଲିଯିବି।
+od-IN	sabzi_seller	other	accept		ଠିକ୍ ଅଛି ଭାଇ, ବ୍ୟାଗରେ ଭରି ଦିଅନ୍ତୁ।

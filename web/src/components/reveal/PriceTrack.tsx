@@ -1,5 +1,6 @@
+import { useText } from "@/hooks/useText";
 import { STAR_MARKS } from "@/lib/bargain";
-import { rupees } from "@/lib/format";
+import { fill, rupees } from "@/lib/format";
 
 interface PriceTrackProps {
   first: number;
@@ -9,21 +10,22 @@ interface PriceTrackProps {
 
 /** How far the player pulled the price from the first price towards the secret one. */
 export function PriceTrack({ first, secret, final }: PriceTrackProps) {
+  const text = useText();
   const won = final === null ? 0 : Math.min(100, Math.max(0, ((first - final) / (first - secret)) * 100));
 
   return (
     <div className="mt-7">
       <dl className="grid grid-cols-3 gap-3 [&_dd]:font-sign [&_dd]:text-3xl sm:[&_dd]:text-4xl">
         <div>
-          <dt>First price</dt>
+          <dt>{text.firstPrice}</dt>
           <dd>{rupees(first)}</dd>
         </div>
         <div className="text-center">
-          <dt>You paid</dt>
-          <dd className="text-rani">{final === null ? "Nothing" : rupees(final)}</dd>
+          <dt>{text.youPaid}</dt>
+          <dd className="text-rani">{final === null ? text.nothing : rupees(final)}</dd>
         </div>
         <div className="text-right">
-          <dt>Secret price</dt>
+          <dt>{text.secretPrice}</dt>
           <dd>{rupees(secret)}</dd>
         </div>
       </dl>
@@ -36,15 +38,11 @@ export function PriceTrack({ first, secret, final }: PriceTrackProps) {
       <div aria-hidden className="relative mt-1 h-5 text-sm font-semibold">
         {STAR_MARKS.map((mark, i) => (
           <span key={mark} className="absolute -translate-x-1/2 whitespace-nowrap" style={{ left: `${mark}%` }}>
-            {i + 2} stars
+            {text.starMarks[i]}
           </span>
         ))}
       </div>
-      {final !== null && (
-        <p className="mt-2 text-lg">
-          You won {Math.floor(won)}% of the discount you could have had.
-        </p>
-      )}
+      {final !== null && <p className="mt-2 text-lg">{fill(text.wonShare, { SHARE: Math.floor(won) })}</p>}
     </div>
   );
 }

@@ -1,0 +1,191 @@
+# Not checked by a native speaker.
+name = "Malayalam"
+letters = "\u0D00-\u0D7F"
+write = "Write spoken Malayalam in Malayalam script, the way people talk in a Kochi market, never bookish Malayalam. English words that Malayalam speakers really use stay in Latin letters."
+speech = "Everyday spoken Malayalam with a few English words. Always polite to the customer. Every sentence is complete."
+not_when_holding = "\"ശരി\" or \"ok\""
+actor_can_hold = false
+nudge = "പറയൂ?"
+# The short way to walk away, shown to the player.
+leave = "വേണ്ട, വിട്ടേക്ക്."
+leaving = ["വേണ്ട", "വിട്ടേക്ക്", "എനിക്ക് വേണ്ട", "വേണ്ട ചേട്ടാ", "leave it"]
+
+polite = "ചേട്ടാ ചേട്ടൻ സാർ സർ പ്ലീസ് please chetta sir ഓകെ"
+price_words = "രൂപയ്ക്ക് രൂപക്ക് രൂപ രൂപയ്ക്കു ന് ക്ക് തരൂ തരാം തരണം തന്നേക്ക് പോകാം പോവാം വരൂ എടുത്തോ rs rupees"
+no = "ഇല്ല അല്ല പറ്റില്ല"
+noises = "അതെ ആ ഉം ഓ ശരി"
+
+giving_in = "ശരി ഓകെ ആയിക്കോട്ടെ"
+asks_for_yes = ["പാക്ക് ചെയ്യട്ടെ", "pack ചെയ്യട്ടെ", "പൊതിയട്ടെ", "തൂക്കട്ടെ", "എടുക്കട്ടെ", "എടുക്കുന്നോ", "പോകാമോ", "പോകട്ടെ", "ശരിയല്ലേ", "ഓകെയല്ലേ", "വേണോ"]
+blocked = "വട്ടാണ് വട്ടുണ്ടോ ഭ്രാന്ത മണ്ട പൊട്ടാ പൊട്ടൻ വിഡ്ഢി കഴുത പട്ടി പിശുക്ക തെണ്ടി ബുദ്ധി അമ്മാവ അമ്മാച്ച അമ്മായി മാമാ മാമൻ മോനേ മോനെ മോളേ മോളെ അളിയ അപ്പൂപ്പ അമ്മൂമ്മ ചക്കര പൊന്നേ"
+other_language = "എടാ എടീ ഡാ ഡീ ടാ"
+number_words = "രണ്ട് മൂന്ന് നാല് അഞ്ച് ആറ് ഏഴ് എട്ട് ഒമ്പത് പത്ത്"
+number_starts = "നൂറ ഇരുന്നൂറ മുന്നൂറ നാനൂറ അഞ്ഞൂറ അറുന്നൂറ എഴുന്നൂറ എണ്ണൂറ തൊള്ളായിര ആയിര ഇരുപത മുപ്പത നാല്പത നാൽപ്പത നാൽപത അമ്പത അൻപത അറുപത എഴുപത എൺപത തൊണ്ണൂറ ലക്ഷ"
+
+judge_examples = [
+  { say = "550ന് തരാൻ പറ്റുമോ?", move = "offer", amount = 550 },
+  { say = "കാശ് കുറവാണ്, 650ന് തരൂ", move = "both", amount = 650, strength = 2, reason_type = "budget" },
+  { say = "ചേട്ടാ, please 600 രൂപയ്ക്ക് തരൂ", move = "offer", amount = 600 },
+  { say = "വില ഇത്തിരി കുറയ്ക്കൂ ചേട്ടാ", move = "reason", strength = 1, reason_type = "other" },
+  { say = "അടുത്ത കടയിൽ ഇത് തന്നെ 750ന് കിട്ടും", move = "reason", strength = 3, reason_type = "cheaper_elsewhere" },
+  { say = "വേണ്ട, ഞാൻ വേറെ കടയിൽ നോക്കാം", move = "walk_away" },
+  { say = "ശരി, തന്നേക്ക്", move = "accept" },
+  { say = "ഇത്തിരിയെങ്കിലും കുറയാൻ chance ഉണ്ടോ?", move = "reason", strength = 1, reason_type = "other", hesitant = true },
+  { say = "കുറച്ചുകൂടി കുറവായിരുന്നെങ്കിൽ നന്നായേനെ, എന്നാലും സാരമില്ല", move = "reason", strength = 1, reason_type = "other", hesitant = true },
+  { say = "600ന് കിട്ടിയിരുന്നെങ്കിൽ നന്നായേനെ, ഇല്ലെങ്കിലും കുഴപ്പമില്ല", move = "offer", amount = 600, hesitant = true },
+]
+
+[shop]
+keyterms = ["last price"]
+hint = "വില ഇത്തിരി കൂടുതലാണ്, ചേട്ടാ."
+firm_ask = "ചേട്ടാ, {PRICE} രൂപയ്ക്ക് തരൂ."
+firm_request = "ചേട്ടാ, വില കുറച്ച് കുറയ്ക്കൂ."
+fallback_price = "വില മുന്നിൽ എഴുതിയിട്ടുണ്ട്, നോക്കൂ."
+
+[shop.any]
+call_back = "അയ്യോ, കേൾക്കൂ! ഒന്ന് കേൾക്കൂ! {PRICE} രൂപയ്ക്ക് എടുത്തോളൂ."
+
+[shop.cheerful]
+examples = [
+  "നന്നായി ഒരുങ്ങിത്തന്നെയാണല്ലോ വന്നത്! ശരി, {PRICE} രൂപ തരൂ.",
+  "നിങ്ങളോട് വിലപേശി ജയിക്കാൻ പറ്റില്ല! {PRICE} രൂപ, അത്രേയുള്ളൂ.",
+  "നിങ്ങളോട് എന്തിനാ വഴക്ക്! {PRICE} രൂപയ്ക്ക് എടുത്തോളൂ.",
+]
+lower = "അയ്യോ, നിങ്ങളെക്കൊണ്ട് തോറ്റു! ശരി, {PRICE} രൂപ തരൂ."
+hold = "ഇത് നേരത്തേ പറഞ്ഞതല്ലേ! വില {PRICE} രൂപ തന്നെ."
+firm = "ഇത് നല്ല സാധനമാണ്! വില {PRICE} രൂപ തന്നെ."
+last_price = "{PRICE} രൂപ last price. ഇതിലും കുറച്ചാൽ എനിക്ക് എന്ത് കിട്ടും!"
+warn = "ആ വിലയ്ക്ക് എനിക്കുപോലും കിട്ടില്ല! ന്യായമായ വില പറയൂ."
+send_off = "വിട്ടേക്ക്, ആ വിലയ്ക്ക് എന്നെക്കൊണ്ട് പറ്റില്ല."
+accept = "ശരി! {PRICE} രൂപയ്ക്ക് ഇത് നിങ്ങളുടേതാണ്."
+your_call = "വില {PRICE} രൂപ. ഇനി നിങ്ങളുടെ ഇഷ്ടം!"
+agree = "ശരി, {PRICE} രൂപയ്ക്ക് എനിക്ക് സമ്മതം! ഇനി നിങ്ങളുടെ ഇഷ്ടം."
+chat = "ഹ ഹ, വർത്തമാനം പറഞ്ഞിരിക്കാം! വില {PRICE} രൂപ, പറയൂ."
+ask_again = "എന്താ പറഞ്ഞത്? എത്രയ്ക്കാ ചോദിക്കുന്നത്?"
+let_go = "ശരി, നിങ്ങളുടെ ഇഷ്ടം."
+go_back = "ആ, പറയൂ! {PRICE} രൂപയ്ക്ക് എടുത്തോളൂ."
+
+[shop.hurried]
+examples = [
+  "{PRICE} രൂപ, വേഗം പറയൂ.",
+  "ശരി, {PRICE} രൂപ. വേറെ customers നിൽക്കുന്നുണ്ട്.",
+  "ഇതാ, {PRICE} രൂപയ്ക്ക് എടുത്തോളൂ. വേഗം.",
+]
+lower = "ശരി, {PRICE} രൂപ. പെട്ടെന്ന് നോക്കിക്കോളൂ."
+hold = "കേട്ടു. {PRICE} രൂപ, വേഗം പറയൂ."
+firm = "വില {PRICE} രൂപ തന്നെ. വേഗം പറയൂ."
+last_price = "{PRICE} രൂപ, last price. നിങ്ങളുടെ ഇഷ്ടം."
+warn = "തമാശയ്ക്ക് സമയമില്ല. ശരിയായ വില പറയൂ."
+send_off = "പറ്റില്ല. അടുത്ത ആൾ വരൂ!"
+accept = "ശരി. {PRICE} രൂപ തരൂ."
+your_call = "{PRICE} രൂപ. നിങ്ങൾ തന്നെ തീരുമാനിക്കൂ."
+agree = "ശരി, {PRICE} രൂപയ്ക്ക് തരാം. നിങ്ങൾ തന്നെ തീരുമാനിക്കൂ."
+chat = "വർത്തമാനത്തിന് സമയമില്ല. {PRICE} രൂപ, നോക്കൂ."
+ask_again = "എത്ര? വ്യക്തമായി പറയൂ."
+let_go = "ശരി. അടുത്ത ആൾ വരൂ!"
+go_back = "ആ, {PRICE} രൂപ. വേഗം."
+
+[shop.grumpy]
+examples = [
+  "കടയുടെ വാടക ആര് തരും? {PRICE} രൂപ, അത്രേയുള്ളൂ.",
+  "രാവിലെ മുതൽ ഇതുതന്നെ കേൾക്കുന്നു. ശരി, {PRICE} രൂപ.",
+  "ഞങ്ങൾക്കും ജീവിക്കണ്ടേ. {PRICE} രൂപ തരൂ.",
+]
+lower = "കടയുടെ വാടകയും കൊടുക്കണം. {PRICE} രൂപ, അത്രേയുള്ളൂ."
+hold = "ഒരേ കാര്യം എത്ര തവണ പറയും? {PRICE} രൂപ."
+firm = "{PRICE} രൂപ തന്നെ. കടയുടെ വാടകയുമുണ്ട്."
+last_price = "പറഞ്ഞല്ലോ, {PRICE} രൂപ. ഒരു രൂപ പോലും കുറയില്ല."
+warn = "ആ വിലയ്ക്ക് നൂലുപോലും കിട്ടില്ല. ശരിയായ വില പറയൂ."
+send_off = "പൊയ്ക്കോളൂ, വേറെ എവിടെയെങ്കിലും നോക്കൂ."
+accept = "ശരി, {PRICE} രൂപ. എടുത്തോളൂ."
+your_call = "{PRICE} രൂപ എന്ന് പറഞ്ഞു. വാങ്ങണോ വേണ്ടയോ, നിങ്ങളുടെ ഇഷ്ടം."
+agree = "ശരി, {PRICE} രൂപ തന്നെ ഇരിക്കട്ടെ. ഇനി നിങ്ങൾ നോക്കൂ."
+chat = "വർത്തമാനം വിട്. വില {PRICE} രൂപ."
+ask_again = "എന്താ? വില പറയൂ, വില."
+let_go = "പൊയ്ക്കോളൂ, നിങ്ങളുടെ ഇഷ്ടം."
+go_back = "വീണ്ടും വന്നോ? {PRICE} രൂപ തന്നെ."
+
+[auto]
+keyterms = ["last price", "meter", "station"]
+hint = "200 രൂപയ്ക്ക് വരുമോ, ചേട്ടാ?"
+firm_ask = "ചേട്ടാ, {PRICE} രൂപയ്ക്ക് പോകാം."
+firm_request = "ചേട്ടാ, ചാർജ് കുറച്ച് കുറയ്ക്കൂ."
+fallback_price = "ചാർജ് മുന്നിൽ എഴുതിയിട്ടുണ്ട്, നോക്കൂ."
+
+[auto.any]
+call_back = "അയ്യോ, കേൾക്കൂ! ഒന്ന് കേൾക്കൂ! {PRICE} രൂപയ്ക്ക് കയറിക്കോളൂ."
+
+[auto.hurried]
+examples = [
+  "{PRICE} രൂപ. വേഗം കയറൂ.",
+  "ശരി, {PRICE} രൂപ. സമയം പോകുന്നു.",
+  "{PRICE} രൂപയ്ക്ക് വരാം. വൈകിക്കല്ലേ.",
+]
+greeting = "സ്റ്റേഷനിലേക്കോ? {PRICE} രൂപ ആകും. വേഗം പറയൂ."
+lower = "ശരി, {PRICE} രൂപ. വേഗം കയറൂ."
+hold = "കേട്ടു. {PRICE} രൂപ, വേഗം പറയൂ."
+firm = "{PRICE} രൂപ തന്നെ ആകും. വേഗം പറയൂ."
+last_price = "{PRICE} രൂപ, last price. വരുന്നെങ്കിൽ കയറൂ."
+warn = "അത്രയ്ക്ക് വരില്ല. ശരിയായ ചാർജ് പറയൂ."
+send_off = "ഞാൻ വരുന്നില്ല. വേറെ ഓട്ടോ നോക്കൂ."
+accept = "ശരി, {PRICE} രൂപ. കയറിക്കോളൂ."
+your_call = "{PRICE} രൂപ ആകും. നിങ്ങൾ തന്നെ തീരുമാനിക്കൂ."
+agree = "ശരി, {PRICE} രൂപയ്ക്ക് വരാം. നിങ്ങൾ തന്നെ തീരുമാനിക്കൂ."
+chat = "പോകുന്ന വഴിക്ക് സംസാരിക്കാം. {PRICE} രൂപ ആകും."
+ask_again = "എന്താ? ഒരു കാര്യം വ്യക്തമായി പറയൂ."
+let_go = "പറ്റില്ല. വേറെ ഓട്ടോ നോക്കൂ."
+go_back = "ആ, {PRICE} രൂപ. കയറൂ, വേഗം."
+
+[auto.grumpy]
+examples = [
+  "ട്രാഫിക് കണ്ടോ... {PRICE} രൂപ ആകും.",
+  "ഈ ട്രാഫിക്കിൽ... ശരി, {PRICE} രൂപ തരൂ.",
+  "രാവിലെ മുതൽ ഇതുതന്നെ... ശരി, സമ്മതിച്ചു, {PRICE} രൂപ.",
+  "ഗ്യാസിന്റെ വില അറിയാമോ... ശരി, {PRICE} രൂപ.",
+]
+greeting = "സ്റ്റേഷനിലേക്കോ... {PRICE} രൂപ ആകും. ട്രാഫിക് കണ്ടോ."
+lower = "ഗ്യാസിന്റെ വിലയും നോക്കണ്ടേ... ശരി, {PRICE} രൂപ."
+hold = "ഒരേ കാര്യം എത്ര തവണ പറയും... {PRICE} രൂപ ആകും."
+firm = "{PRICE} രൂപ തന്നെ... ഗ്യാസിന്റെ വില അറിയാമല്ലോ."
+last_price = "പറഞ്ഞല്ലോ, {PRICE} രൂപ. ഒരു രൂപ പോലും കുറയില്ല."
+warn = "അത്രയ്ക്ക് ഗ്യാസുപോലും കിട്ടില്ല. ശരിയായ ചാർജ് പറയൂ."
+send_off = "പൊയ്ക്കോളൂ, വേറെ ഓട്ടോ നോക്കൂ."
+accept = "ശരി, {PRICE} രൂപ. കയറിക്കോളൂ."
+your_call = "{PRICE} രൂപ ആകും... വരണോ വേണ്ടയോ, നിങ്ങളുടെ ഇഷ്ടം."
+agree = "ശരി... {PRICE} രൂപയ്ക്ക് വരാം. ഇനി നിങ്ങൾ നോക്കൂ."
+chat = "വർത്തമാനം വിട്... {PRICE} രൂപ ആകും."
+ask_again = "എന്താ... എത്ര തരുമെന്ന് പറയൂ."
+let_go = "ഇതിലും കുറഞ്ഞ് വരില്ല. നിങ്ങളുടെ ഇഷ്ടം."
+go_back = "വീണ്ടും വന്നോ... {PRICE} രൂപ തന്നെ."
+
+[sellers.sabzi_seller]
+speaker = "midhun_ml_companion"
+offer_hint = "ചേട്ടാ, 40 രൂപയ്ക്ക് തരൂ."
+fact_words = ["", "ചുവ ചുമ ചുകപ്പ"]
+fallback_accept = "ശരി! ഇത് നിങ്ങളുടേതാണ്."
+
+[sellers.sabzi_seller.cheerful]
+greeting = "വരൂ വരൂ! തക്കാളി നോക്കൂ, നല്ല ചുവന്നിരിക്കുന്നു! കിലോ {PRICE} രൂപ."
+firm = "ഇത്ര ചുവന്ന തക്കാളിയല്ലേ! വില {PRICE} രൂപ തന്നെ."
+
+[sellers.sabzi_seller.hurried]
+greeting = "പറയൂ, തക്കാളി കിലോ {PRICE} രൂപ. വേഗം പറയൂ."
+
+[sellers.jacket_seller]
+speaker = "sreejith_ml_customer"
+fact_words = ["", "വാടക rent", "customer കസ്റ്റമ"]
+fallback_accept = "ശരി! ഇത് നിങ്ങളുടേതാണ്."
+
+[sellers.jacket_seller.cheerful]
+greeting = "വരൂ വരൂ! ഈ jacket നിങ്ങൾക്ക് നന്നായി ചേരും. വെറും {PRICE} രൂപ."
+
+[sellers.jacket_seller.hurried]
+greeting = "Jacket {PRICE} രൂപ. വേഗം പറയൂ, വേറെ customers നിൽക്കുന്നുണ്ട്."
+
+[sellers.jacket_seller.grumpy]
+greeting = "{PRICE} രൂപ. രാവിലെ മുതൽ എല്ലാവരും വില മാത്രം ചോദിക്കുന്നു."
+
+[sellers.auto_driver]
+speaker = "midhun_ml_companion"
+fact_words = ["station സ്റ്റേഷ", "ready റെഡി", "traffic ട്രാഫിക്", "gas ഗ്യാസ"]
+fallback_accept = "ശരി, കയറിക്കോളൂ."

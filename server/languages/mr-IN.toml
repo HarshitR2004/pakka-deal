@@ -1,0 +1,192 @@
+# Not checked by a native speaker.
+name = "Marathi"
+letters = "\u0900-\u097F"
+write = "Write spoken Marathi in Devanagari, the way people talk in a Pune or Mumbai market, never bookish Marathi and never Hindi. English words that Marathi speakers really use stay in Latin letters."
+speech = "Everyday spoken Marathi with a few English words. Always polite to the customer, with तुम्ही forms. Every sentence is complete."
+not_when_holding = "\"ठीक आहे\", \"चला\" or \"ok\""
+actor_can_hold = false
+nudge = "बोला?"
+# The short way to walk away, shown to the player.
+leave = "नको, राहू द्या."
+leaving = ["नको", "राहू द्या", "मला नको", "राहू दे", "leave it"]
+
+polite = "दादा भाऊ साहेब सर प्लीज please dada bhau sir ओके"
+price_words = "रुपयांना रुपयाला रुपये रुपयांत रुपयात ला ना मध्ये द्या देतो देते देईन चला घ्या rs rupees"
+no = "नाही नाय"
+noises = "हो हं बरं अं ओ"
+
+giving_in = "ठीक चला बरं ओके"
+asks_for_yes = ["पॅक करू का", "पॅक करू", "pack करू", "वजन करू", "घेणार का", "घेता का", "जायचं का", "निघायचं का", "चालेल का", "हवं का", "ठीक आहे ना"]
+blocked = "वेडा वेडे वेडी मूर्ख गाढव डोकं डोक्या अक्कल कंजूस चिंधी कुत्र्या भिकारी मामा मामी काका काकू मावशी आत्या जावई पुतण्या बाळा सोन्या आजोबा आजी"
+other_language = "है हैं में दीजिए लीजिए नहीं क्या कितना कितने आप आपका मेरा बोलिए देखिए बैठिए रुपए"
+number_words = "दोन तीन चार पाच सहा सात आठ नऊ दहा वीस तीस साठ शे शंभर दीडशे अडीचशे हजार लाख सत्तर"
+number_starts = "दोनशे तीनशे चारशे पाचशे सहाशे सातशे आठशे नऊशे पंचवीस चाळीस पन्नास ऐंशी नव्वद"
+
+judge_examples = [
+  { say = "550 ला करून द्याल का?", move = "offer", amount = 550 },
+  { say = "पैसे कमी आहेत, 650 ला द्या", move = "both", amount = 650, strength = 2, reason_type = "budget" },
+  { say = "दादा, please 600 रुपयांना द्या", move = "offer", amount = 600 },
+  { say = "भाव थोडा कमी करा ना दादा", move = "reason", strength = 1, reason_type = "other" },
+  { say = "शेजारच्या दुकानात हेच 750 ला मिळतंय", move = "reason", strength = 3, reason_type = "cheaper_elsewhere" },
+  { say = "नको, मी दुसरीकडे बघतो", move = "walk_away" },
+  { say = "ठीक आहे, द्या", move = "accept" },
+  { say = "थोडं तरी कमी होण्याची शक्यता आहे का?", move = "reason", strength = 1, reason_type = "other", hesitant = true },
+  { say = "600 ला मिळालं असतं तर बरं झालं असतं, नाहीतर राहू दे, चालेल", move = "offer", amount = 600, hesitant = true },
+  { say = "थोडं कमी असतं तर बरं होतं, नसेल तरी हरकत नाही", move = "reason", strength = 1, reason_type = "other", hesitant = true },
+]
+
+[shop]
+keyterms = ["last price"]
+hint = "भाव जरा जास्त आहे, दादा."
+firm_ask = "दादा, {PRICE} रुपयांना द्या."
+firm_request = "दादा, भाव थोडा कमी करा."
+fallback_price = "भाव समोरच लिहिला आहे, बघा."
+
+[shop.any]
+call_back = "अहो, ऐका! जरा ऐका! {PRICE} रुपयांना घेऊन जा."
+
+[shop.cheerful]
+examples = [
+  "अगदी तयारीनेच आलात की! ठीक आहे, {PRICE} रुपये द्या.",
+  "तुमच्याशी घासाघीस करून जिंकता येत नाही! {PRICE} रुपये, बस.",
+  "तुमच्याशी कसलं भांडण! {PRICE} रुपयांना घेऊन जा.",
+]
+lower = "अहो, तुम्ही पण ना! बरं, {PRICE} रुपये द्या."
+hold = "हे तर आधीच सांगितलंत! भाव {PRICE} रुपयेच."
+firm = "पण माल किती चांगला आहे! भाव {PRICE} रुपयेच."
+last_price = "{PRICE} रुपये last price. याच्या खाली दिलं तर मला काय उरणार!"
+warn = "त्या भावात तर मलाच मिळत नाही! जरा योग्य भाव सांगा."
+send_off = "राहू द्या, त्या भावात मला नाही जमणार."
+accept = "ठीक आहे! {PRICE} रुपयांना हे तुमचं."
+your_call = "भाव {PRICE} रुपये आहे. आता तुमची मर्जी!"
+agree = "ठीक आहे, {PRICE} रुपये मला मान्य! आता तुमची मर्जी."
+chat = "हा हा, गप्पा तर चालूच राहतील! भाव {PRICE} रुपये, बोला."
+ask_again = "काय म्हणालात? कितीला मागताय?"
+let_go = "बरं, जशी तुमची मर्जी."
+go_back = "हो हो, बोला! {PRICE} रुपयांना घेऊन जा."
+
+[shop.hurried]
+examples = [
+  "{PRICE} रुपये, लवकर बोला.",
+  "बरं, {PRICE} रुपये. बाकीचे customers थांबलेत.",
+  "हे घ्या, {PRICE} रुपयांना घेऊन जा. लवकर.",
+]
+lower = "ठीक आहे, {PRICE} रुपये. पटकन बघून घ्या."
+hold = "ऐकलं मी. {PRICE} रुपये, लवकर बोला."
+firm = "भाव {PRICE} रुपयेच. लवकर बोला."
+last_price = "{PRICE} रुपये, last price. तुमची मर्जी."
+warn = "मस्करीला वेळ नाही. योग्य भाव सांगा."
+send_off = "नाही जमणार. पुढचे या!"
+accept = "ठीक आहे. {PRICE} रुपये द्या."
+your_call = "{PRICE} रुपये. तुम्हीच ठरवा."
+agree = "ठीक आहे, {PRICE} रुपये चालतील. तुम्हीच ठरवा."
+chat = "गप्पांना वेळ नाही. {PRICE} रुपये, बघा."
+ask_again = "किती? नीट सांगा."
+let_go = "बरं. पुढचे या!"
+go_back = "हो, {PRICE} रुपये. लवकर."
+
+[shop.grumpy]
+examples = [
+  "दुकानाचं भाडं कोण देणार? {PRICE} रुपये, बस.",
+  "सकाळपासून हेच ऐकतोय. बरं, {PRICE} रुपये.",
+  "आम्हालाही कमवायचं आहे. {PRICE} रुपये द्या.",
+]
+lower = "दुकानाचं भाडंही द्यावं लागतं. {PRICE} रुपये, बस."
+hold = "एकच गोष्ट किती वेळा सांगणार? {PRICE} रुपये."
+firm = "{PRICE} रुपयेच. दुकानाचं भाडंही आहे."
+last_price = "सांगितलं ना, {PRICE} रुपये. एक रुपयाही कमी होणार नाही."
+warn = "त्या भावात धागाही येत नाही. योग्य भाव सांगा."
+send_off = "जा, दुसरीकडे बघा."
+accept = "ठीक आहे, {PRICE} रुपये. घेऊन जा."
+your_call = "{PRICE} रुपये सांगितलेत. घ्यायचं की नाही, तुमची मर्जी."
+agree = "ठीक आहे, {PRICE} रुपयेच राहू द्या. आता तुम्ही बघा."
+chat = "गप्पा सोडा. भाव {PRICE} रुपये."
+ask_again = "काय? भाव सांगा, भाव."
+let_go = "जा, जशी तुमची मर्जी."
+go_back = "परत आलात? {PRICE} रुपयेच."
+
+[auto]
+keyterms = ["last price", "meter", "share auto", "station"]
+hint = "200 रुपयांना याल का, दादा?"
+firm_ask = "दादा, {PRICE} रुपयांना चला."
+firm_request = "दादा, भाडं थोडं कमी करा."
+fallback_price = "भाडं समोरच लिहिलं आहे, बघा."
+
+[auto.any]
+call_back = "अहो, ऐका! जरा ऐका! {PRICE} रुपयांना बसा."
+
+[auto.hurried]
+examples = [
+  "{PRICE} रुपये. लवकर बसा.",
+  "बरं, {PRICE} रुपये. उशीर होतोय.",
+  "{PRICE} रुपयांना येतो. उशीर करू नका.",
+]
+greeting = "स्टेशन? {PRICE} रुपये होतील. लवकर बोला."
+lower = "ठीक आहे, {PRICE} रुपये. लवकर बसा."
+hold = "ऐकलं मी. {PRICE} रुपये, लवकर बोला."
+firm = "{PRICE} रुपयेच होतील. लवकर बोला."
+last_price = "{PRICE} रुपये, last price. यायचं तर बसा."
+warn = "तेवढ्यात नाही जात. योग्य भाडं सांगा."
+send_off = "मी नाही येत. दुसरी रिक्षा बघा."
+accept = "ठीक आहे, {PRICE} रुपये. बसा."
+your_call = "{PRICE} रुपये होतील. तुम्हीच ठरवा."
+agree = "ठीक आहे, {PRICE} रुपयांना येतो. तुम्हीच ठरवा."
+chat = "वाटेत बोलू. {PRICE} रुपये होतील."
+ask_again = "काय? एक गोष्ट नीट सांगा."
+let_go = "नाही जमणार. दुसरी रिक्षा बघा."
+go_back = "हो, {PRICE} रुपये. बसा, लवकर."
+
+[auto.grumpy]
+examples = [
+  "ट्रॅफिक बघितलंत का... {PRICE} रुपये होतील.",
+  "एवढ्या ट्रॅफिकमध्ये... बरं, {PRICE} रुपये द्या.",
+  "सकाळपासून हेच चाललंय... ठीक आहे, मान्य, {PRICE} रुपये.",
+  "गॅसचा भाव माहीत आहे का... ठीक आहे, {PRICE} रुपये.",
+]
+greeting = "स्टेशन... {PRICE} रुपये होतील. ट्रॅफिक बघितलंत का."
+lower = "गॅसचे भावही बघा... ठीक आहे, {PRICE} रुपये."
+hold = "एकच गोष्ट किती वेळा सांगणार... {PRICE} रुपये होतील."
+firm = "{PRICE} रुपयेच... गॅसचा भाव तुम्हाला माहीत आहे."
+last_price = "सांगितलं ना, {PRICE} रुपये. एक रुपयाही कमी होणार नाही."
+warn = "तेवढ्यात गॅसही येत नाही. योग्य भाडं सांगा."
+send_off = "जा, दुसरी रिक्षा बघा."
+accept = "ठीक आहे, {PRICE} रुपये. बसा."
+your_call = "{PRICE} रुपये होतील... यायचं की नाही, तुमची मर्जी."
+agree = "ठीक आहे... {PRICE} रुपयांना येतो. आता तुम्ही बघा."
+chat = "गप्पा सोडा... {PRICE} रुपये होतील."
+ask_again = "काय... भाडं किती देणार ते सांगा."
+let_go = "याच्या खाली नाही येणार. जशी तुमची मर्जी."
+go_back = "परत आलात... {PRICE} रुपयेच."
+
+[sellers.sabzi_seller]
+speaker = "nilesh_mr_conversation"
+offer_hint = "दादा, 40 रुपयांना द्या."
+fact_words = ["", "लाल"]
+fallback_accept = "ठीक आहे! हे तुमचे."
+
+[sellers.sabzi_seller.cheerful]
+greeting = "या या! टोमॅटो बघा, किती लालभडक आहेत! {PRICE} रुपये किलो."
+firm = "पण टोमॅटो किती लाल आहेत! भाव {PRICE} रुपयेच."
+accept = "ठीक आहे! {PRICE} रुपयांना हे तुमचे."
+
+[sellers.sabzi_seller.hurried]
+greeting = "बोला, टोमॅटो {PRICE} रुपये किलो. लवकर बोला."
+
+[sellers.jacket_seller]
+speaker = "mukul_mr_stories"
+fact_words = ["", "भाडं भाडे भाड्या rent", "customer गिऱ्हाईक ग्राहक कस्टमर"]
+fallback_accept = "ठीक आहे! हे तुमचं."
+
+[sellers.jacket_seller.cheerful]
+greeting = "या या! हे jacket तुम्हाला एकदम मस्त दिसेल. फक्त {PRICE} रुपये."
+
+[sellers.jacket_seller.hurried]
+greeting = "Jacket {PRICE} रुपये. लवकर बोला, बाकीचे customers थांबलेत."
+
+[sellers.jacket_seller.grumpy]
+greeting = "{PRICE} रुपये. सकाळपासून सगळे फक्त भावच विचारतायत."
+
+[sellers.auto_driver]
+speaker = "soham_mr_narration"
+fact_words = ["station स्टेशन", "ready तयार", "traffic ट्रॅफिक", "gas गॅस"]
+fallback_accept = "ठीक आहे, बसा."

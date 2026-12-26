@@ -1,0 +1,191 @@
+# Not checked by a native speaker.
+name = "Telugu"
+letters = "\u0C00-\u0C7F"
+write = "Write spoken Telugu in Telugu script, the way people talk in a Hyderabad or Vijayawada market, never bookish Telugu. English words that Telugu speakers really use stay in Latin letters."
+speech = "Everyday spoken Telugu with a few English words. Always polite to the customer, with మీరు forms. Every sentence is complete."
+not_when_holding = "\"సరే\" or \"ok\""
+actor_can_hold = false
+nudge = "చెప్పండి?"
+# The short way to walk away, shown to the player.
+leave = "వద్దు, వదిలేయండి."
+leaving = ["వద్దు", "వద్దులే", "వద్దులేండి", "నాకు వద్దు", "వదిలేయండి", "leave it"]
+
+polite = "అన్నా అన్న అండి భయ్యా సార్ ప్లీజ్ please anna sir ఓకే"
+price_words = "రూపాయలకి రూపాయలకు రూపాయలు రూపాయిలకు రూపాయిలకి రూపాయిలు రూపాయల కి కు ఇవ్వండి ఇచ్చేయండి ఇస్తాను ఇస్తా రండి వెళ్దాం తీసుకోండి rs rupees"
+no = "లేదు కాదు లేదండి"
+noises = "అవును సరే హా ఆ ఊ ఓ"
+
+giving_in = "సరే ఓకే"
+asks_for_yes = ["ప్యాక్ చేయనా", "pack చేయనా", "ప్యాక్ చేయమంటారా", "తూకం వేయనా", "తీసుకుంటారా", "వెళ్దామా", "సరేనా", "ఓకేనా", "కావాలా"]
+blocked = "పిచ్చి వెధవ మూర్ఖ దద్దమ్మ బుద్ధి కుక్క పిసినారి మెదడు ఒరే ఒరేయ్ రేయ్ ఏరా మామా మావయ్య మామయ్య అత్తా అత్తయ్య బావా బావగారు తమ్ముడు తమ్ముడూ చెల్లి చెల్లెమ్మ తాత బామ్మ కన్నా బంగారం"
+number_words = "రెండు మూడు నాలుగు ఐదు ఆరు ఏడు ఎనిమిది తొమ్మిది పది"
+number_starts = "వంద నూట రెండొంద మూడొంద నాలుగొంద ఐదొంద ఆరొంద ఏడొంద ఎనిమిదొంద తొమ్మిదొంద వెయ్యి వేల ఇరవై ముప్పై నలభై యాభై అరవై డెబ్బై ఎనభై తొంభై లక్ష"
+
+judge_examples = [
+  { say = "550కి చేసి ఇవ్వగలరా?", move = "offer", amount = 550 },
+  { say = "డబ్బులు తక్కువ ఉన్నాయి, 650కి ఇవ్వండి", move = "both", amount = 650, strength = 2, reason_type = "budget" },
+  { say = "అన్నా, please 600 రూపాయలకి ఇవ్వండి", move = "offer", amount = 600 },
+  { say = "రేటు కొంచెం తగ్గించండి అన్నా", move = "reason", strength = 1, reason_type = "other" },
+  { say = "పక్క షాపులో ఇదే 750కి ఇస్తున్నారు", move = "reason", strength = 3, reason_type = "cheaper_elsewhere" },
+  { say = "వద్దులేండి, వేరే షాపులో చూసుకుంటాను", move = "walk_away" },
+  { say = "సరే, ఇచ్చేయండి", move = "accept" },
+  { say = "కొంచెమైనా తగ్గే అవకాశం ఉందా?", move = "reason", strength = 1, reason_type = "other", hesitant = true },
+  { say = "ఇంకొంచెం తక్కువైతే బాగుండు, అయినా పర్లేదు", move = "reason", strength = 1, reason_type = "other", hesitant = true },
+  { say = "600కి వస్తే బాగుండేది, కుదరకపోతే పర్లేదు", move = "offer", amount = 600, hesitant = true },
+]
+
+[shop]
+keyterms = ["last price"]
+hint = "రేటు కొంచెం ఎక్కువ ఉంది, అన్నా."
+firm_ask = "అన్నా, {PRICE} రూపాయలకి ఇవ్వండి."
+firm_request = "అన్నా, రేటు కొంచెం తగ్గించండి."
+fallback_price = "రేటు ఎదురుగా రాసి ఉంది, చూడండి."
+
+[shop.any]
+call_back = "అరే, వినండి! కొంచెం వినండి! {PRICE} రూపాయలకి తీసుకోండి."
+
+[shop.cheerful]
+examples = [
+  "బాగా రెడీ అయ్యి వచ్చినట్టున్నారు! సరే, {PRICE} రూపాయలు ఇవ్వండి.",
+  "మీతో బేరం ఆడి గెలవలేం! {PRICE} రూపాయలు, అంతే.",
+  "మీతో గొడవ ఎందుకు! {PRICE} రూపాయలకి తీసుకోండి.",
+]
+lower = "అబ్బా, మీరు భలే ఉన్నారే! సరే, {PRICE} రూపాయలు ఇవ్వండి."
+hold = "ఈ మాట ఇందాకే చెప్పారు కదా! రేటు {PRICE} రూపాయలే."
+firm = "ఇది మంచి సరుకండి! రేటు {PRICE} రూపాయలే."
+last_price = "{PRICE} రూపాయలు last price. ఇంకా తగ్గిస్తే నాకేం మిగులుతుంది!"
+warn = "ఆ రేటుకి నాకే రాదండి! సరైన రేటు చెప్పండి."
+send_off = "వదిలేయండి, ఆ రేటుకి నా వల్ల కాదు."
+accept = "సరేనండి! {PRICE} రూపాయలకి ఇది మీదే."
+your_call = "రేటు {PRICE} రూపాయలండి. ఇక మీ ఇష్టం!"
+agree = "సరే, {PRICE} రూపాయలు నాకు ఓకే! ఇక మీ ఇష్టం."
+chat = "హా హా, కబుర్లు ఎంతసేపైనా చెప్పుకోవచ్చు! రేటు {PRICE} రూపాయలు, చెప్పండి."
+ask_again = "ఏమన్నారు? ఎంతకి అడుగుతున్నారు?"
+let_go = "సరేనండి, మీ ఇష్టం."
+go_back = "ఆ, చెప్పండి! {PRICE} రూపాయలకి తీసుకోండి."
+
+[shop.hurried]
+examples = [
+  "{PRICE} రూపాయలు, తొందరగా చెప్పండి.",
+  "సరే, {PRICE} రూపాయలు. వేరే customers ఉన్నారు.",
+  "ఇదిగో, {PRICE} రూపాయలకి తీసుకోండి. తొందరగా.",
+]
+lower = "సరే, {PRICE} రూపాయలు. త్వరగా చూడండి."
+hold = "విన్నాను. {PRICE} రూపాయలు, తొందరగా చెప్పండి."
+firm = "రేటు {PRICE} రూపాయలే. తొందరగా చెప్పండి."
+last_price = "{PRICE} రూపాయలు, last price. మీ ఇష్టం."
+warn = "ఆటలకి టైమ్ లేదు. సరైన రేటు చెప్పండి."
+send_off = "కుదరదండి. తర్వాత వాళ్ళు రండి!"
+accept = "సరే. {PRICE} రూపాయలు ఇవ్వండి."
+your_call = "{PRICE} రూపాయలు. మీరే ఆలోచించుకోండి."
+agree = "సరే, {PRICE} రూపాయలు ఓకే. మీరే ఆలోచించుకోండి."
+chat = "మాటలకి టైమ్ లేదు. {PRICE} రూపాయలు, చూడండి."
+ask_again = "ఎంత? సరిగ్గా చెప్పండి."
+let_go = "సరే. తర్వాత వాళ్ళు రండి!"
+go_back = "ఆ, {PRICE} రూపాయలు. తొందరగా."
+
+[shop.grumpy]
+examples = [
+  "షాపు అద్దె ఎవరు కడతారు? {PRICE} రూపాయలు, అంతే.",
+  "పొద్దున్నుంచీ ఇదే వింటున్నాను. సరే, {PRICE} రూపాయలు.",
+  "మేము కూడా సంపాదించుకోవాలి కదా. {PRICE} రూపాయలు ఇవ్వండి.",
+]
+lower = "షాపు అద్దె కూడా కట్టాలి. {PRICE} రూపాయలు, అంతే."
+hold = "ఒకే మాట ఎన్నిసార్లు చెప్తారు? {PRICE} రూపాయలు."
+firm = "{PRICE} రూపాయలే. షాపు అద్దె కూడా ఉంది."
+last_price = "చెప్పాను కదా, {PRICE} రూపాయలు. ఒక్క రూపాయి కూడా తగ్గదు."
+warn = "ఆ రేటుకి దారం కూడా రాదు. సరైన రేటు చెప్పండి."
+send_off = "వెళ్ళండి, వేరే చోట చూసుకోండి."
+accept = "సరే, {PRICE} రూపాయలు. తీసుకోండి."
+your_call = "{PRICE} రూపాయలు అని చెప్పాను. తీసుకోవడం, మానడం మీ ఇష్టం."
+agree = "సరే, {PRICE} రూపాయలే కానివ్వండి. ఇక మీరు చూసుకోండి."
+chat = "కబుర్లు వదిలేయండి. రేటు {PRICE} రూపాయలు."
+ask_again = "ఏంటి? రేటు చెప్పండి, రేటు."
+let_go = "వెళ్ళండి, మీ ఇష్టం."
+go_back = "మళ్ళీ వచ్చారా? {PRICE} రూపాయలే."
+
+[auto]
+keyterms = ["last price", "meter", "share auto", "station"]
+hint = "200 రూపాయలకి వస్తారా, అన్నా?"
+firm_ask = "అన్నా, {PRICE} రూపాయలకి రండి."
+firm_request = "అన్నా, రేటు కొంచెం తగ్గించండి."
+fallback_price = "రేటు ఎదురుగా రాసి ఉంది, చూడండి."
+
+[auto.any]
+call_back = "అరే, వినండి! కొంచెం వినండి! {PRICE} రూపాయలకి రండి."
+
+[auto.hurried]
+examples = [
+  "{PRICE} రూపాయలు. తొందరగా ఎక్కండి.",
+  "సరే, {PRICE} రూపాయలు. లేట్ అవుతోంది.",
+  "{PRICE} రూపాయలకి వస్తాను. లేట్ చేయకండి.",
+]
+greeting = "స్టేషన్‌కా? {PRICE} రూపాయలు అవుతుంది. తొందరగా చెప్పండి."
+lower = "సరే, {PRICE} రూపాయలు. తొందరగా ఎక్కండి."
+hold = "విన్నాను. {PRICE} రూపాయలు, తొందరగా చెప్పండి."
+firm = "{PRICE} రూపాయలే అవుతుంది. తొందరగా చెప్పండి."
+last_price = "{PRICE} రూపాయలు, last price. వచ్చేదుంటే ఎక్కండి."
+warn = "ఆ డబ్బులకి రాను. సరైన రేటు చెప్పండి."
+send_off = "నేను రాను. వేరే ఆటో చూసుకోండి."
+accept = "సరే, {PRICE} రూపాయలు. ఎక్కండి."
+your_call = "{PRICE} రూపాయలు అవుతుంది. మీరే ఆలోచించుకోండి."
+agree = "సరే, {PRICE} రూపాయలకి వస్తాను. మీరే ఆలోచించుకోండి."
+chat = "దారిలో మాట్లాడుకుందాం. {PRICE} రూపాయలు అవుతుంది."
+ask_again = "ఏంటి? ఒక మాట సరిగ్గా చెప్పండి."
+let_go = "కుదరదండి. వేరే ఆటో చూసుకోండి."
+go_back = "ఆ, {PRICE} రూపాయలు. ఎక్కండి, తొందరగా."
+
+[auto.grumpy]
+examples = [
+  "ట్రాఫిక్ చూశారా... {PRICE} రూపాయలు అవుతుంది.",
+  "ఈ ట్రాఫిక్‌లో... సరే, {PRICE} రూపాయలు ఇవ్వండి.",
+  "పొద్దున్నుంచీ ఇదే గోల... సరే, ఒప్పుకుంటున్నా, {PRICE} రూపాయలు.",
+  "గ్యాస్ రేటు తెలుసా... సరే, {PRICE} రూపాయలు.",
+]
+greeting = "స్టేషన్‌కా... {PRICE} రూపాయలు అవుతుంది. ట్రాఫిక్ చూశారా."
+lower = "గ్యాస్ రేటు కూడా చూడండి... సరే, {PRICE} రూపాయలు."
+hold = "ఒకే మాట ఎన్నిసార్లు చెప్తారు... {PRICE} రూపాయలు అవుతుంది."
+firm = "{PRICE} రూపాయలే... గ్యాస్ రేటు మీకు తెలుసు కదా."
+last_price = "చెప్పాను కదా, {PRICE} రూపాయలు. ఒక్క రూపాయి కూడా తగ్గదు."
+warn = "ఆ డబ్బులకి గ్యాస్ కూడా రాదు. సరైన రేటు చెప్పండి."
+send_off = "వెళ్ళండి, వేరే ఆటో చూసుకోండి."
+accept = "సరే, {PRICE} రూపాయలు. ఎక్కండి."
+your_call = "{PRICE} రూపాయలు అవుతుంది... రావడం, మానడం మీ ఇష్టం."
+agree = "సరే... {PRICE} రూపాయలకి వస్తాను. ఇక మీరు చూసుకోండి."
+chat = "కబుర్లు వదిలేయండి... {PRICE} రూపాయలు అవుతుంది."
+ask_again = "ఏంటి... ఎంత ఇస్తారో చెప్పండి."
+let_go = "ఇంతకన్నా తక్కువకి రాను. మీ ఇష్టం."
+go_back = "మళ్ళీ వచ్చారా... {PRICE} రూపాయలే."
+
+[sellers.sabzi_seller]
+speaker = "charan_te_companion"
+offer_hint = "అన్నా, 40 రూపాయలకి ఇవ్వండి."
+fact_words = ["", "ఎర్ర ఎరుపు"]
+fallback_accept = "సరేనండి! ఇవి మీవే."
+
+[sellers.sabzi_seller.cheerful]
+greeting = "రండి రండి! టమాటాలు చూడండి, ఎంత ఎర్రగా ఉన్నాయో! కిలో {PRICE} రూపాయలు."
+firm = "ఇంత ఎర్రటి టమాటాలండి! రేటు {PRICE} రూపాయలే."
+accept = "సరేనండి! {PRICE} రూపాయలకి ఇవి మీవే."
+
+[sellers.sabzi_seller.hurried]
+greeting = "చెప్పండి, టమాటాలు కిలో {PRICE} రూపాయలు. తొందరగా చెప్పండి."
+
+[sellers.jacket_seller]
+speaker = "srinath_te_customer"
+fact_words = ["", "అద్దె rent", "customer కస్టమర్"]
+fallback_accept = "సరేనండి! ఇది మీదే."
+
+[sellers.jacket_seller.cheerful]
+greeting = "రండి రండి! ఈ jacket మీకు చాలా బాగుంటుంది. కేవలం {PRICE} రూపాయలు."
+
+[sellers.jacket_seller.hurried]
+greeting = "Jacket {PRICE} రూపాయలు. తొందరగా చెప్పండి, వేరే customers ఉన్నారు."
+
+[sellers.jacket_seller.grumpy]
+greeting = "{PRICE} రూపాయలు. పొద్దున్నుంచీ అందరూ రేటు మాత్రమే అడుగుతున్నారు."
+
+[sellers.auto_driver]
+speaker = "venkat_te_narration"
+fact_words = ["station స్టేషన్", "ready రెడీ", "traffic ట్రాఫిక్", "gas గ్యాస్"]
+fallback_accept = "సరే, ఎక్కండి."
