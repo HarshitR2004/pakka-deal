@@ -1,4 +1,4 @@
-import type { KeyMomentKind, Mood } from "@/lib/protocol";
+import type { KeyMoment, Mood } from "@/lib/protocol";
 
 export const MOODS: Record<Mood, { name: string; heard: string; tactic: string }> = {
   cheerful: {
@@ -18,7 +18,11 @@ export const MOODS: Record<Mood, { name: string; heard: string; tactic: string }
   },
 };
 
-export const KEY_MOMENTS: Record<KeyMomentKind, { title: string; reason: string }> = {
+export const KEY_MOMENTS: Record<KeyMoment["kind"], { title: string; reason: string }> = {
+  hesitant: {
+    title: "You asked like you were sorry",
+    reason: "The seller heard the doubt and held back. The same ask, said firmly, would have got you {LOST} more off.",
+  },
   walk_away_worked: {
     title: "Walking away worked",
     reason: "You showed you could live without it, so the seller called you back with a lower price.",
@@ -41,6 +45,6 @@ export const KEY_MOMENTS: Record<KeyMomentKind, { title: string; reason: string 
   },
   offended: {
     title: "The seller took offence",
-    reason: "Two offers were far below what the item is worth, so the seller ended the deal.",
+    reason: "Two offers were far below a fair price, so the seller ended the deal.",
   },
 };

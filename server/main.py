@@ -12,6 +12,7 @@ from fastapi.staticfiles import StaticFiles
 
 import characters
 import clips
+import say_again
 from round_manager import LEVELS, RoundManager
 
 ORIGINS = {"http://localhost:3000", "http://localhost:8000"}
@@ -42,9 +43,15 @@ async def play_round(socket: WebSocket) -> None:
     open_rounds.add(socket)
     try:
         start = json.loads(await asyncio.wait_for(socket.receive_text(), 10))
-        if start["type"] != "start_round" or start["level"] not in LEVELS:
+        if start["type"] == "say_again":
+            before = say_again.use(start["id"])
+            if not before:
+                raise ValueError
+            manager = RoundManager(socket.send_json, socket.send_bytes, before.level, False, before)
+        elif start["type"] == "start_round" and type(start["level"]) is int and start["level"] in LEVELS:
+            manager = RoundManager(socket.send_json, socket.send_bytes, start["level"], start["first_ever"] is True)
+        else:
             raise ValueError
-        manager = RoundManager(socket.send_json, socket.send_bytes, start["level"], start["first_ever"] is True)
     except WebSocketDisconnect:
         return
     except (KeyError, TypeError, ValueError, TimeoutError):
@@ -83,6 +90,8 @@ async def read(socket: WebSocket, manager: RoundManager) -> None:
                 said = json.loads(message["text"])
                 if said["type"] == "playback_done":
                     manager.playback_done(said["line_id"])
+                elif said["type"] == "buy":
+                    await manager.buy(said.get("price"))
             except (KeyError, TypeError, ValueError):
                 logging.warning("Skipped a message that isn't in the contract")
 

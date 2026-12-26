@@ -12,13 +12,13 @@ export function Prompt({ phase, price, hint }: RoundState) {
     <p className="animate-pop rounded-lg border-2 border-dashed border-haldi px-4 pt-3 pb-2 text-xl">
       {phase === "choice" ? (
         <>
-          Say <Line>Theek hai</Line> to take it at {rupees(price)}, or <Line>Rehne do</Line> to leave.
+          Press Buy to take it at {rupees(price)}, or say <Line>Rehne do</Line> to leave.
         </>
       ) : (
         hint && (
           <>
             {before}
-            <Line>{hint.say}</Line>
+            {after !== undefined && <Line>{hint.say}</Line>}
             {after}
           </>
         )

@@ -44,7 +44,7 @@ export function Stage({ level, state }: { level: Level; state: RoundState }) {
           aria-hidden
           className="painted absolute inset-x-0 top-[22%] animate-pop lg:top-[11%] text-center text-5xl text-haldi [--shade:var(--color-sindoor)] lg:text-8xl"
         >
-          <span className="inline-block -rotate-3 rounded-2xl bg-neel px-6 pt-3 lg:px-10 lg:pt-5">अरे, सुनिए!</span>
+          <span className="inline-block -rotate-3 rounded-2xl bg-neel px-6 pt-3 pb-2 lg:px-10 lg:pt-5 lg:pb-5">अरे, सुनिए!</span>
         </p>
       )}
     </section>

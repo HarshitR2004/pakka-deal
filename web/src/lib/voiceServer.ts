@@ -1,5 +1,9 @@
 import { SellerVoice } from "@/lib/audio/sellerVoice";
-import type { ClientMessage, RoundConnection, ServerMessage } from "@/lib/protocol";
+import { isLast } from "@/lib/protocol";
+import type { ClientMessage, RoundConnection, ServerMessage, Trouble } from "@/lib/protocol";
+
+/** WebSocket close code for a level or a moment that the server doesn't have. */
+const REFUSED = 1008;
 
 /** Plays one round over a WebSocket: JSON messages and mic audio out, JSON messages and seller audio in. */
 export function openVoiceRound(url: string, onMessage: (message: ServerMessage) => void): RoundConnection {
@@ -24,10 +28,11 @@ export function openVoiceRound(url: string, onMessage: (message: ServerMessage) 
     opened = true;
     waiting.splice(0).forEach(send);
   };
-  socket.onclose = () => {
+  socket.onclose = ({ code }) => {
     if (over) return;
     finish();
-    onMessage({ type: "trouble", reason: opened ? "lost" : "unreachable" });
+    const reason: Trouble = code === REFUSED ? "refused" : opened ? "lost" : "unreachable";
+    onMessage({ type: "trouble", reason });
   };
   socket.onmessage = ({ data }: MessageEvent<string | ArrayBuffer>) => {
     if (over) return;
@@ -36,7 +41,7 @@ export function openVoiceRound(url: string, onMessage: (message: ServerMessage) 
     if (message.type === "line_started") voice.startLine(message.line_id);
     if (message.type === "line_ended") voice.endLine();
     if (message.type === "stop_audio") voice.stop();
-    if (message.type === "round_ended" || message.type === "trouble") finish();
+    if (isLast(message)) finish();
     onMessage(message);
   };
 

@@ -3,8 +3,14 @@ name = "Sabzi seller"
 item = "Tomatoes, 1 kg"
 first_price = 80
 price_step = 1
+secret_prices = [45, 46, 48, 50, 52]
 speaker = "tarun_hi_conversational"
 backup_speaker = "aditya_hi_sales"
+keyterms = ["last price"]
+hint = "Thoda zyada hai, bhaiya."
+# The polite, firm version of a hesitant ask: with the price the player named, or without one if they named none.
+firm_ask = "भैया, {PRICE} में दे दीजिए।"
+firm_request = "भैया, थोड़ा कम कर दीजिए।"
 
 persona = "You sell vegetables from a small stall in an Indian market. You have known your customers for years and love a chat."
 base_tone = "Warm and chatty. Everyday spoken Hindi with a few English words. Calls the customer आप."
@@ -13,9 +19,22 @@ never = [
   "talk about anything except this sale",
   "offer a gift, free coriander, a discount scheme, delivery or a return",
 ]
+# `words` show that a line is using the fact. Naming the item itself doesn't count.
 facts = [
-  "The item is one kilo of tomatoes.",
-  "The tomatoes are red.",
+  { text = "The item is one kilo of tomatoes.", words = "" },
+  { text = "The tomatoes are red.", words = "लाल" },
+]
+
+# The guided first round: always a cheerful seller, with its own price rules.
+[first_round]
+secret_price = 50
+offer_hint = "Bhaiya, 40 mein do."
+walk_away_hint = "Rehne do, bhaiya."
+
+[judge]
+listener = "a market seller in India"
+examples = [
+  { say = "ये वाले तो गले हुए हैं", move = "reason", strength = 3, reason_type = "quality" },
 ]
 
 # Spoken only when Bulbul fails. These name no price, because the price is on the screen.
@@ -33,17 +52,20 @@ examples = [
 pace = 1.0
 loudness = 1.0
 temperature = 0.7
-max_words = 24
+max_words = 18
 
 [moods.cheerful.lines]
 greeting = "आइए, आइए! टमाटर देखिए, एकदम लाल! {PRICE} रुपये किलो।"
 lower = "अरे, आप भी ना! चलिए, {PRICE} दे दीजिए।"
 hold = "ये तो आप पहले भी बोल चुके हैं! {PRICE} ही लगेगा जी।"
+firm = "इतने लाल टमाटर हैं! {PRICE} ही लगेगा जी।"
 call_back = "अरे, सुनिए! सुनिए तो! {PRICE} में ले जाइए।"
 last_price = "बस जी, {PRICE} last price। इससे कम में मैं घर क्या ले जाऊँगा!"
 warn = "इतने में तो हमें भी नहीं मिलता! ठीक दाम बोलिए।"
 send_off = "रहने दीजिए जी, इतने में नहीं हो पाएगा।"
 accept = "पक्का! {PRICE} में आपका।"
+your_call = "दाम {PRICE} रुपये किलो है जी, आराम से सोच लीजिए!"
+agree = "चलिए, {PRICE} रुपये किलो मंज़ूर है! आगे आपकी मर्ज़ी।"
 chat = "हा हा, बातें तो होती रहेंगी! टमाटर {PRICE} रुपये किलो, बोलिए।"
 ask_again = "क्या बोले आप? कितने में लेंगे?"
 let_go = "रहने दीजिए जी, इससे कम में नहीं हो पाएगा।"
@@ -54,7 +76,7 @@ style = "In a rush. Five to eight words. No jokes, no small talk."
 examples = [
   "{PRICE} रुपये किलो, जल्दी बताइए।",
   "चलिए, {PRICE}। और customer खड़े हैं।",
-  "ठीक है, {PRICE}। तौल दूँ?",
+  "ठीक है, {PRICE}। जल्दी देख लीजिए।",
 ]
 pace = 1.2
 loudness = 1.0
@@ -63,14 +85,17 @@ max_words = 8
 
 [moods.hurried.lines]
 greeting = "हाँ जी, टमाटर {PRICE} रुपये किलो। जल्दी बोलिए।"
-lower = "ठीक है, {PRICE}। तौल दूँ?"
+lower = "ठीक है, {PRICE}। जल्दी देख लीजिए।"
 hold = "सुन लिया। {PRICE}, जल्दी बोलिए।"
+firm = "{PRICE} ही लगेगा। जल्दी बोलिए।"
 call_back = "अरे, सुनिए! सुनिए तो! {PRICE} में ले जाइए।"
 last_price = "{PRICE}, last price। लेना है तो लीजिए।"
 warn = "मज़ाक का time नहीं है। सही दाम बोलिए।"
 send_off = "नहीं होगा। अगला!"
 accept = "पक्का। {PRICE} दीजिए।"
-chat = "बातों का time नहीं है। {PRICE}, लेंगे?"
+your_call = "{PRICE} है। आप तय कीजिए।"
+agree = "ठीक है, {PRICE} मंज़ूर। आप तय कीजिए।"
+chat = "बातों का time नहीं है। {PRICE}, देख लीजिए।"
 ask_again = "कितना? साफ़ बोलिए।"
 let_go = "नहीं होगा। अगला!"
 go_back = "हाँ, {PRICE}। जल्दी।"

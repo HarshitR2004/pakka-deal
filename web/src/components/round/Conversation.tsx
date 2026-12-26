@@ -1,6 +1,6 @@
 import type { RoundState } from "@/hooks/useRound";
 
-const STATUS: Record<RoundState["phase"], string> = {
+export const STATUS: Record<RoundState["phase"], string> = {
   ready: "",
   seller_talking: "The seller is talking",
   waiting: "Your turn",

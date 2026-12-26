@@ -1,31 +1,160 @@
 # Pakka Deal
 
-A voice game where shy people practise bargaining with Indian sellers, and learn which words win a better price.
+**A voice game that teaches you to bargain, where asking as if you expect a "no" costs you money.**
 
-The game is played by voice only. The web app is in `web/`. Until the Python voice server is connected, a stand-in seller in the browser answers in captions and can't hear you. To play against it, add `?type` to the address, such as http://localhost:3000/play/1/?type. That opens a typing box for developers.
+Plenty of people know a price is too high and pay it anyway, because asking feels awkward. Reading tips doesn't fix that, since the hard part is saying it aloud to someone who is waiting for an answer. Pakka Deal lets you practise on Indian sellers who talk back, in Hindi, English or a mix.
+
+Built for the [Sarvam Year-End Hackathon](https://www.sarvam.ai/year-end-hackathon), track **Learn a New Skill**.
+
+<!-- Add the live link and the demo video here. -->
+
+![The start page, with the sabzi seller, the jacket seller and the auto driver at their stalls](docs/images/start.png)
+
+## What makes it different
+
+**The seller hears how you ask.** Say "thoda kam ho sakta hai kya?" and you get half the discount that "thoda kam kar dijiye" would have earned. For example, offer a cheerful jacket seller ₹700 for a ₹1,200 jacket whose secret lowest price is ₹720:
+
+| You say | He comes down to |
+|---|---|
+| "700 mein de dijiye" | ₹960 |
+| "700... nahi toh koi baat nahi" | ₹1,080 |
+
+- **Polite is not hesitant.** "Please", "ji" and "sorry" cost nothing. If the game isn't sure, it counts you as firm.
+- **Only your words count.** Your accent, pauses and tone of voice are never judged.
+- **You can fix it.** Ask for the same thing again without the doubt, and you get the other half.
+
+After the round, the game shows the hesitant line that cost you most, plays it back in your own voice, and lets you say it again like you mean it.
+
+![The end of a round: 2 stars, the secret price, and the hesitant line that cost ₹90](docs/images/reveal.png)
+
+## How a round works
+
+1. The seller names a price. His mood is never shown, so you have to hear it in his voice.
+2. You bargain by speaking. Make an offer, give a reason, or walk away with "rehne do, bhaiya". You can walk away for a discount once per round.
+3. When you like the price, press **Buy for ₹X**. Speech never closes a deal, so a stray "theek hai" can't cost you.
+4. You see his secret lowest price, his mood, the moment that decided the round, and your stars.
+
+Any discount earns 1 star, 60% of the possible discount earns 2, and 80% earns 3.
+
+| Mood | What you hear | What works |
+|---|---|---|
+| Cheerful | Jokes and a relaxed pace | An offer, then a reason, then walk away |
+| Hurried | Fast, short lines | One clear offer, then walk away |
+| Grumpy | Blunt words and complaints | A reason before you name a price, then walk away |
+
+Three sellers are playable: the **sabzi seller** (tomatoes, ₹80), the **jacket seller** (₹1,200) and the **auto driver** (a ride to the station, ₹300). The mobile shop, landlord and HR manager are marked "Opening soon".
+
+![A round with the jacket seller, with captions on](docs/images/round.png)
+
+## How it uses Sarvam
+
+| Step | Sarvam model | What it does |
+|---|---|---|
+| Listen | Saaras v4 (`saaras:v4`, streaming, code-mixed) | Turns Hindi, English or a mix into text while you speak |
+| Understand | Sarvam 105B (`sarvam-105b`) | Labels the line: offer, reason or walk-away, how strong the reason is, and whether it was hesitant |
+| Reply | Sarvam 105B Conversations (`sarvam-105b-conversations`) | Writes the seller's next line in character |
+| Speak | Bulbul v4 Flash (`bulbul:v4-flash`, streaming) | Says it, with a different pace and delivery for each mood |
+
+```mermaid
+flowchart LR
+    You([You speak]) --> Saaras[Saaras v4<br/>speech to text]
+    Saaras --> Judge[Rules, then Sarvam 105B<br/>what did you say?]
+    Judge --> Engine[Price engine<br/>plain Python]
+    Engine --> Actor[105B Conversations<br/>the seller's words]
+    Actor --> Bulbul[Bulbul v4 Flash<br/>the seller's voice]
+    Bulbul --> Hear([You hear the seller])
+```
+
+**The AI never sets a price.** It says what your line means, and plain code in [`server/engine.py`](server/engine.py) works out the new price. Simple lines, such as a bare price or "rehne do", are read by rules without calling a model.
+
+**Every seller line is checked before it is spoken.** A line that names the wrong number, insults you or pushes you for a yes is replaced with a prepared one. If the reply or the voice fails or is slow, a prepared line or recording takes its place.
+
+You can talk over the seller, and he stops to listen.
 
 ## Run it
+
+You need Python 3.12 or newer, Node.js 22 or newer, a microphone and a [Sarvam API key](https://indus.sarvam.ai/key-management). Headphones help, because they keep the seller's voice out of your mic.
+
+**1. Get the code**
+
+```bash
+git clone https://github.com/HarshitR2004/pakka-deal.git
+cd pakka-deal
+python -m pip install "sarvamai==0.1.52" fastapi uvicorn
+```
+
+**2. Add two settings files**
+
+`.env`, in the `pakka-deal` folder:
+
+```text
+SARVAM_API_KEY=your-key
+```
+
+`web/.env.local`:
+
+```text
+NEXT_PUBLIC_ROUND_URL=ws://localhost:8000/ws/round
+```
+
+**3. Build the web app.** Do this after step 2, because the address is built in.
 
 ```bash
 cd web
 npm install
-npm run dev        # http://localhost:3000
+npm run build
 ```
 
-`npm run build` writes plain HTML, CSS and JS to `web/out/`, ready for the server to host. `npm run lint` and `npm run typecheck` check the code.
+**4. Start the game**
+
+```bash
+cd ../server
+python main.py
+```
+
+Open **http://localhost:8000** and allow the microphone. Use `localhost`, not `127.0.0.1`, which the server refuses. The first start records the sellers' common lines with Bulbul, which uses some Sarvam credits, and saves them for later.
+
+Any discount from the sabzi seller opens the jacket seller, and 2 stars there open the auto driver. To open all three at once, run this in the browser's console and reload:
+
+```js
+localStorage.setItem("pakka-deal-stars", '{"1":3,"2":3}')
+```
+
+### Try it without a key
+
+Leave out both settings files and run `npm run dev` in `web/`. Then open http://localhost:3000/play/1/?type to type your lines to a simpler stand-in seller. He answers in captions, with no voice and no AI.
+
+### Tests
+
+```bash
+cd server
+python -m unittest
+```
+
+The tests need no key and no network. The `check_*.py` scripts test against the live Sarvam models, so they use credits.
 
 ## Where things are
 
 ```text
+server/
+  main.py            the web server, with one WebSocket per round
+  round_manager.py   runs a round: listen, judge, price, reply, speak
+  moves.py           works out what the player said
+  engine.py          price rules, with no AI
+  replies.py         the seller's words, and the checks on them
+  sarvam.py          every call to Sarvam
+  characters/        one file per seller: prices, moods, voice and lines
 web/src/
-  app/          routes: the start page and /play/[level]
-  components/   ui (buttons, stars), art (SVG stalls and sellers), start, round, reveal
-  content/      levels, moods and the text on the reveal
-  hooks/        round state, microphone, saved stars
-  lib/          server messages, connection, audio, progress, formatting
-  mock/         the stand-in seller
+  app/               the start page and /play/[level]
+  components/        the stalls, the round and the reveal
+  lib/protocol.ts    the messages between browser and server
+  mock/              the stand-in seller
 ```
 
-## Connect the voice server
+Built with Python and FastAPI, and Next.js, React and Tailwind CSS.
 
-Copy `web/.env.example` to `web/.env.local`, set `NEXT_PUBLIC_ROUND_URL` to the server's address, such as `ws://localhost:8000/ws/round`, and restart. The messages are listed in `web/src/lib/protocol.ts`. Once the server works, delete `web/src/mock/` and `TypedLine.tsx`.
+## Limits today
+
+- It is made for a laptop browser and has not been tested on phones.
+- Most testing so far used recorded and computer-made voices, so real accents and noisy rooms may trip it up.
+- One server runs up to three rounds at a time, to stay inside Sarvam's rate limit.

@@ -13,7 +13,8 @@ interface Costume {
 
 const TORSO = "M-78 132q0-66 46-76l20-6h24l20 6q46 10 46 76z";
 
-const COSTUMES: Record<SellerId, Costume> = {
+/** Sellers that aren't open yet have none. */
+const COSTUMES: Partial<Record<SellerId, Costume>> = {
   sabzi: {
     skin: "#b5713f",
     body: (
@@ -53,6 +54,25 @@ const COSTUMES: Record<SellerId, Costume> = {
       </>
     ),
   },
+  auto: {
+    skin: "#a5653a",
+    body: (
+      <>
+        <path d={TORSO} fill="#b8924e" />
+        <path d="M0 62v70M22 92h28v26H22zM42 92v-12" />
+        <path d="M-32 54q-6 44-16 66l20 6q12-34 14-64zM32 54q6 26 6 34l-20 2-4-28z" className="fill-malai" />
+        <path d="M-37 74l22 6M-41 92l22 6M-46 110l22 6M20 76l16-3" className="stroke-sindoor" />
+        <path d="M-34 52q34 26 68 0l4 12q-38 26-76 0z" className="fill-malai" />
+        <path d="M-20 60l-2 12M-6 65v12M8 65l1 12M22 59l4 11" className="stroke-sindoor" />
+      </>
+    ),
+    front: (
+      <>
+        <path d="M-38 0q-10-50 34-48q20-10 36 8q10 12 6 40q-6-10-9-22q-26 2-46-8q-14 8-21 30z" className="fill-neel" />
+        <path d="M0 10q-11-3-19 2q-6 4-12-1q1 10 13 9q12 0 18-5q6 5 18 5q12 1 13-9q-6 5-12 1q-8-5-19-2z" className="fill-neel" />
+      </>
+    ),
+  },
   hr: {
     skin: "#a8683b",
     back: <path d="M-42 6q-8-58 42-58t42 58l4 44h-92z" className="fill-neel" />,
@@ -82,7 +102,9 @@ interface SellerFigureProps {
 
 /** An SVG group centred on the seller's head. Place it inside an <svg> with a transform. */
 export function SellerFigure({ seller, expression = "neutral", talking = false }: SellerFigureProps) {
-  const { skin, back, body, front } = COSTUMES[seller];
+  const costume = COSTUMES[seller];
+  if (!costume) return null;
+  const { skin, back, body, front } = costume;
   return (
     <g fill="none" className="stroke-neel" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round">
       {back}

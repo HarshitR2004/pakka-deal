@@ -1,21 +1,60 @@
+import type { LevelId } from "@/content/levels";
 import type { Mood } from "@/lib/protocol";
 
-type LineId = "discount" | "last_price" | "go_back" | "insult" | "unclear" | "no_deal";
+export type LineId =
+  | "greeting"
+  | "discount"
+  | "callback"
+  | "last_price"
+  | "go_back"
+  | "insult"
+  | "unclear"
+  | "no_deal"
+  | "deal"
+  | "nudge";
 
-export const GREETINGS: Record<number, Record<Mood, string>> = {
+type Lines = Partial<Record<LineId, string>>;
+
+/** What each seller says in their own words. The moods listed here are the ones they can be in. */
+const SELLERS: Partial<Record<LevelId, Partial<Record<Mood, Lines & { greeting: string }>>>> = {
   1: {
-    cheerful: "आइए, आइए! टमाटर देखिए, एकदम लाल! {PRICE} रुपये किलो।",
-    hurried: "हाँ जी, टमाटर {PRICE} रुपये किलो। जल्दी बोलिए।",
-    grumpy: "टमाटर {PRICE} रुपये किलो। दबा के मत देखिए।",
+    cheerful: { greeting: "आइए, आइए! टमाटर देखिए, एकदम लाल! {PRICE} रुपये किलो।" },
+    hurried: { greeting: "हाँ जी, टमाटर {PRICE} रुपये किलो। जल्दी बोलिए।" },
   },
   2: {
-    cheerful: "अरे आइए! ये जैकेट तो आप पर ख़ूब जमेगी। बस {PRICE} रुपये।",
-    hurried: "जैकेट {PRICE} की है। जल्दी बताइए, और ग्राहक खड़े हैं।",
-    grumpy: "{PRICE} रुपये। सुबह से सब बस दाम ही पूछ रहे हैं।",
+    cheerful: { greeting: "अरे आइए! ये जैकेट तो आप पर ख़ूब जमेगी। बस {PRICE} रुपये।" },
+    hurried: { greeting: "जैकेट {PRICE} की है। जल्दी बताइए, और ग्राहक खड़े हैं।" },
+    grumpy: { greeting: "{PRICE} रुपये। सुबह से सब बस दाम ही पूछ रहे हैं।" },
+  },
+  3: {
+    hurried: {
+      greeting: "स्टेशन? {PRICE} रुपये। जल्दी बैठिए।",
+      discount: "ठीक है, {PRICE}। बैठिए।",
+      callback: "अरे, सुनिए! सुनिए तो! {PRICE} में चलिए।",
+      last_price: "{PRICE}, last price। चलना है तो बैठिए।",
+      no_deal: "नहीं होगा। दूसरा ऑटो देख लीजिए।",
+      deal: "पक्का। {PRICE}। बैठिए!",
+    },
+    grumpy: {
+      greeting: "स्टेशन के {PRICE} लगेंगे। उधर से ख़ाली लौटना पड़ता है।",
+      discount: "गैस का दाम पता है? {PRICE}, बस।",
+      callback: "अरे, सुनिए! सुनिए तो! {PRICE} में चलिए।",
+      go_back: "फिर आ गए? {PRICE} ही लगेगा। बैठिए।",
+      insult: "इतने में तो गैस भी नहीं आती। ठीक किराया बोलिए।",
+      no_deal: "जाइए, बस से चले जाइए।",
+      deal: "ठीक है, {PRICE}। बैठिए।",
+    },
   },
 };
 
-export const LINES: Record<Mood, Record<LineId, string>> = {
+/** What any seller in this mood says when they have no words of their own. */
+const SHARED: Lines = {
+  callback: "अरे, सुनिए! सुनिए तो! {PRICE} में ले जाइए।",
+  deal: "पक्का! {PRICE} में आपका।",
+  nudge: "बोलिए?",
+};
+
+const MOODS: Record<Mood, Lines> = {
   cheerful: {
     discount: "अरे, आप भी ना! चलिए, {PRICE} दे दीजिए।",
     last_price: "बस जी, {PRICE} last price। इससे कम में मैं घर क्या ले जाऊँगा!",
@@ -42,6 +81,13 @@ export const LINES: Record<Mood, Record<LineId, string>> = {
   },
 };
 
-export const CALLBACK = "अरे, सुनिए! सुनिए तो! {PRICE} में ले जाइए।";
-export const NUDGE = "बोलिए?";
-export const DEAL = "पक्का! {PRICE} में आपका।";
+/** The player's ask again in firm, polite words. */
+export const firmWords = (level: LevelId, amount: number | null) => {
+  const verb = level === 3 ? "चलिए" : "दे दीजिए";
+  return amount === null ? "भैया, थोड़ा कम कर दीजिए।" : `भैया, ${amount} में ${verb}।`;
+};
+
+export const moodsOf = (level: LevelId) => Object.keys(SELLERS[level] ?? {}) as Mood[];
+
+export const linesFor = (level: LevelId, mood: Mood) =>
+  ({ ...SHARED, ...MOODS[mood], ...SELLERS[level]?.[mood] }) as Record<LineId, string>;

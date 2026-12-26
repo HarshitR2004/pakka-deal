@@ -1,11 +1,13 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { MicPanel } from "@/components/ui/MicPanel";
 import type { Level } from "@/content/levels";
 import type { useMic } from "@/hooks/useMic";
 import type { RoundState } from "@/hooks/useRound";
+import { useTyping } from "@/hooks/useTyping";
+import { rupees } from "@/lib/format";
 import type { Trouble } from "@/lib/protocol";
 import { Conversation } from "./Conversation";
 import { Prompt } from "./Prompt";
@@ -15,22 +17,20 @@ import { TypedLine } from "./TypedLine";
 const TROUBLE: Record<Trouble, string> = {
   crowded: "The market is crowded. Try again in a minute.",
   lost: "The line to the seller dropped. That round doesn't count, so start again.",
+  refused: "This seller isn't in the market today. Pick another stall.",
   unreachable: "The seller hasn't opened shop. Check that the game server is running, then try again.",
 };
-
-const never = () => () => {};
-const useTyping = () =>
-  useSyncExternalStore(never, () => new URLSearchParams(location.search).has("type"), () => false);
 
 interface RoundScreenProps {
   level: Level;
   state: RoundState;
   mic: ReturnType<typeof useMic>;
   onStart: () => void;
+  onBuy: () => void;
   onSay: (text: string) => void;
 }
 
-export function RoundScreen({ level, state, mic, onStart, onSay }: RoundScreenProps) {
+export function RoundScreen({ level, state, mic, onStart, onBuy, onSay }: RoundScreenProps) {
   const typing = useTyping();
   // Words can give the mood away, so captions start off unless there is no voice to listen to.
   const [captionsChoice, setCaptions] = useState<boolean | null>(null);
@@ -60,7 +60,10 @@ export function RoundScreen({ level, state, mic, onStart, onSay }: RoundScreenPr
                 <Button onClick={onStart} className="self-start">
                   Start bargaining
                 </Button>
-                <p>You play by speaking, in Hindi, English or a mix. Take your time: a nervous pause costs nothing.</p>
+                <p>
+                  Bargain by speaking, in Hindi, English or a mix. Polite is fine, but unsure costs you. When you like
+                  the price, press Buy.
+                </p>
               </>
             ) : (
               <MicPanel status={mic.status} meterRef={mic.meterRef} onStart={onStart} />
@@ -70,6 +73,11 @@ export function RoundScreen({ level, state, mic, onStart, onSay }: RoundScreenPr
           <>
             <Conversation state={state} captions={captions} onToggleCaptions={() => setCaptions(!captions)} />
             <Prompt {...state} />
+            <Button onClick={onBuy} disabled={!state.canBuy} className="w-full">
+              <span key={state.price} className="inline-block animate-pop pt-1 text-2xl">
+                Buy for {rupees(state.price)}
+              </span>
+            </Button>
             {typing && !state.hasVoice && <TypedLine onSay={onSay} />}
             <div className="border-t-2 border-malai/25 pt-4">
               <MicPanel status={mic.status} meterRef={mic.meterRef} onStart={mic.start} />

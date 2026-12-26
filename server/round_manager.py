@@ -5,12 +5,13 @@ It talks to the browser through two functions, so tests can run a round without 
 
 import asyncio
 import base64
+import copy
 import logging
 import random
 import time
 import uuid
 from collections.abc import AsyncIterator, Awaitable, Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from sarvamai import RealtimeAudioInput
 
@@ -18,17 +19,18 @@ import characters
 import clips
 import moves
 import sarvam
+import say_again
 from engine import FIRST_ROUND, RULES, Result, Round
 from replies import NUMBER_WORDS, format_price, reply
 
-LEVELS = {1: "sabzi_seller", 2: "jacket_seller"}
-SECRET_SHARES = (0.56, 0.58, 0.6, 0.63, 0.65)
-FIRST_SECRET = 50
+LEVELS = {1: "sabzi_seller", 2: "jacket_seller", 3: "auto_driver"}
 
 NUDGE_SECONDS = 6
 LINE_SECONDS = 20
 VOICE_SECONDS = 3
 ROUND_SECONDS = 300  # an open tab must not use up credits for ever
+AGAIN_SECONDS = 30  # to start saying a line again
+ASKS = ("offer", "reason", "both")
 MAX_FRAME = 16000
 
 LINE_IDS = {"call_back": "callback", "let_go": "no_deal"}
@@ -71,18 +73,25 @@ class RoundManager:
         send_audio: Callable[[bytes], Awaitable[None]],
         level: int,
         first_ever: bool,
+        before: say_again.Before | None = None,  # set when the player says one line of an earlier round again
     ):
         self.send_json = send_json
         self.send_audio = send_audio
+        self.level = level
+        self.before = before
         self.character = characters.load(LEVELS[level])
-        self.first_ever = first_ever and level == 1
+        self.first_round = self.character.get("first_round") if first_ever else None
         first = self.character["first_price"]
-        if self.first_ever:
-            self.mood, secret, rules = "cheerful", FIRST_SECRET, FIRST_ROUND
+        if self.first_round:
+            self.mood, secret, rules = "cheerful", self.first_round["secret_price"], FIRST_ROUND
         else:
             self.mood = random.choice(list(self.character["moods"]))
-            secret, rules = round(first * random.choice(SECRET_SHARES)), RULES[self.mood]
+            secret, rules = random.choice(self.character["secret_prices"]), RULES[self.mood]
         self.game = Round(first, secret, rules, self.character["price_step"])
+        self.recent: list[str] = []
+        if before:
+            self.first_round, self.mood = None, before.mood
+            self.game, self.recent = before.fresh()
         self.feel = self.character["moods"][self.mood]
 
         self.id = uuid.uuid4().hex
@@ -97,9 +106,16 @@ class RoundManager:
         self.line_id = ""
         self.lines_spoken = 0
         self.last_line = ""
-        self.recent: list[str] = []
         self.nudged = False
         self.moment: tuple[Heard, str] | None = None
+        self.taken: tuple[Heard, str] | None = None  # the offer that was higher than the seller needed
+        self.hesitant: dict[int, tuple[say_again.Before, Heard, str]] = {}  # by place in game.hesitant_asks
+        self.phase = "seller_talking"
+        self.opened = False  # the opening price has been spoken
+        self.playing: asyncio.Task | None = None
+        self.bought = False
+        self.cut_off = False  # the button was pressed while the seller was talking
+        self.over = False
 
     # From the browser
 
@@ -111,24 +127,55 @@ class RoundManager:
         if line_id == self.line_id:
             self.played.set()
 
+    async def buy(self, price: object) -> None:
+        """The button. Closes the deal at the price shown, even if the player pressed just before it came down."""
+        if self.before or self.over or self.game.outcome or self.bought or not self.playing:
+            return
+        if self.opened and type(price) is int and self.game.shown <= price <= self.game.first:
+            self.bought = True
+            self.cut_off = bool(self.speaking)
+            self.playing.cancel()
+        else:
+            await self._enter(self.phase)
+
     async def run(self) -> None:
-        playing = asyncio.create_task(self._play())
+        self.playing = playing = asyncio.create_task(self._say_again() if self.before else self._play())
         listening = asyncio.create_task(self._listen())
         try:
             await asyncio.wait({playing, listening}, timeout=ROUND_SECONDS, return_when=asyncio.FIRST_COMPLETED)
-            if playing.done():
+            if self.bought:
+                listening.cancel()
+                await asyncio.gather(playing, listening, return_exceptions=True)
+                await self._close()
+            elif playing.done():
                 playing.result()
             elif listening.done():
                 listening.result()
+            elif self.before:
+                await self._again_ended(False, self.before.game.shown)
             else:
+                self.over = True
                 self.game.leave()
                 await self._reveal()
         except Trouble as trouble:
             await self.send_json({"type": "trouble", "reason": str(trouble)})
         finally:
-            playing.cancel()
-            listening.cancel()
+            for task in (playing, listening):
+                task.cancel()
             await asyncio.gather(playing, listening, return_exceptions=True)
+
+    async def _close(self) -> None:
+        """The button was pressed. A reply that was still being prepared has not touched the price."""
+        if self.cut_off:
+            await self.send_json({"type": "stop_audio"})
+        last_line = self.last_line
+        result = self.game.buy()
+        if self.game.key_moment == "overpaid":
+            self.moment = self.taken
+        text = self.feel["lines"]["accept"].replace("{PRICE}", format_price(result.price))
+        await self._speak("accept", text, fallback=clips.fallback(self.character, self.mood, "accept"))
+        self.last_line = last_line
+        await self._reveal()
 
     # Listening
 
@@ -136,7 +183,7 @@ class RoundManager:
         for _ in range(2):  # one reconnect, with the round kept
             offset_ms = self.mic_sent // 32
             try:
-                async with sarvam.listen(["last price"]) as ears:
+                async with sarvam.listen(self.character["keyterms"]) as ears:
                     sending = asyncio.create_task(self._send_mic(ears))
                     try:
                         async for event in ears:
@@ -188,22 +235,46 @@ class RoundManager:
     async def _play(self) -> None:
         await self.send_json({"type": "round_started", "item": self.character["item"], "first_price": self.game.first})
         await self._speak("greeting", clips.greeting(self.character, self.mood), ready=True)
-        if self.first_ever:
-            await self._hint("Try: {SAY}", "Bhaiya, 40 mein do.")
+        self.opened = True
+        if self.first_round:
+            await self._hint("Try: {SAY}", self.first_round["offer_hint"])
         while not self.game.outcome:
             heard, move = await self._understand(await self._next_line())
-            moment = self.game.key_moment
             had_walked = self.game.walked
-            result = self.game.play(move)
+            result = await self._respond(heard, move)
             if result.outcome == "left":
                 break
-            before = self.last_line
-            await self._answer(result, heard, new_moment=self.game.key_moment != moment)
-            if result.outcome == "deal":
-                self.last_line = before
-            elif self.first_ever and result.reaction == "lower" and not had_walked:
-                await self._hint("Now say {SAY}", "Rehne do, bhaiya.")
+            if result.outcome:
+                continue
+            if result.reaction in ("your_call", "agree") or (self.first_round and result.reaction == "call_back"):
+                await self._hint(f"Press Buy for ₹{format_price(result.price)}", "")
+            elif self.game.waiting:  # asking again without hesitating still earns the rest
+                await self._hint("Now say {SAY}", self._firm(self.game.waiting.move))
+            elif self.first_round and result.reaction == "lower" and not had_walked:
+                await self._hint("Now say {SAY}", self.first_round["walk_away_hint"])
         await self._reveal()
+
+    async def _say_again(self) -> None:
+        """One line, answered from just before the hesitant ask. The finished round and its stars don't change."""
+        start = self.game.shown
+        await self._enter("waiting")
+        try:
+            await asyncio.wait_for(self.words.wait(), AGAIN_SECONDS)
+            heard = await asyncio.wait_for(self.lines.get(), LINE_SECONDS)
+        except TimeoutError:
+            return await self._again_ended(False, start)
+        await self._enter("player_talking")
+        heard, move = await self._understand(heard)
+        asking = move.kind in ASKS
+        if asking:
+            await self._respond(heard, self.before.as_first_asked(move))
+        else:
+            await self._answer(Result("chat" if move.kind == "small_talk" else "ask_again", start), heard)
+        await self._enter("waiting")
+        await self._again_ended(asking and not move.hesitant, self.game.shown)
+
+    async def _again_ended(self, firm: bool, price: int) -> None:
+        await self.send_json({"type": "say_again_ended", "firm": firm, "price": price})
 
     async def _next_line(self) -> Heard:
         while True:
@@ -214,8 +285,8 @@ class RoundManager:
                 except TimeoutError:
                     self.nudged = True
                     await self._speak("nudge", clips.NUDGE, ready=True)
-                    if not self.first_ever:
-                        await self._hint("You could say: {SAY}", "Thoda zyada hai, bhaiya.")
+                    if not self.first_round:
+                        await self._hint("You could say: {SAY}", self._firm(self.game.waiting.move) if self.game.waiting else self.character["hint"])
                     continue
             try:
                 heard = await asyncio.wait_for(self.lines.get(), LINE_SECONDS)
@@ -230,43 +301,69 @@ class RoundManager:
         while True:
             self.words.clear()
             used = self.game.reasons
-            judging = asyncio.create_task(moves.read(heard.text, self.character["id"], used))
+            judging = asyncio.create_task(moves.read(heard.text, self.character, used))
             carrying_on = asyncio.create_task(self.words.wait())
-            await asyncio.wait({judging, carrying_on}, return_when=asyncio.FIRST_COMPLETED)
-            if not carrying_on.done():
+            try:
+                await asyncio.wait({judging, carrying_on}, return_when=asyncio.FIRST_COMPLETED)
+                if not carrying_on.done():
+                    return heard, judging.result()
+            finally:
+                judging.cancel()
                 carrying_on.cancel()
-                return heard, judging.result()
-            judging.cancel()
             try:
                 heard += await asyncio.wait_for(self.lines.get(), NUDGE_SECONDS)
             except TimeoutError:
                 pass
 
-    async def _answer(self, result: Result, heard: Heard, new_moment: bool) -> None:
+    async def _respond(self, heard: Heard, move: moves.Move) -> Result:
+        """Answer one line. The new price counts only once the seller starts to say it, so the button can still stop it."""
+        before, game = self.game, copy.deepcopy(self.game)
+        result = game.play(move)
+        if result.outcome == "left":
+            self.game = game
+            return result
+
+        def begin(text: str) -> None:
+            if self.bought or self.over:
+                raise asyncio.CancelledError
+            self.game = game
+            if game.key_moment not in (before.key_moment, "never_walked_away", "took_first_price"):
+                self.moment = (heard, text)
+            if game.would_have_taken != before.would_have_taken:
+                self.taken = (heard, text)
+            if len(game.hesitant_asks) > len(before.hesitant_asks):
+                unplayed = say_again.Before(self.level, self.mood, before, list(self.recent))
+                self.hesitant[len(before.hesitant_asks)] = (unplayed, heard, text)
+
+        await self._answer(result, heard, move.hesitant, begin)
+        return result
+
+    async def _answer(self, result: Result, heard: Heard, hesitant: bool = False, begin: Callable[[str], None] | None = None) -> None:
         if result.reaction == "call_back":
             text = self.feel["lines"]["call_back"].replace("{PRICE}", format_price(result.price))
             opening = clips.call_back_opening(self.character, self.mood)
         else:
-            text, _ = await reply(self.character, self.mood, result, heard.text, self.recent, self.id)
+            text, _ = await reply(self.character, self.mood, result, heard.text, self.recent, self.id, hesitant)
             opening = ""
-        self.recent += [f'Customer: "{heard.text}"', f'You: "{text}"']
-        if new_moment and self.game.key_moment not in ("never_walked_away", "took_first_price"):
-            self.moment = (heard, text)
         fallback = clips.fallback(self.character, self.mood, result.reaction)
-        await self._speak(LINE_IDS.get(result.reaction, result.reaction), text, opening=opening, fallback=fallback)
+        name = LINE_IDS.get(result.reaction, result.reaction)
+        await self._speak(name, text, opening=opening, fallback=fallback, begin=lambda: begin and begin(text))
+        self.recent += [f'Customer: "{heard.text}"', f'You: "{text}"']
 
     # Speaking
 
-    async def _speak(self, name: str, text: str, *, opening: str = "", fallback: str = "", ready: bool = False) -> None:
+    async def _speak(
+        self, name: str, text: str, *, opening: str = "", fallback: str = "", ready: bool = False,
+        begin: Callable[[], None] = lambda: None,
+    ) -> None:
         """Say one line, until the browser has played it or the player talks over it."""
         self.lines_spoken += 1
         self.line_id = name if name in PLAIN_IDS else f"{name}-{self.lines_spoken}"
         self.played.clear()
         self.interrupted.clear()
         self.words.clear()
-        self.last_line = text
         sound = self._clip(text) if ready else self._sound(text, opening, fallback)
-        talking = asyncio.create_task(self._send_line(self.line_id, sound))
+        talking = asyncio.create_task(self._send_line(self.line_id, sound, begin))
         stopping = asyncio.create_task(self.interrupted.wait())
         try:
             await asyncio.wait({talking, stopping}, return_when=asyncio.FIRST_COMPLETED)
@@ -280,11 +377,14 @@ class RoundManager:
             stopping.cancel()
             await asyncio.gather(talking, stopping, return_exceptions=True)
 
-    async def _send_line(self, line_id: str, sound: AsyncIterator[tuple[str, bytes]]) -> None:
+    async def _send_line(self, line_id: str, sound: AsyncIterator[tuple[str, bytes]], begin: Callable[[], None]) -> None:
         size, started = 0, 0.0
         async for text, audio in sound:
             if not self.speaking:
+                begin()
                 self.speaking = text
+                if line_id != "nudge":
+                    self.last_line = text
                 started = time.monotonic()
                 await self.send_json({"type": "line_started", "line_id": line_id, "text": text})
                 await self._enter("seller_talking")
@@ -338,22 +438,38 @@ class RoundManager:
     # Screen
 
     async def _enter(self, phase: str) -> None:
+        self.phase = phase
         await self.send_json({"type": "state", "current_price": self.game.shown, "phase": phase})
 
     async def _hint(self, text: str, say: str) -> None:
         await self.send_json({"type": "hint", "text": text, "say": say})
 
+    def _firm(self, ask: moves.Move) -> str:
+        """The same ask, polite and firm. It never puts a price in the player's mouth."""
+        if ask.amount is None:
+            return self.character["firm_request"]
+        return self.character["firm_ask"].replace("{PRICE}", format_price(ask.amount))
+
     async def _reveal(self) -> None:
+        self.over = True
         game = self.game
         moment: dict = {"kind": game.key_moment, "steps": [self._step("seller", self.last_line)]}
         if self.moment:
             heard, answer = self.moment
             if game.key_moment == "overpaid":
                 answer = f"Would have taken ₹{format_price(game.would_have_taken)}"
-            seconds = max(0, heard.end_ms - heard.start_ms) / 1000
-            moment["steps"] = [self._step("you", heard.text, seconds), self._step("seller", answer)]
-            if heard.end_ms > heard.start_ms:
-                moment["clip"] = {"start_ms": max(0, heard.start_ms - 200), "end_ms": heard.end_ms + 200}
+            moment |= self._replay(heard, answer)
+        costly = max(self.hesitant, key=lambda place: game.hesitant_asks[place].lost, default=None)
+        if costly is not None and game.hesitant_asks[costly].lost > 0 and game.key_moment != "offended":
+            ask = game.hesitant_asks[costly]
+            before, heard, answer = self.hesitant[costly]
+            moment = {
+                "kind": "hesitant",
+                **self._replay(heard, answer),
+                "lost": ask.lost,
+                "say": self._firm(ask.move),
+                "again_id": say_again.keep(replace(before, ask=ask.move)),
+            }
         await self.send_json({"type": "round_ended", "reveal": {
             "outcome": game.outcome,
             "first_price": game.first,
@@ -363,6 +479,13 @@ class RoundManager:
             "stars": game.stars,
             "key_moment": moment,
         }})
+
+    def _replay(self, heard: Heard, answer: str) -> dict:
+        seconds = max(0, heard.end_ms - heard.start_ms) / 1000
+        replay: dict = {"steps": [self._step("you", heard.text, seconds), self._step("seller", answer)]}
+        if heard.end_ms > heard.start_ms:
+            replay["clip"] = {"start_ms": max(0, heard.start_ms - 200), "end_ms": heard.end_ms + 200}
+        return replay
 
     @staticmethod
     def _step(who: str, text: str, seconds: float = 0) -> dict:

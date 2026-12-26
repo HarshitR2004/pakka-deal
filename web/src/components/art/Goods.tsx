@@ -28,8 +28,8 @@ const Jacket = ({ x, className }: { x: number; className: string }) => (
   </g>
 );
 
-/** What hangs behind the seller and what sits on the counter. Drawn in the Stall's 400 x 380 space. */
-export const GOODS: Record<SellerId, { wall: ReactNode; counter: ReactNode }> = {
+/** What hangs behind the seller and what sits on the counter. Drawn in the Stall's 400 x 400 space. Sellers that aren't open yet have none. */
+export const GOODS: Partial<Record<SellerId, { wall: ReactNode; counter: ReactNode }>> = {
   sabzi: {
     wall: (
       <>
@@ -83,6 +83,39 @@ export const GOODS: Record<SellerId, { wall: ReactNode; counter: ReactNode }> = 
             <path d={`M${x + 58} 306h16M${x + 56} 290h14`} strokeWidth="2.5" />
           </g>
         ))}
+      </>
+    ),
+  },
+  auto: {
+    wall: (
+      <>
+        <path d="M20 250q90-26 180-8t180-10v88H20z" className="fill-mehndi" />
+        <path d="M66 320l12-172q4-34 42-34h160q38 0 42 34l12 172z" className="fill-neel" />
+        <path d="M92 320l10-158q2-20 22-20h152q20 0 22 20l10 158z" className="fill-malai" />
+        <path d="M66 226l-26-12M334 226l26-12" strokeWidth="5" />
+        <rect x="24" y="182" width="24" height="40" rx="9" className="fill-malai" />
+        <rect x="352" y="182" width="24" height="40" rx="9" className="fill-malai" />
+        <g transform="translate(276 142)">
+          <g className="origin-[0_0] animate-sway">
+            <path d="M0 0v58" strokeWidth="2" />
+            <ellipse cy="22" rx="10" ry="12" className="fill-haldi" />
+            {spots(3, 9, 40).map((y) => (
+              <path key={y} d={`M-11 ${y + 4}q10-9 22 0q-12 5-22 0z`} className="fill-mehndi" strokeWidth="2" />
+            ))}
+          </g>
+        </g>
+      </>
+    ),
+    counter: (
+      <>
+        <path d="M112 298h176M112 298q-16 0-22 12M288 298q16 0 22 12" strokeWidth="8" />
+        <path d="M112 298h30M258 298h30" className="stroke-sindoor" strokeWidth="5" />
+        <rect x="32" y="262" width="54" height="52" rx="6" className="fill-sindoor" />
+        <rect x="39" y="270" width="40" height="18" rx="2" className="fill-malai" />
+        <path d="M46 279h26M46 300h10M64 300h8" strokeWidth="2.5" />
+        <path d="M59 262v-12h24v12" className="fill-haldi" />
+        <path d="M312 300q-14 2-14-8t14-10q22-2 30-14l14 40q-14-6-28-6z" className="fill-haldi" />
+        <circle cx="304" cy="291" r="13" className="fill-neel" />
       </>
     ),
   },

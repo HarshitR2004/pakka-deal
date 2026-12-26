@@ -42,9 +42,9 @@ def trim_end(sound: bytes) -> bytes:
     return samples[:end].tobytes()
 
 
-async def hear(sound: bytes) -> tuple[str, float, float, float]:
+async def hear(sound: bytes, keyterms: list[str]) -> tuple[str, float, float, float]:
     """The final text, then when the voice stopped, when Saaras noticed, and when the text arrived."""
-    async with sarvam.listen(["last price"]) as ears:
+    async with sarvam.listen(keyterms) as ears:
         stopped = noticed = None
 
         async def talk():
@@ -75,10 +75,10 @@ async def hear(sound: bytes) -> tuple[str, float, float, float]:
 
 
 async def turn(sound: bytes, seller: dict, mood: str) -> dict:
-    text, stopped, noticed, heard = await hear(sound)
+    text, stopped, noticed, heard = await hear(sound, seller["keyterms"])
     game = Round(1200, 700, RULES[mood])
     moves._judged.clear()
-    move = await moves.read(text, seller["id"], [])
+    move = await moves.read(text, seller, [])
     judged = time.perf_counter()
     result = game.play(move)
     line, acted = await reply(seller, mood, result, text, [], f"check-{judged}")

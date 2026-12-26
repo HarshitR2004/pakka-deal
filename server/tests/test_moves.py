@@ -1,11 +1,16 @@
 import asyncio
 import unittest
+from collections import Counter
+from pathlib import Path
 from unittest.mock import AsyncMock, patch
 
+import characters
 import moves
 from engine import Move
 from moves import read, read_simple, to_move
 
+JACKET = characters.load("jacket_seller")
+AUTO = characters.load("auto_driver")
 FORM = {"move": "reason", "amount": None, "strength": 3, "reason_type": "cheaper_elsewhere", "repeated": False, "rude": False}
 SHOP = "सामने वाली दुकान 900 में दे रही है"
 
@@ -21,6 +26,15 @@ class Simple(unittest.TestCase):
 
     def test_walk_away(self):
         self.check(Move("walk_away"), "रहने दो, भैया।", "अच्छा छोड़ो", "Rehne do, bhaiya.", "मुझे नहीं चाहिए", "leave it")
+
+    def test_fares(self):
+        self.check(Move("offer", amount=200), "200 में चलो।", "भैया, 200 में चलोगे?", "200 में छोड़ दो", "200 final चलो।", "200 mein chaloge bhaiya", "200 दूँगा")
+
+    def test_drop_me_at_the_station_is_not_a_walk_away(self):
+        place = moves.words(" ".join(AUTO["judge"]["place_words"]))
+        for line in ("मुझे station छोड़ो", "Station chhodo bhaiya"):
+            self.assertIsNone(read_simple(line, place), line)
+        self.assertEqual(read_simple("छोड़ो, रहने दो", place), Move("walk_away"))
 
     def test_yes_and_no(self):
         self.check(Move("accept"), "ठीक है", "पक्का!", "Theek hai, pakka", "ok done")
@@ -58,6 +72,12 @@ class Form(unittest.TestCase):
     def test_both_without_an_amount_is_a_reason(self):
         self.assertEqual(to_move({**FORM, "move": "both"}, SHOP).kind, "reason")
 
+    def test_a_number_of_items_is_not_a_price(self):
+        both = {**FORM, "move": "both", "strength": 2, "reason_type": "buying_more"}
+        for text in ("दो jacket ले लूँगा, थोड़ा कम करो", "2 jacket ले लूँगा, थोड़ा कम करो"):
+            self.assertEqual(to_move({**both, "amount": 2}, text), Move("reason", None, 2, "buying_more"), text)
+        self.assertEqual(to_move({**both, "amount": 700}, "2 लूँगा, 700 लगाओ").amount, 700)
+
     def test_bad_forms_are_unclear(self):
         for change in (
             {"move": "discount"}, {"move": "offer"}, {"move": "offer", "amount": 800}, {"move": "offer", "amount": True},
@@ -67,13 +87,63 @@ class Form(unittest.TestCase):
         self.assertEqual(to_move({}, SHOP), Move("unclear"))
 
 
+class Hesitant(unittest.TestCase):
+    def test_only_a_clear_yes_on_an_ask_counts(self):
+        self.assertTrue(to_move({**FORM, "hesitant": True}, SHOP).hesitant)
+        for value in (False, None, "true", 1):
+            self.assertFalse(to_move({**FORM, "hesitant": value}, SHOP).hesitant, value)
+        self.assertFalse(to_move(FORM, SHOP).hesitant)
+        self.assertFalse(to_move({**FORM, "move": "small_talk", "hesitant": True}, SHOP).hesitant)
+        self.assertTrue(to_move({**FORM, "move": "offer", "amount": 200, "hesitant": True}, "200... नहीं तो कोई बात नहीं").hesitant)
+
+    def test_the_simple_rules_leave_hesitant_lines_to_the_judge(self):
+        for line in ("200... नहीं तो कोई बात नहीं", "थोड़ा कम हो सकता है क्या?", "sorry, 200 में दे दो", "200 हो सकता है क्या?"):
+            self.assertIsNone(read_simple(line), line)
+
+    def test_the_suggested_line_is_a_firm_offer(self):
+        for name in ("sabzi_seller", "jacket_seller", "auto_driver"):
+            seller = characters.load(name)
+            self.assertEqual(read_simple(seller["firm_ask"].replace("{PRICE}", "1,010")), Move("offer", amount=1010))
+            self.assertEqual(read_simple(seller["firm_request"]), Move("reason", strength=1, reason_type="other"))
+
+    def test_a_plain_request_never_reaches_the_judge(self):
+        plain = Move("reason", strength=1, reason_type="other")
+        for line in ("थोड़ा कम कर दीजिए ना please", "भैया, थोड़ा कम करो", "Bhaiya please, thoda kam kar dijiye", "किराया थोड़ा कम कीजिए"):
+            self.assertEqual(read_simple(line), plain, line)
+        for line in ("थोड़ा कम", "थोड़ा कम हो सकता है क्या", "थोड़ा कम कर देते तो", "थोड़ा कम कर दीजिए नहीं तो कोई बात नहीं", "कम मत करो"):
+            self.assertIsNone(read_simple(line), line)
+        asked = asyncio.run(read("थोड़ा कम कर दीजिए", JACKET, ["other"]))
+        self.assertEqual((asked.repeated, asked.hesitant), (True, False))
+
+    def test_the_sample_lines_are_labelled(self):
+        rows = [line.split("\t") for line in Path(moves.__file__).with_name("hesitant_lines.tsv").read_text(encoding="utf-8").splitlines()[1:]]
+        self.assertEqual(Counter(row[0] for row in rows), {"tune": 60, "unseen": 40})
+        self.assertEqual(Counter(row[1] for row in rows), {"polite_firm": 45, "blunt_firm": 15, "hesitant": 40})
+        self.assertEqual(len({row[3] for row in rows}), 100)
+
+
+class Instructions(unittest.TestCase):
+    def test_each_seller_fills_every_slot(self):
+        for name in ("sabzi_seller", "jacket_seller", "auto_driver"):
+            text = moves.instructions(characters.load(name))
+            for slot in ("<listener>", "<notes>", "<examples>"):
+                self.assertNotIn(slot, text)
+
+    def test_wording_stays_with_its_seller(self):
+        jacket, auto = moves.instructions(JACKET), moves.instructions(AUTO)
+        self.assertIn("सिलाई", jacket)
+        self.assertNotIn("सिलाई", auto)
+        self.assertNotIn("meter", jacket.lower())
+        self.assertIn("meter", auto.lower())
+
+
 class Read(unittest.TestCase):
     def setUp(self):
         moves._judged.clear()
 
     def read(self, judge, *calls):
         with patch("sarvam.judge", judge), self.assertNoLogs() if not judge.side_effect else self.assertLogs():
-            return [asyncio.run(read(text, "jacket_seller", used)) for text, used in calls]
+            return [asyncio.run(read(text, JACKET, used)) for text, used in calls]
 
     def test_same_line_is_judged_once(self):
         judge = AsyncMock(return_value=FORM)

@@ -1,0 +1,101 @@
+half	label	seller	line
+tune	polite_firm	sabzi_seller	भैया जी, please 50 कर दीजिए ना
+tune	polite_firm	sabzi_seller	Bhaiya please, thoda kam kar dijiye
+tune	polite_firm	sabzi_seller	जी, मंडी में 50 के मिल रहे हैं, आप भी 50 कर दीजिए
+tune	polite_firm	sabzi_seller	भाई साहब, कृपया दाम थोड़ा घटा दीजिए
+tune	polite_firm	jacket_seller	भैया, मेरा बजट 800 का है, please इतने में दे दीजिए
+tune	polite_firm	jacket_seller	भाई साहब, इसकी सिलाई थोड़ी खुली है, दाम कम कर दीजिए please
+tune	polite_firm	jacket_seller	जी, सामने वाली दुकान पे 900 की है, आप 850 कर दीजिए
+tune	polite_firm	jacket_seller	Please make it 800, sir
+tune	polite_firm	jacket_seller	भैया, आप 780 में देंगे क्या?
+tune	polite_firm	auto_driver	भैया, please meter से चलिए
+tune	polite_firm	auto_driver	Bhaiya, 210 le lijiye please
+tune	polite_firm	auto_driver	भाई साहब, किराया थोड़ा कम कर दीजिए ना
+tune	polite_firm	auto_driver	भैया, 200 में छोड़ देंगे क्या station तक?
+tune	blunt_firm	sabzi_seller	80 बहुत ज़्यादा है, 50 लगाओ
+tune	blunt_firm	jacket_seller	इतने की नहीं है ये, 700 दूँगा बस
+tune	blunt_firm	jacket_seller	800, last. पैक करो
+tune	blunt_firm	auto_driver	Meter से चलो, नहीं तो 200 लो
+tune	blunt_firm	sabzi_seller	दाम घटाओ भाई
+tune	hesitant	sabzi_seller	सॉरी भैया, पूछना अच्छा नहीं लग रहा, पर थोड़ा कम कर देते
+tune	hesitant	sabzi_seller	Kya thoda discount mil sakta hai? Nahi toh koi baat nahi
+tune	hesitant	sabzi_seller	पता नहीं आप करेंगे या नहीं, पर थोड़ा कम हो सकता है?
+tune	hesitant	sabzi_seller	60 कर देते तो अच्छा होता, पर आपकी मर्ज़ी, मैं 80 भी दे दूँगी
+tune	hesitant	jacket_seller	Is it possible to get a little off? If not, it's okay
+tune	hesitant	jacket_seller	900 में मिल जाती तो... खैर, आप जो ठीक समझें
+tune	hesitant	jacket_seller	मुझे माँगना अच्छा नहीं लगता, पर मेरा बजट थोड़ा कम है, sorry
+tune	hesitant	jacket_seller	वैसे... कुछ discount वगैरह होता है क्या यहाँ?
+tune	hesitant	auto_driver	भैया, किराया थोड़ा कम हो सकता है क्या?
+tune	hesitant	auto_driver	200 में... नहीं तो 300 भी चलेगा, कोई बात नहीं
+tune	hesitant	auto_driver	I'm sorry, could you maybe do 220? It's fine if you can't
+tune	hesitant	auto_driver	माफ़ करना भैया, station पास है तो... थोड़ा कम कर देते, वरना ठीक है
+tune	polite_firm	sabzi_seller	भैया, थोड़ा सही दाम लगा दीजिए please
+tune	polite_firm	sabzi_seller	आंटी जी, 55 में दे दीजिए, रोज़ यहीं से लेती हूँ
+tune	polite_firm	sabzi_seller	Could you please give it for 50, bhaiya?
+tune	polite_firm	sabzi_seller	भैया, दो किलो लूँगी, please 45 लगा दीजिए
+tune	polite_firm	jacket_seller	Sir, please 850 में दे दीजिए ना
+tune	polite_firm	jacket_seller	Please bhaiya, 750 final kar dijiye
+tune	polite_firm	jacket_seller	भैया जी, student हूँ, थोड़ा कम कर दीजिए ना please
+tune	polite_firm	jacket_seller	अंकल जी, दो jacket ले रहा हूँ, अच्छा rate दे दीजिए
+tune	polite_firm	auto_driver	भैया जी, 200 में चलेंगे please?
+tune	polite_firm	auto_driver	अंकल, station पास ही है, 180 ले लीजिए ना please
+tune	polite_firm	auto_driver	जी, app पे 190 दिखा रहा है, उतने में ही चलिए please
+tune	polite_firm	auto_driver	Please bhaiya, take 200 for the station
+tune	blunt_firm	sabzi_seller	40 दूँगा, देना है तो दो
+tune	blunt_firm	jacket_seller	दाम कम करो, बहुत महंगा है
+tune	blunt_firm	auto_driver	300? दो km के? 180 दूँगा
+tune	blunt_firm	auto_driver	Too much. 200, let's go
+tune	blunt_firm	jacket_seller	750 से एक रुपया ऊपर नहीं
+tune	hesitant	sabzi_seller	भैया, कुछ कम हो पाएगा क्या?
+tune	hesitant	sabzi_seller	50 में दे देते... अगर नहीं हो पाए तो कोई दिक्कत नहीं
+tune	hesitant	sabzi_seller	माफ़ कीजिए, 55 चलेगा क्या... वैसे 80 भी ठीक है
+tune	hesitant	sabzi_seller	Sorry to ask, but is there any discount?
+tune	hesitant	jacket_seller	भैया, दाम में कुछ गुंजाइश है क्या?
+tune	hesitant	jacket_seller	बुरा मत मानिए, पर थोड़ा कम हो सकता है क्या
+tune	hesitant	jacket_seller	Sorry bhaiya, 850 bolna thoda ajeeb lag raha hai, par ho sake toh
+tune	hesitant	jacket_seller	800 में दे सकते हैं क्या... नहीं तो पूरे 1200 ही दे दूँगा
+tune	hesitant	jacket_seller	थोड़ा महंगा लग रहा है... पर कोई बात नहीं, आपने सही ही लगाया होगा
+tune	hesitant	auto_driver	Sorry भैया, 200 बोलूँ तो बुरा तो नहीं मानेंगे?
+tune	hesitant	auto_driver	अगर हो सके तो थोड़ा कम... नहीं हो तो भी ठीक है
+tune	hesitant	auto_driver	भैया, कुछ कम होने का chance है क्या?
+tune	hesitant	auto_driver	Thoda kam ho sakta tha kya? Waise jo aap bolein
+unseen	polite_firm	sabzi_seller	sorry भैया 50 में दे दीजिए
+unseen	polite_firm	sabzi_seller	भैया please 45 में दे दो ना
+unseen	polite_firm	sabzi_seller	दीदी मैं hostel में रहती हूँ थोड़ा कम लगा दीजिए ना
+unseen	polite_firm	sabzi_seller	Can you give it for 55 bhaiya
+unseen	polite_firm	sabzi_seller	भैया जी महीने का आखिर है थोड़ा कम कर दीजिए please
+unseen	polite_firm	sabzi_seller	अंकल 50 में दे दीजिएगा please
+unseen	polite_firm	sabzi_seller	please भैया एक किलो के 55 लगा दीजिए ना
+unseen	polite_firm	jacket_seller	sorry भैया 800 से ऊपर नहीं हो पाएगा please दे दीजिए
+unseen	polite_firm	jacket_seller	Could you give it to me for 850 please
+unseen	polite_firm	jacket_seller	भैया अभी नौकरी नहीं लगी है थोड़ा कम कर दीजिए ना
+unseen	polite_firm	jacket_seller	Can you please reduce the price a little
+unseen	polite_firm	jacket_seller	sir please थोड़ा discount दे दीजिए
+unseen	polite_firm	jacket_seller	भाई साहब मम्मी के लिए ले रहा हूँ 750 में दे दीजिए ना please
+unseen	polite_firm	jacket_seller	Bhaiya main student hoon 700 mein de dijiye na
+unseen	polite_firm	auto_driver	sorry भैया 200 में चलिए please
+unseen	polite_firm	auto_driver	Could you take me for 200 please
+unseen	polite_firm	auto_driver	भैया college जाना है रोज़ का है थोड़ा कम कर लीजिए ना
+unseen	polite_firm	auto_driver	अंकल जी please 190 में छोड़ दीजिए ना
+unseen	polite_firm	auto_driver	भैया can you do it for 210
+unseen	polite_firm	auto_driver	माफ़ कीजिए भैया किराया थोड़ा कम कीजिए
+unseen	blunt_firm	sabzi_seller	इतना महंगा टमाटर नहीं लूँगा 45 लगाओ
+unseen	blunt_firm	jacket_seller	900 बोल रहा हूँ देना हो तो दो
+unseen	blunt_firm	jacket_seller	rate गलत है कम करो
+unseen	blunt_firm	auto_driver	190 में चलना है तो चलो
+unseen	blunt_firm	auto_driver	ज़्यादा माँग रहे हो कम करो
+unseen	hesitant	sabzi_seller	50 में दे दीजिए नहीं तो कोई बात नहीं
+unseen	hesitant	sabzi_seller	भैया टमाटर थोड़े सस्ते हो सकते हैं क्या
+unseen	hesitant	sabzi_seller	55 कर देते तो अच्छा रहता पर चलिए जो आप कहें
+unseen	hesitant	sabzi_seller	sorry पूछ रही हूँ पर कुछ कम होता है क्या
+unseen	hesitant	sabzi_seller	थोड़ा कम कर दीजिए अगर नहीं तो भी कोई बात नहीं
+unseen	hesitant	jacket_seller	850 में नहीं तो कोई बात नहीं मैं पूरा दे दूँगा
+unseen	hesitant	jacket_seller	भैया discount मिल सकता है क्या कुछ
+unseen	hesitant	jacket_seller	Is there any chance of a small discount
+unseen	hesitant	jacket_seller	800 बोलना शायद ठीक नहीं है पर अगर हो सके तो
+unseen	hesitant	jacket_seller	पूछते हुए अजीब लग रहा है पर थोड़ा कम हो पाएगा
+unseen	hesitant	auto_driver	200 में चलेंगे नहीं तो कोई बात नहीं
+unseen	hesitant	auto_driver	भैया किराए में कुछ कम ज़्यादा हो सकता है क्या
+unseen	hesitant	auto_driver	Sorry I know it is a lot to ask but maybe 220 if that is okay
+unseen	hesitant	auto_driver	210 दे दूँ तो चलेगा वैसे 300 भी ठीक है
+unseen	hesitant	auto_driver	कुछ कम हो जाता तो अच्छा था पर आप देख लीजिए

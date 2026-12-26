@@ -7,7 +7,7 @@ export default function StartPage() {
   return (
     <div className="flex min-h-dvh flex-col">
       <Toran />
-      <header className="mx-auto w-full max-w-6xl px-6 pt-4 pb-10 text-center">
+      <header className="mx-auto w-full max-w-6xl px-6 pt-4 text-center">
         <Wordmark />
         <h1 className="mt-6 font-sign text-[2.6rem] leading-[1.05] sm:text-6xl lg:text-7xl">
           <span className="block">Say your price.</span> <span className="block">Make it pakka.</span>

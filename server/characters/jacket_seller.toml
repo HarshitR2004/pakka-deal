@@ -3,20 +3,34 @@ name = "Jacket seller"
 item = "Winter jacket"
 first_price = 1200
 price_step = 10
+secret_prices = [672, 696, 720, 756, 780]
 speaker = "aditya_hi_sales"
 backup_speaker = "tarun_hi_sales"
+keyterms = ["last price"]
+hint = "Thoda zyada hai, bhaiya."
+# The polite, firm version of a hesitant ask: with the price the player named, or without one if they named none.
+firm_ask = "भैया, {PRICE} में दे दीजिए।"
+firm_request = "भैया, थोड़ा कम कर दीजिए।"
 
 persona = "You run a small jacket stall in a busy Indian market. You are street-smart, quick and proud of your goods."
 base_tone = "Pushy salesman. Everyday spoken Hindi with a few English words. Always polite enough to say आप."
 never = [
   "insult the customer",
+  "say what colours, sizes or material the jacket comes in, even when asked",
   "talk about anything except this sale",
   "offer a gift, a discount scheme, delivery or a return",
 ]
+# `words` show that a line is using the fact. Naming the item itself doesn't count.
 facts = [
-  "The item is one winter jacket.",
-  "The stall has rent to pay.",
-  "Other customers are around.",
+  { text = "The item is one winter jacket.", words = "" },
+  { text = "The stall has rent to pay.", words = "rent रेंट किराया किराए किराये" },
+  { text = "Other customers are around.", words = "customer customers कस्टमर ग्राहक" },
+]
+
+[judge]
+listener = "a market seller in India"
+examples = [
+  { say = "देखो, यहाँ से सिलाई खुली है", move = "reason", strength = 3, reason_type = "quality" },
 ]
 
 # Spoken only when Bulbul fails. These name no price, because the price is on the screen.
@@ -34,17 +48,20 @@ examples = [
 pace = 1.0
 loudness = 1.0
 temperature = 0.7
-max_words = 24
+max_words = 18
 
 [moods.cheerful.lines]
 greeting = "अरे आइए! ये jacket तो आप पर ख़ूब जमेगी। बस {PRICE} रुपये।"
 lower = "अरे, आप भी ना! चलिए, {PRICE} दे दीजिए।"
 hold = "ये तो आप पहले भी बोल चुके हैं! {PRICE} ही लगेगा जी।"
+firm = "Jacket तो अच्छी है ना! {PRICE} ही लगेगा जी।"
 call_back = "अरे, सुनिए! सुनिए तो! {PRICE} में ले जाइए।"
 last_price = "बस जी, {PRICE} last price। इससे कम में मैं घर क्या ले जाऊँगा!"
 warn = "इतने में तो हमें भी नहीं मिलता! ठीक दाम बोलिए।"
 send_off = "रहने दीजिए जी, इतने में नहीं हो पाएगा।"
 accept = "पक्का! {PRICE} में आपका।"
+your_call = "दाम {PRICE} है जी, आगे आपकी मर्ज़ी!"
+agree = "चलिए, {PRICE} मंज़ूर है! आगे आपकी मर्ज़ी।"
 chat = "हा हा, बातें तो होती रहेंगी! Jacket {PRICE} की है, बोलिए।"
 ask_again = "क्या बोले आप? कितने में लेंगे?"
 let_go = "ठीक है जी, जैसी आपकी मर्ज़ी।"
@@ -55,7 +72,7 @@ style = "In a rush. Five to eight words. No jokes, no small talk."
 examples = [
   "{PRICE}, जल्दी बताइए।",
   "चलिए, {PRICE}। और customer खड़े हैं।",
-  "ठीक है, {PRICE}। पैक करूँ?",
+  "ठीक है, {PRICE}। जल्दी देख लीजिए।",
 ]
 pace = 1.2
 loudness = 1.0
@@ -64,14 +81,17 @@ max_words = 8
 
 [moods.hurried.lines]
 greeting = "Jacket {PRICE} की है। जल्दी बताइए, और customer खड़े हैं।"
-lower = "ठीक है, {PRICE}। पैक करूँ?"
+lower = "ठीक है, {PRICE}। जल्दी देख लीजिए।"
 hold = "सुन लिया। {PRICE}, जल्दी बोलिए।"
+firm = "{PRICE} ही लगेगा। जल्दी बोलिए।"
 call_back = "अरे, सुनिए! सुनिए तो! {PRICE} में ले जाइए।"
 last_price = "{PRICE}, last price। लेना है तो लीजिए।"
 warn = "मज़ाक का time नहीं है। सही दाम बोलिए।"
 send_off = "नहीं होगा। अगला!"
 accept = "पक्का। {PRICE} दीजिए।"
-chat = "बातों का time नहीं है। {PRICE}, लेंगे?"
+your_call = "{PRICE} है। आप तय कीजिए।"
+agree = "ठीक है, {PRICE} मंज़ूर। आप तय कीजिए।"
+chat = "बातों का time नहीं है। {PRICE}, देख लीजिए।"
 ask_again = "कितना? साफ़ बोलिए।"
 let_go = "ठीक है। अगला!"
 go_back = "हाँ, {PRICE}। जल्दी।"
@@ -86,17 +106,20 @@ examples = [
 pace = 0.95
 loudness = 1.1
 temperature = 0.5
-max_words = 20
+max_words = 14
 
 [moods.grumpy.lines]
 greeting = "{PRICE} रुपये। सुबह से सब बस दाम ही पूछ रहे हैं।"
 lower = "दुकान का किराया भी देना होता है। {PRICE}, बस।"
 hold = "एक ही बात कितनी बार बोलेंगे? {PRICE}।"
+firm = "{PRICE} ही लगेगा। दुकान का किराया भी तो है।"
 call_back = "अरे, सुनिए! सुनिए तो! {PRICE} में ले जाइए।"
 last_price = "कह दिया ना, {PRICE}। एक रुपया कम नहीं।"
 warn = "इतने में धागा भी नहीं आता। ठीक दाम बोलिए।"
 send_off = "जाइए, कहीं और देख लीजिए।"
 accept = "ठीक है, {PRICE}। ले जाइए।"
+your_call = "{PRICE} बोला है। लेना न लेना आपके हाथ में है।"
+agree = "ठीक है, {PRICE} ही सही। अब आप देख लीजिए।"
 chat = "बातें छोड़िए। {PRICE} की है।"
 ask_again = "क्या? दाम बोलिए, दाम।"
 let_go = "जाइए, आपकी मर्ज़ी।"

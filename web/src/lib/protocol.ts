@@ -23,6 +23,25 @@ export interface MomentStep {
   seconds: number;
 }
 
+interface Moment {
+  steps: MomentStep[];
+  /** Part of the player's recording to replay, counted from the first mic frame of the round. */
+  clip?: { start_ms: number; end_ms: number };
+}
+
+/** An ask that sounded unsure, so the seller came down less than they would have. */
+export interface HesitantMoment extends Moment {
+  kind: "hesitant";
+  /** Rupees more that the same ask would have earned if said firmly. */
+  lost: number;
+  /** The same ask in firm, polite words, for the player to say aloud. */
+  say: string;
+  /** Lets the player say it again, for a while after the round. */
+  again_id: string;
+}
+
+export type KeyMoment = (Moment & { kind: KeyMomentKind }) | HesitantMoment;
+
 export interface Reveal {
   outcome: "deal" | "left" | "offended";
   first_price: number;
@@ -31,16 +50,15 @@ export interface Reveal {
   final_price: number | null;
   mood: Mood;
   stars: number;
-  key_moment: {
-    kind: KeyMomentKind;
-    steps: MomentStep[];
-    /** Part of the player's recording to replay, counted from the first mic frame of the round. */
-    clip?: { start_ms: number; end_ms: number };
-  };
+  key_moment: KeyMoment;
 }
 
 export type ClientMessage =
   | { type: "start_round"; level: LevelId; first_ever: boolean }
+  /** Opens a connection instead of `start_round`: the seller hears a hesitant line said again. */
+  | { type: "say_again"; id: string }
+  /** The only way to close a deal. If the seller has just come down further, the player pays the lower price. */
+  | { type: "buy"; price: number }
   | { type: "say"; text: string }
   | { type: "playback_done"; line_id: string };
 
@@ -51,13 +69,15 @@ export type ServerMessage =
   | { type: "stop_audio" }
   | { type: "heard"; text: string }
   | { type: "state"; current_price: number; phase: Phase }
-  /** `text` marks where the suggested line goes with {SAY}. */
+  /** `text` marks where a line to say goes with {SAY}. Without one, it is the whole hint. */
   | { type: "hint"; text: string; say: string }
   | { type: "trouble"; reason: Trouble }
-  | { type: "round_ended"; reveal: Reveal };
+  | { type: "round_ended"; reveal: Reveal }
+  /** Ends a `say_again` connection. Never changes the stars or the result. */
+  | { type: "say_again_ended"; firm: boolean; price: number };
 
-/** "unreachable" is raised by the browser itself, when the server never answers. */
-export type Trouble = "crowded" | "lost" | "unreachable";
+/** The browser raises "unreachable" when the server never answers, and "refused" when it turns down the request. */
+export type Trouble = "crowded" | "lost" | "unreachable" | "refused";
 
 export interface RoundConnection {
   /** False for the stand-in seller, which can neither hear nor speak. */
@@ -67,3 +87,7 @@ export interface RoundConnection {
   sendAudio: (frame: Int16Array<ArrayBuffer>) => void;
   close: () => void;
 }
+
+/** Whether this message ends its connection. */
+export const isLast = ({ type }: ServerMessage) =>
+  type === "round_ended" || type === "say_again_ended" || type === "trouble";

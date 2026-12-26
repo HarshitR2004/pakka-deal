@@ -14,6 +14,7 @@ class Move:
     strength: int | None = None
     reason_type: str | None = None
     repeated: bool = False
+    hesitant: bool = False  # asked as if it might be refused; judged from the words only
 
 
 @dataclass(frozen=True)
@@ -45,6 +46,29 @@ class Result:
     outcome: str | None = None  # deal, left or offended once the round is over
 
 
+@dataclass
+class HesitantAsk:
+    """An ask that earned half its drop. Asking the same thing again without hesitating earns the rest."""
+
+    move: Move
+    rest: Fraction
+    got: int  # the shown price after the ask
+    if_firm: int  # the shown price a firm one would have given
+    repaired: bool = False
+
+    @property
+    def lost(self) -> int:
+        return 0 if self.repaired else self.got - self.if_firm
+
+    def same_ask(self, move: Move) -> bool:
+        if move.hesitant or move.kind not in ("offer", "reason", "both"):
+            return False
+        if self.move.amount is not None:
+            return move.amount == self.move.amount
+        # "Thoda kam kar dijiye" repeats any ask that named no price.
+        return move.reason_type == self.move.reason_type or (move.kind == "reason" and move.reason_type == "other")
+
+
 def stars_for(first: int, secret: int, final: Fraction | int) -> int:
     won = Fraction(first - final, first - secret) if final < first else 0
     if won <= 0:
@@ -59,6 +83,7 @@ class Round:
     rules: MoodRules
     step: int = 1  # shown and spoken prices are rounded up to this; stars use the exact price
     price: Fraction = field(init=False)
+    agreed: int | None = None  # an offer of the player's that the seller took: the price shown is never above it again
     asks: int = 0
     best_offer: int | None = None
     reasons: list[str] = field(default_factory=list)
@@ -70,6 +95,8 @@ class Round:
     key_moment: str | None = None
     paid: int | None = None
     would_have_taken: int | None = None
+    hesitant_asks: list[HesitantAsk] = field(default_factory=list)
+    waiting: HesitantAsk | None = None  # can still be repaired: the price has not moved since
 
     def __post_init__(self):
         self.price = Fraction(self.first)
@@ -80,16 +107,28 @@ class Round:
 
     @property
     def shown(self) -> int:
-        return self._round_up(self.price) if self.paid is None else self.paid
+        if self.paid is not None:
+            return self.paid
+        price = self._round_up(self.price)
+        return price if self.agreed is None else min(price, self.agreed)
 
     def leave(self) -> None:
         self._end("left", "let_go")
+
+    def buy(self) -> Result:
+        """The only way to a deal: the player presses the button, at the price shown."""
+        if self.outcome:
+            raise ValueError("The round is over")
+        if self.would_have_taken is not None and self.shown > self.would_have_taken:
+            self._remember("overpaid")
+        self.paid = self.shown
+        return self._end("deal", "accept")
 
     def play(self, move: Move) -> Result:
         if self.outcome:
             raise ValueError("The round is over")
         if move.kind == "accept":
-            return self._deal(self.price, self.shown)
+            return self._say("your_call")  # Speech never closes a deal.
         if self.choosing:
             self.choosing = False
             return self._end("left", "let_go") if move.kind in ("walk_away", "refuse") else self._say("go_back")
@@ -102,9 +141,12 @@ class Round:
     def _ask(self, move: Move) -> Result:
         amount = move.amount if move.kind != "reason" else None
         if amount is not None and amount >= self.price:
-            return self._deal(self.price, min(amount, self.shown))
+            self.agreed = min(amount, self.shown)
+            return self._say("agree")
         if amount is not None and amount * 2 < self.secret:
             return self._insult()
+        if self.waiting and self.waiting.same_ask(move):
+            return self._repair(amount)
 
         effects = []
         if amount is not None and (self.best_offer is None or amount > self.best_offer):
@@ -117,30 +159,59 @@ class Round:
             return self._say("hold")
         if self.asks >= self.rules.asks:
             self.last_price = True
+            self.waiting = None
             self._remember("asked_too_much")
             return self._say("last_price")
 
         effect = sum(effects) / Fraction(len(effects))
-        lower = self.price - (self.price - self.secret) * ASK_SHARE[self.asks] * effect / 10000
-        if amount is not None and amount >= lower:
-            if amount > self._round_up(lower):
-                self.would_have_taken = self._round_up(lower)
-                self._remember("overpaid")
-            return self._deal(Fraction(amount), amount)
-
-        self.price = lower
+        drop = (self.price - self.secret) * ASK_SHARE[self.asks] * effect / 10000
+        firm = self.price - drop
+        lower = self.price - drop / 2 if move.hesitant else firm
+        shown_before = self.shown
+        taken = self._lower(lower, amount)
         self.asks += 1
+        self.waiting = None
+        if move.hesitant and not taken:
+            if_firm = amount if amount is not None and amount >= firm else self._round_up(firm)
+            self.waiting = HesitantAsk(move, drop / 2, self.shown, if_firm)
+            self.hesitant_asks.append(self.waiting)
         if amount is not None:
             self.best_offer = max(amount, self.best_offer or 0)
         if move.kind != "offer" and not move.repeated:
             self.reasons.append(move.reason_type)
-        return self._say("lower")
+        return self._answer(taken, shown_before)
+
+    def _repair(self, amount: int | None) -> Result:
+        """The rest of the drop, without using another ask. Anything new in the line is left for a later one."""
+        ask, self.waiting = self.waiting, None
+        ask.repaired = True
+        shown_before = self.shown
+        taken = self._lower(self.price - ask.rest, amount)
+        return self._answer(taken, shown_before)
+
+    def _lower(self, lower: Fraction, amount: int | None) -> bool:
+        """Come down. True if the player's own offer was enough, so the price stops there."""
+        if amount is None or amount < lower:
+            self.price = lower
+            return False
+        if amount > self._round_up(lower):
+            self.would_have_taken = self._round_up(lower)
+        self.price = Fraction(amount)
+        self.agreed = min(amount, self.shown)
+        return True
+
+    def _answer(self, taken: bool, shown_before: int) -> Result:
+        if taken:
+            return self._say("agree")
+        # A small discount can round back to the same price. The seller must not sound as if they came down.
+        return self._say("lower" if self.shown < shown_before else "firm")
 
     def _walk_away(self) -> Result:
         if self.walked or self.last_price:
             self.choosing = True
             return self._say("let_go")
         self.walked = True
+        self.waiting = None
         share = Fraction(self.rules.walk_away, 100 if self.asks else 200)
         self.price -= (self.price - self.secret) * share
         self._remember("walk_away_worked")
@@ -152,11 +223,6 @@ class Round:
             return self._say("warn")
         self.key_moment = "offended"
         return self._end("offended", "send_off")
-
-    def _deal(self, price: Fraction, paid: int) -> Result:
-        self.price = price
-        self.paid = paid
-        return self._end("deal", "accept")
 
     def _end(self, outcome: str, reaction: str) -> Result:
         self.outcome = outcome

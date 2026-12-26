@@ -1,4 +1,7 @@
-"""Is the judge steady? 20 player lines, 10 runs each with no cache, on Sarvam 105B and Sarvam Prism. Uses credits."""
+"""Is the judge steady? 20 player lines, 10 runs each with no cache, on Sarvam 105B and Sarvam Prism. Uses credits.
+
+python check_judge.py [runs] [fresh | auto]. The auto driver's lines go to 105B only.
+"""
 
 import asyncio
 import statistics
@@ -6,9 +9,10 @@ import sys
 import time
 from collections import Counter
 
+import characters
 import sarvam
 from engine import Move
-from moves import INSTRUCTIONS, MOVES, REASONS, SCHEMA, question, to_move
+from moves import MOVES, REASONS, SCHEMA, instructions, question, to_move
 
 RUNS = int(sys.argv[1]) if len(sys.argv) > 1 else 10
 
@@ -54,11 +58,28 @@ FRESH = [
     ("अभी मन नहीं है, बाद में आऊँगा", [], "walk_away", None, None, None, False),
     ("आज बहुत भीड़ है ना market में", [], "small_talk", None, None, None, False),
 ]
+AUTO = [
+    ("सिर्फ़ 3 km ही तो है", [], "reason", None, 3, "quality", False),
+    ("Station तो पास में ही है", [], "reason", None, 2, "quality", False),
+    ("मीटर से चलो", [], "reason", None, 2, "cheaper_elsewhere", False),
+    ("कल यहीं से 200 में गया था", [], "reason", None, 3, "cheaper_elsewhere", False),
+    ("Share auto तो बहुत सस्ता पड़ता है", [], "reason", None, 2, "cheaper_elsewhere", False),
+    ("Bhaiya, itna zyada kyun?", [], "reason", None, 1, "other", False),
+    ("मीटर से 180 बनता है, 200 ले लो", [], "both", 200, 3, "cheaper_elsewhere", False),
+    ("Road is empty, take 220", [], "both", 220, 2, "quality", False),
+    ("250 से ऊपर नहीं दूँगा", [], "offer", 250, None, None, False),
+    ("चलो भैया, station चलते हैं", [], "accept", None, None, None, False),
+    ("मैं दूसरा auto देख लेता हूँ", [], "walk_away", None, None, None, False),
+    ("कितनी देर लगेगी पहुँचने में?", [], "small_talk", None, None, None, False),
+]
 FIELDS = ("move", "amount", "strength", "reason_type", "repeated")
 
 
+SELLER = characters.load("auto_driver" if "auto" in sys.argv else "jacket_seller")
 if "fresh" in sys.argv:
     LINES = FRESH
+if "auto" in sys.argv:
+    LINES = AUTO
 
 
 def as_tuple(move: Move) -> tuple:
@@ -67,7 +88,7 @@ def as_tuple(move: Move) -> tuple:
 
 async def ask_105b(text: str, used: list[str]) -> tuple:
     """What the game would act on, after the form is checked."""
-    return as_tuple(to_move(await sarvam.judge(INSTRUCTIONS, question(text, used), SCHEMA), text))
+    return as_tuple(to_move(await sarvam.judge(instructions(SELLER), question(text, used), SCHEMA), text))
 
 
 def choice(instruction: str, options: dict) -> dict:
@@ -156,7 +177,10 @@ async def check(name: str, ask, seconds_apart: float) -> None:
 async def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     # The limits are 60 and 120 calls a minute.
-    await asyncio.gather(check("sarvam-105b", ask_105b, 1.15), check("sarvam-prism", ask_prism, 0.6))
+    checks = [check("sarvam-105b", ask_105b, 1.15)]
+    if "auto" not in sys.argv:
+        checks.append(check("sarvam-prism", ask_prism, 0.6))
+    await asyncio.gather(*checks)
 
 
 asyncio.run(main())

@@ -3,9 +3,9 @@
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { KEY_MOMENTS } from "@/content/reveal";
-import type { MomentStep, Reveal } from "@/lib/protocol";
-
-type Moment = Reveal["key_moment"];
+import { rupees } from "@/lib/format";
+import type { KeyMoment as Moment } from "@/lib/protocol";
+import { Bubble } from "./Bubble";
 
 export interface KeyMomentProps {
   moment: Moment;
@@ -33,14 +33,16 @@ export function KeyMoment({ moment, onReplay }: KeyMomentProps) {
   return (
     <section>
       <h2 className="font-sign text-3xl text-haldi lg:text-4xl">{title}</h2>
-      <p className="mt-1 text-lg text-pretty">{reason}</p>
+      <p className="mt-1 text-lg text-pretty">
+        {moment.kind === "hesitant" ? reason.replace("{LOST}", rupees(moment.lost)) : reason}
+      </p>
       <ol className="my-5 flex flex-col gap-3 text-lg">
         {moment.steps.map((step, i) => (
           <li
             key={i}
             className={`transition-opacity duration-300 ${playing === null || playing === i ? "" : "opacity-30"}`}
           >
-            <Step step={step} />
+            <Bubble who={step.who}>{step.text}</Bubble>
           </li>
         ))}
       </ol>
@@ -48,19 +50,5 @@ export function KeyMoment({ moment, onReplay }: KeyMomentProps) {
         {playing === null ? "Replay the moment" : "Replaying…"}
       </Button>
     </section>
-  );
-}
-
-function Step({ step }: { step: MomentStep }) {
-  const you = step.who === "you";
-  return (
-    <p
-      className={`w-fit max-w-[85%] rounded-2xl px-4 pt-2.5 pb-2 ${
-        you ? "ml-auto rounded-br-none bg-rani" : "rounded-bl-none bg-malai text-neel"
-      }`}
-    >
-      <span className="block text-sm font-semibold">{you ? "You" : "Seller"}</span>
-      {step.text}
-    </p>
   );
 }

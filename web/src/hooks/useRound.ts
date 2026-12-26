@@ -5,38 +5,60 @@ import type { Level } from "@/content/levels";
 import { Recording } from "@/lib/audio/recording";
 import { openRound } from "@/lib/connection";
 import { parseProgress, readSaved, saveStars } from "@/lib/progress";
+import { isLast } from "@/lib/protocol";
 import type { Phase, Reveal, RoundConnection, ServerMessage, Trouble } from "@/lib/protocol";
 import { useMic } from "./useMic";
+
+/** Saying a hesitant line again: not tried yet, being said, or how the seller took it. */
+export type Again = "untried" | "live" | "firm" | "unsure";
 
 export interface RoundState {
   /** "ready" is before the round starts. The rest come from the server. */
   phase: "ready" | Phase;
   hasVoice: boolean;
   price: number;
+  /** From the end of the seller's opening line until the player buys. */
+  canBuy: boolean;
   sellerLine: { id: string; text: string } | null;
   playerLine: string | null;
   hint: { text: string; say: string } | null;
   trouble: Trouble | null;
   reveal: Reveal | null;
+  again: Again;
 }
 
-type Action = ServerMessage | { type: "opened"; hasVoice: boolean };
+type Action = ServerMessage | { type: "opened"; hasVoice: boolean } | { type: "buying" } | { type: "saying_again" };
 
 const newRound = (level: Level): RoundState => ({
   phase: "ready",
   hasVoice: false,
   price: level.firstPrice,
+  canBuy: false,
   sellerLine: null,
   playerLine: null,
   hint: null,
   trouble: null,
   reveal: null,
+  again: "untried",
 });
 
 function reduce(state: RoundState, action: Action): RoundState {
   switch (action.type) {
     case "opened":
-      return { ...state, hasVoice: action.hasVoice, playerLine: null, hint: null, trouble: null, reveal: null };
+      return {
+        ...state,
+        hasVoice: action.hasVoice,
+        canBuy: false,
+        playerLine: null,
+        hint: null,
+        trouble: null,
+        reveal: null,
+        again: "untried",
+      };
+    case "buying":
+      return { ...state, canBuy: false, hint: null };
+    case "saying_again":
+      return { ...state, phase: "waiting", sellerLine: null, playerLine: null, trouble: null, again: "live" };
     case "round_started":
       return { ...state, price: action.first_price };
     case "line_started":
@@ -49,16 +71,24 @@ function reduce(state: RoundState, action: Action): RoundState {
     case "heard":
       return { ...state, playerLine: action.text };
     case "state":
-      return { ...state, phase: action.phase, price: action.current_price };
+      return {
+        ...state,
+        phase: action.phase,
+        price: action.current_price,
+        // Reopens after a press only if the seller carries on, not while the closing line plays.
+        canBuy: state.canBuy || action.phase === "waiting" || action.current_price !== state.price,
+      };
     case "hint":
       return { ...state, hint: { text: action.text, say: action.say } };
     case "trouble":
-      return { ...state, phase: "ready", trouble: action.reason };
+      return { ...state, phase: "ready", trouble: action.reason, again: "untried" };
     case "line_ended":
     case "stop_audio":
       return state;
     case "round_ended":
       return { ...state, reveal: action.reveal };
+    case "say_again_ended":
+      return { ...state, price: action.price, again: action.firm ? "firm" : "unsure" };
   }
 }
 
@@ -77,25 +107,42 @@ export function useRound(level: Level) {
 
   useEffect(() => () => connection.current?.close(), []);
 
-  async function start() {
-    if (!(await mic.start())) return;
-    connection.current?.close();
-    recording.clear();
+  function connect() {
     const opened = openRound((message) => {
       if (message.type === "round_ended") saveStars(level.id, message.reveal.stars);
-      if (message.type === "round_ended" || message.type === "trouble") {
+      if (isLast(message)) {
         connection.current = null;
         mic.stop();
       }
       dispatch(message);
     });
     connection.current = opened;
-    dispatch({ type: "opened", hasVoice: opened.hasVoice });
+    return opened;
+  }
+
+  async function start() {
+    if (!(await mic.start())) return;
+    connection.current?.close();
+    recording.clear();
     const firstEver = level.id === 1 && parseProgress(readSaved())[level.id] === undefined;
+    const opened = connect();
+    dispatch({ type: "opened", hasVoice: opened.hasVoice });
     opened.send({ type: "start_round", level: level.id, first_ever: firstEver });
+  }
+
+  /** After the reveal, the player says their hesitant line again and hears the seller's answer. */
+  async function sayAgain(id: string) {
+    if (!(await mic.start())) return;
+    dispatch({ type: "saying_again" });
+    connect().send({ type: "say_again", id });
+  }
+
+  function buy() {
+    dispatch({ type: "buying" });
+    connection.current?.send({ type: "buy", price: state.price });
   }
 
   const say = (text: string) => connection.current?.send({ type: "say", text });
 
-  return { state, mic, start, say, replay: recording.play.bind(recording) };
+  return { state, mic, start, buy, sayAgain, say, replay: recording.play.bind(recording) };
 }

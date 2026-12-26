@@ -17,9 +17,9 @@ export function LevelStall({ level, open, best }: LevelStallProps) {
 
   return (
     <li className="grid grid-rows-subgrid row-span-3">
-      <div className="mx-auto w-full max-w-md self-end px-5 lg:px-8">
+      <div className="mx-auto w-full max-w-md self-end px-5 pt-10 lg:px-8">
         <Stall level={level} shutter={shutter}>
-          <PriceTag amount={level.firstPrice} note={level.id === 3 ? "a year" : undefined} />
+          <PriceTag amount={level.firstPrice} note={level.per} />
         </Stall>
       </div>
       <div aria-hidden className="kerb h-3" />

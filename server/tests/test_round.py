@@ -1,5 +1,6 @@
 import asyncio
 import logging
+import time
 import unittest
 from contextlib import asynccontextmanager
 from types import SimpleNamespace as Event
@@ -12,9 +13,11 @@ import clips
 import main
 import moves
 import round_manager
+import say_again
 from engine import RULES, Round
 from round_manager import RoundManager, new_words
 
+BUY = "the button"
 SHOP = "सामने वाली दुकान 900 में दे रही है"
 FORM = {"move": "reason", "amount": None, "strength": 3, "reason_type": "cheaper_elsewhere", "repeated": False, "rude": False}
 
@@ -116,7 +119,11 @@ class RoundTest(unittest.IsolatedAsyncioTestCase):
 
         def on_message(message):
             if message["type"] == "state" and message["phase"] in ("waiting", "choice") and left:
-                self.ears.say(left.pop(0), start=10 - len(left), end=11 - len(left))
+                line = left.pop(0)
+                if line is BUY:
+                    self.pressing = asyncio.create_task(self.round.buy(message["current_price"]))
+                else:
+                    self.ears.say(line, start=10 - len(left), end=11 - len(left))
 
         self.on_message = on_message
 
@@ -139,10 +146,11 @@ class RoundTest(unittest.IsolatedAsyncioTestCase):
 
 class WholeRounds(RoundTest):
     async def test_guided_first_round(self):
-        reveal = await self.play("भैया, 40 में दे दो।", "रहने दो, भैया।", "ठीक है")
+        reveal = await self.play("भैया, 40 में दे दो।", "रहने दो, भैया।", BUY)
         self.assertEqual(self.spoken(), ["greeting", "lower", "callback", "accept"])
         self.assertEqual(self.prices(), [80, 65, 56])
-        self.assertEqual([m["say"] for m in self.sent if m["type"] == "hint"], ["Bhaiya, 40 mein do.", "Rehne do, bhaiya."])
+        self.assertEqual([m["say"] for m in self.sent if m["type"] == "hint"], ["Bhaiya, 40 mein do.", "Rehne do, bhaiya.", ""])
+        self.assertEqual([m["text"] for m in self.sent if m["type"] == "hint"][-1], f"Press Buy for ₹{self.prices()[-1]}")
         moment = reveal.pop("key_moment")
         self.assertEqual(reveal, {
             "outcome": "deal", "first_price": 80, "secret_price": 50, "final_price": 56, "mood": "cheerful", "stars": 3,
@@ -152,7 +160,7 @@ class WholeRounds(RoundTest):
         self.assertEqual(moment["clip"], {"start_ms": 8800, "end_ms": 10200})
 
     async def test_messages_follow_the_contract(self):
-        await self.play("40 में दे दो", "ठीक है")
+        await self.play("40 में दे दो", BUY)
         kinds = [message["type"] for message in self.sent]
         self.assertEqual(kinds[:5], ["round_started", "line_started", "state", "line_ended", "hint"])
         self.assertEqual((kinds[-1], kinds.count("round_ended")), ("round_ended", 1))
@@ -161,19 +169,19 @@ class WholeRounds(RoundTest):
         self.assertEqual(len(ids), len(set(ids)))
 
     async def test_secret_and_mood_stay_hidden_until_the_end(self):
-        await self.play(SHOP, "ठीक है", level=2, first_ever=False, mood="grumpy", secret=673)
+        await self.play(SHOP, BUY, level=2, first_ever=False, mood="grumpy", secret=673)
         before = repr(self.sent[:-1])
         self.assertNotIn("673", before)
         self.assertNotIn("grumpy", before)
         self.assertNotIn("secret", before)
 
     async def test_jacket_prices_are_rounded_to_ten(self):
-        reveal = await self.play(SHOP, "रहने दो", "पक्का", level=2, first_ever=False, mood="grumpy", secret=673)
+        reveal = await self.play(SHOP, "रहने दो", BUY, level=2, first_ever=False, mood="grumpy", secret=673)
         self.assertEqual(self.prices(), [1200, 990, 770])  # exactly 989.2, then 767.86
         self.assertEqual((reveal["final_price"], reveal["stars"]), (770, 3))
 
     async def test_choice_is_answered_by_voice(self):
-        for answer, outcome, final in (("ठीक है", "deal", 1030), ("रहने दो", "left", None), ("नहीं", "left", None)):
+        for answer, outcome, final in ((BUY, "deal", 1030), ("रहने दो", "left", None), ("नहीं", "left", None)):
             self.sent.clear()
             reveal = await self.play("रहने दो", "रहने दो", answer, level=2, first_ever=False, mood="hurried", secret=700)
             self.assertIn("choice", [m.get("phase") for m in self.sent])
@@ -181,7 +189,7 @@ class WholeRounds(RoundTest):
             self.assertEqual((reveal["outcome"], reveal["final_price"]), (outcome, final))
 
     async def test_staying_after_the_choice_repeats_the_price(self):
-        await self.play("रहने दो", "रहने दो", SHOP, "ठीक है", level=2, first_ever=False, mood="hurried", secret=700)
+        await self.play("रहने दो", "रहने दो", SHOP, BUY, level=2, first_ever=False, mood="hurried", secret=700)
         self.assertEqual(self.spoken(), ["greeting", "callback", "no_deal", "go_back", "accept"])
 
     async def test_two_insults(self):
@@ -190,15 +198,357 @@ class WholeRounds(RoundTest):
         self.assertEqual(self.spoken()[1:], ["warn", "send_off"])
 
     async def test_overpaying_shows_the_lost_price(self):
-        reveal = await self.play("1100 में दे दो", level=2, first_ever=False, mood="hurried", secret=700)
+        reveal = await self.play("1100 में दे दो", BUY, level=2, first_ever=False, mood="hurried", secret=700)
         self.assertEqual(reveal["key_moment"]["steps"][1]["text"], "Would have taken ₹1,000")
         self.assertEqual(reveal["final_price"], 1100)
 
+    async def test_auto_driver_round(self):
+        reveal = await self.play("200 में चलो", "रहने दो", BUY, level=3, first_ever=True, mood="hurried", secret=180)
+        self.assertEqual(self.prices(), [300, 255, 205])  # exactly 252, then 201.6
+        self.assertEqual(self.sent[0], {"type": "round_started", "item": "Ride to the station", "first_price": 300})
+        self.assertEqual((reveal["final_price"], reveal["stars"], reveal["mood"]), (205, 3, "hurried"))
+
+    async def test_seller_holds_when_rounding_hides_the_discount(self):
+        # Exactly 1120, then 1114: both are shown as 1120.
+        await self.play(SHOP, "600 में दे दो", BUY, level=2, first_ever=False, mood="grumpy", secret=1000)
+        self.assertEqual(self.spoken()[1:], ["lower", "firm", "accept"])
+
+    async def test_level_three_has_no_guided_round(self):
+        seen = set()
+        for _ in range(60):
+            manager = RoundManager(self.send_json, self.send_audio, 3, True)
+            self.assertIsNone(manager.first_round)
+            self.assertIn(manager.game.secret, (170, 180, 190))
+            seen.add(manager.mood)
+        self.assertEqual(seen, {"hurried", "grumpy"})
+
     async def test_first_price_has_nothing_to_replay(self):
-        moment = (await self.play("ठीक है"))["key_moment"]
+        moment = (await self.play(BUY))["key_moment"]
         self.assertEqual(moment["kind"], "took_first_price")
         self.assertNotIn("clip", moment)
         self.assertEqual([step["who"] for step in moment["steps"]], ["seller"])
+
+
+UNSURE = {**FORM, "strength": 1, "reason_type": "other", "hesitant": True}
+SHY = "थोड़ा कम हो सकता है क्या?"
+SHY_OFFER = "200... नहीं तो कोई बात नहीं"
+
+
+class Button(RoundTest):
+    """Only the button closes a deal."""
+
+    JACKET = dict(level=2, first_ever=False, mood="hurried", secret=700)
+
+    def closed(self, price):
+        """The one deal, at this price, with nothing after the press that would switch the button back on."""
+        ended = [m for m in self.sent if m["type"] == "round_ended"]
+        self.assertEqual(len(ended), 1)
+        self.assertIs(ended[0], self.sent[-1])
+        self.assertEqual((ended[0]["reveal"]["outcome"], ended[0]["reveal"]["final_price"]), ("deal", price))
+        self.assertEqual(self.spoken().count("accept"), 1)
+        after = self.sent[self.pressed_at:]
+        self.assertEqual({m["phase"] for m in after if m["type"] == "state"}, {"seller_talking"})
+        self.assertEqual({m["current_price"] for m in after if m["type"] == "state"}, {price})
+        return ended[0]["reveal"]
+
+    async def press(self, price):
+        self.pressed_at = len(self.sent)
+        await self.round.buy(price)
+
+    async def run_until(self, ready, *lines, **how):
+        """Play until ready() is true, then hand over to the test with the round still going."""
+        self.start(**(how or self.JACKET))
+        self.script(*lines)
+        self.running = asyncio.create_task(self.round.run())
+        self.addCleanup(self.running.cancel)
+        async with asyncio.timeout(3):
+            while not ready():
+                await asyncio.sleep(0)
+
+    def turns(self, phase):
+        return sum(m["type"] == "state" and m["phase"] == phase for m in self.sent)
+
+    async def finish(self):
+        await asyncio.wait_for(self.running, 3)
+
+    async def test_while_it_is_the_players_turn(self):
+        await self.run_until(lambda: self.turns("waiting"))
+        await self.press(1200)
+        await self.finish()
+        self.assertEqual(self.closed(1200)["key_moment"]["kind"], "took_first_price")
+        self.assertNotIn({"type": "stop_audio"}, self.sent)
+
+    async def test_while_the_seller_is_talking(self):
+        self.auto_play = False
+        await self.run_until(lambda: self.spoken())
+        self.round.playback_done(self.round.line_id)
+        await self.run_until_reply()
+        await self.press(1000)
+        await self.finish_playing()
+        self.assertEqual(self.sent[self.pressed_at], {"type": "stop_audio"})
+        self.closed(1000)
+
+    async def run_until_reply(self):
+        self.ears.say("800 में दे दो")
+        async with asyncio.timeout(3):
+            while "lower" not in self.spoken() or self.sent[-1]["type"] != "line_ended":
+                await asyncio.sleep(0)
+
+    async def finish_playing(self):
+        self.auto_play = True
+        await self.finish()
+
+    async def test_while_the_player_is_talking(self):
+        await self.run_until(lambda: self.turns("waiting"))
+        self.ears.start()
+        self.ears.partial("800 में")
+        await asyncio.sleep(0.01)
+        await self.press(1200)
+        await self.finish()
+        self.closed(1200)
+
+    async def test_while_the_line_is_being_judged_or_acted(self):
+        for step in ("judge", "act"):
+            started, cancelled = asyncio.Event(), []
+
+            async def stuck(*_):
+                started.set()
+                try:
+                    await asyncio.sleep(60)
+                except asyncio.CancelledError:
+                    cancelled.append(step)
+                    raise
+
+            self.sent.clear()
+            moves._judged.clear()
+            line = "ये देखिए, सामने वाली दुकान पर तो सस्ता मिल रहा है" if step == "judge" else "800 में दे दो"
+            with patch(f"sarvam.{step}", stuck):
+                await self.run_until(started.is_set, line)
+                await self.press(1200)
+                await self.finish()
+            self.assertEqual(cancelled, [step])
+            self.closed(1200)  # the discount being prepared never counts
+            self.assertEqual(self.round.game.asks, 0)
+
+    async def test_in_the_choice_after_the_last_price(self):
+        await self.run_until(lambda: self.turns("choice"), "रहने दो", "रहने दो")
+        price = self.prices()[-1]
+        await self.press(price)
+        await self.finish()
+        self.closed(price)
+
+    async def test_a_press_just_before_the_price_came_down(self):
+        await self.run_until(lambda: self.turns("waiting") == 2, "800 में दे दो")
+        await self.press(1200)
+        await self.finish()
+        self.closed(1000)
+
+    async def test_wrong_presses_change_nothing(self):
+        self.auto_play = False
+        await self.run_until(lambda: self.spoken())
+        await self.press(1200)  # the opening price has not been heard yet
+        self.assertEqual(self.sent[-1], {"type": "state", "current_price": 1200, "phase": "seller_talking"})
+        self.auto_play = True
+        self.round.playback_done(self.round.line_id)
+        while not self.turns("waiting"):
+            await asyncio.sleep(0)
+        for price in (1199, 0, -5, 1201, 10**9, 1200.0, "1200", True, None, [1200]):
+            seen = len(self.sent)
+            await self.press(price)
+            self.assertEqual(self.sent[seen:], [{"type": "state", "current_price": 1200, "phase": "waiting"}], price)
+        self.assertIsNone(self.round.game.outcome)
+        await self.press(1200)
+        await self.finish()
+        self.closed(1200)
+
+    async def test_a_second_press_does_nothing(self):
+        await self.run_until(lambda: self.turns("waiting"))
+        await self.press(1200)
+        at = self.pressed_at
+        for price in (1200, 5):
+            await self.round.buy(price)
+        await self.finish()
+        self.pressed_at = at
+        self.closed(1200)
+        seen = len(self.sent)
+        await self.round.buy(1200)
+        self.assertEqual(len(self.sent), seen)
+
+    async def test_a_press_during_the_closing_line_or_send_off_does_nothing(self):
+        def on_message(message):
+            if message["type"] == "line_started" and message["line_id"].startswith(("accept", "send_off")):
+                self.again = asyncio.create_task(self.round.buy(1200))
+
+        await self.run_until(lambda: self.turns("waiting"))
+        self.on_message = on_message
+        await self.press(1200)
+        await self.finish()
+        self.closed(1200)
+        await self.run_until(lambda: self.turns("waiting"))
+        self.on_message = on_message
+        self.ears.say("1 में दे दो")
+        await asyncio.sleep(0.05)
+        self.ears.say("2 में दे दो")
+        await self.finish()
+        self.assertEqual(self.sent[-1]["reveal"]["outcome"], "offended")
+
+    async def test_saying_yes_never_closes_a_deal(self):
+        for before, phase in (((), "waiting"), (("800 में दे दो",), "waiting"), (("रहने दो", "रहने दो"), "choice")):
+            self.sent.clear()
+            turn = len(before) + 1
+            await self.run_until(lambda: len(self.spoken()) > turn and self.sent[-1] == {**self.sent[-1], "type": "state", "phase": phase}, *before, "ठीक है")
+            price = self.prices()[-1]
+            self.assertEqual(self.spoken()[-1], "your_call")
+            self.assertIn({"type": "hint", "text": f"Press Buy for ₹{price:,}", "say": ""}, self.sent)
+            self.assertIsNone(self.round.game.outcome)
+            await self.press(price)
+            await self.finish()
+            self.closed(price)
+
+    async def test_own_offer_accepted_then_pressed(self):
+        await self.run_until(lambda: self.turns("waiting") == 2, "1100 में दे दो")
+        self.assertEqual((self.spoken()[-1], self.round.game.outcome), ("agree", None))
+        self.assertIn({"type": "hint", "text": "Press Buy for ₹1,100", "say": ""}, self.sent)
+        await self.press(1100)
+        await self.finish()
+        self.assertEqual(self.closed(1100)["key_moment"]["kind"], "overpaid")
+
+    async def test_out_of_time_without_a_press_is_no_deal(self):
+        with patch("round_manager.ROUND_SECONDS", 0.2):
+            reveal = await self.play("800 में दे दो", "ठीक है", **self.JACKET)
+        self.assertEqual((reveal["outcome"], reveal["final_price"], reveal["stars"]), ("left", None, 0))
+
+
+class SayAgain(RoundTest):
+    AUTO = {"level": 3, "first_ever": False, "secret": 180}
+
+    async def judge(self, _, line, __):
+        self.judged.append(line)
+        if SHY in line:
+            return UNSURE
+        if "40... नहीं तो" in line:
+            return {**UNSURE, "move": "offer", "amount": 40}
+        if SHY_OFFER in line:
+            return {**UNSURE, "move": "offer", "amount": 200}
+        return {**FORM, "move": "small_talk"} if "मौसम" in line else FORM
+
+    async def asyncSetUp(self):
+        await super().asyncSetUp()
+        say_again._kept.clear()
+
+    async def again(self, again_id, *lines):
+        self.sent.clear()
+        self.round = RoundManager(self.send_json, self.send_audio, 3, False, say_again.use(again_id))
+        self.script(*lines)
+        await asyncio.wait_for(self.round.run(), 5)
+        return self.sent[-1]
+
+    async def test_the_costliest_hesitant_ask_is_the_key_moment(self):
+        reveal = await self.play(SHY, "रहने दो", BUY, mood="hurried", **self.AUTO)
+        moment = reveal["key_moment"]
+        self.assertEqual((moment["kind"], moment["lost"], moment["say"]), ("hesitant", 5, "भैया, किराया थोड़ा कम कर दीजिए।"))
+        self.assertEqual([step["text"] for step in moment["steps"]][0], SHY)
+        self.assertEqual(moment["clip"], {"start_ms": 7800, "end_ms": 9200})
+        self.assertGreaterEqual(len(moment["again_id"]), 20)
+        self.assertNotIn("again_id", repr(self.sent[:-1]))
+
+    async def test_the_players_own_offer_is_in_the_suggested_line(self):
+        moment = (await self.play(SHY_OFFER, BUY, mood="hurried", **self.AUTO))["key_moment"]
+        self.assertEqual((moment["lost"], moment["say"]), (25, "भैया, 200 में चलिए।"))  # 280 shown, 255 if firm
+
+    async def test_repaired_or_firm_or_offended_rounds_keep_their_own_moment(self):
+        for lines, kind in (
+            ((SHY_OFFER, "200 में चलो", BUY), "never_walked_away"),
+            (("200 में चलो", "रहने दो", BUY), "walk_away_worked"),
+            ((SHY_OFFER, "1 में चलो", "2 में चलो"), "offended"),
+        ):
+            moment = (await self.play(*lines, mood="hurried", **self.AUTO))["key_moment"]
+            self.assertEqual(moment["kind"], kind)
+            self.assertNotIn("again_id", moment)
+
+    async def test_saying_it_firmly_gets_the_firm_price(self):
+        reveal = await self.play(SHY_OFFER, BUY, mood="hurried", **self.AUTO)
+        before = repr(reveal)
+        for _ in range(2):  # every try starts from the same place
+            ended = await self.again(reveal["key_moment"]["again_id"], reveal["key_moment"]["say"])
+            self.assertEqual(ended, {"type": "say_again_ended", "firm": True, "price": 255})
+            states = [(m["phase"], m["current_price"]) for m in self.sent if m["type"] == "state"]
+            self.assertEqual(states, [("waiting", 300), ("player_talking", 300), ("seller_talking", 255), ("waiting", 255)])
+            self.assertEqual(self.spoken(), ["lower"])
+        self.assertEqual(repr(reveal), before)
+
+    async def test_the_suggested_line_keeps_a_promised_price_when_the_ask_was_a_reason(self):
+        moment = (await self.play(SHY, BUY, mood="grumpy", **self.AUTO))["key_moment"]
+        self.assertEqual((moment["lost"], moment["say"]), (10, "भैया, किराया थोड़ा कम कर दीजिए।"))
+        self.assertEqual((await self.again(moment["again_id"], moment["say"]))["price"], 280)
+
+    async def test_the_hint_is_the_firm_line_while_it_can_still_be_repaired(self):
+        self.assertEqual(await self.hints(SHY, "भैया, थोड़ा कम कर दीजिए।", "रहने दो", BUY), ["भैया, थोड़ा कम कर दीजिए।", "Rehne do, bhaiya.", "Press Buy for ₹59"])
+        self.assertEqual(self.prices(), [80, 77, 73, 59])
+        self.assertEqual(await self.hints("40... नहीं तो कोई बात नहीं", "40 में दे दो", BUY), ["भैया, 40 में दे दीजिए।", "Rehne do, bhaiya."])
+        self.assertEqual(await self.hints(SHY, "मौसम अच्छा है", "45 में दे दो", BUY), ["भैया, थोड़ा कम कर दीजिए।"] * 2 + ["Rehne do, bhaiya."])
+        hints = await self.hints(SHY, "रहने दो", BUY)
+        self.assertEqual(hints, ["भैया, थोड़ा कम कर दीजिए।", f"Press Buy for ₹{self.prices()[-1]}"])
+
+    async def hints(self, *lines):
+        self.sent.clear()
+        await self.play(*lines)
+        return [m["say"] or m["text"] for m in self.sent if m["type"] == "hint"][1:]  # after the opening one
+
+    async def test_the_hint_after_a_hesitant_ask_comes_in_any_round(self):
+        await self.play(SHY_OFFER, "200 में चलो", BUY, mood="grumpy", **self.AUTO)
+        self.assertEqual([m["say"] for m in self.sent if m["type"] == "hint"], ["भैया, 200 में चलिए।"])
+
+    async def test_hesitating_again_and_going_off_topic(self):
+        moment = (await self.play(SHY_OFFER, BUY, mood="hurried", **self.AUTO))["key_moment"]
+        for line, price, spoken in ((SHY_OFFER, 280, "lower"), ("मौसम अच्छा है", 300, "chat"), ("रहने दो", 300, "ask_again"), ("ठीक है", 300, "ask_again")):
+            ended = await self.again(moment["again_id"], line)
+            self.assertEqual((ended["firm"], ended["price"], self.spoken()), (False, price, [spoken]), line)
+
+    async def test_nothing_said(self):
+        moment = (await self.play(SHY_OFFER, BUY, mood="hurried", **self.AUTO))["key_moment"]
+        with patch.object(round_manager, "AGAIN_SECONDS", 0.03):
+            ended = await self.again(moment["again_id"])
+        self.assertEqual(ended, {"type": "say_again_ended", "firm": False, "price": 300})
+        self.assertEqual(self.spoken(), [])
+
+    async def test_it_ends_only_after_the_reply_has_been_played(self):
+        moment = (await self.play(SHY_OFFER, BUY, mood="hurried", **self.AUTO))["key_moment"]
+        self.auto_play = False
+        self.sent.clear()
+        self.round = RoundManager(self.send_json, self.send_audio, 3, False, say_again.use(moment["again_id"]))
+        self.script(moment["say"])
+        running = asyncio.create_task(self.round.run())
+        async with asyncio.timeout(3):
+            while not any(m["type"] == "line_ended" for m in self.sent):
+                await asyncio.sleep(0.001)
+        await asyncio.sleep(0.1)
+        self.assertEqual(self.sent[-1]["type"], "line_ended")
+        self.round.playback_done(self.sent[-1]["line_id"])
+        await asyncio.wait_for(running, 3)
+        self.assertEqual([m["type"] for m in self.sent[-3:]], ["line_ended", "state", "say_again_ended"])
+
+    async def test_clip_times_start_from_zero_on_the_new_connection(self):
+        moment = (await self.play(SHY_OFFER, BUY, mood="hurried", **self.AUTO))["key_moment"]
+        self.round.mic_sent = 32000
+        await self.again(moment["again_id"], moment["say"])
+        self.assertEqual(self.round.mic_sent, 0)
+
+    async def test_ids_run_out_and_grow_old(self):
+        before = say_again.Before(3, "hurried", Round(300, 180, RULES["hurried"], 5), [])
+        again_id = say_again.keep(before)
+        self.assertEqual([bool(say_again.use(again_id)) for _ in range(6)], [True] * 5 + [False])
+        for wrong in ("nope", None, 5, [], {}):
+            self.assertIsNone(say_again.use(wrong))
+        old = say_again.keep(before)
+        say_again._kept[old].since -= say_again.KEEP_SECONDS + 1
+        say_again._kept.move_to_end(old, last=False)
+        self.assertIsNone(say_again.use(old))
+        first = say_again.keep(before)
+        for _ in range(say_again.MOST):
+            say_again.keep(before)
+        self.assertEqual(len(say_again._kept), say_again.MOST)
+        self.assertIsNone(say_again.use(first))
 
 
 class Turns(RoundTest):
@@ -307,7 +657,7 @@ class Failures(RoundTest):
 
     async def test_bulbul_failing_plays_a_prepared_clip(self):
         self.voice_works = False
-        reveal = await self.play("40 में दे दो", "रहने दो", "ठीक है")
+        reveal = await self.play("40 में दे दो", "रहने दो", BUY)
         self.assertEqual((reveal["final_price"], reveal["stars"]), (56, 3))
         heard = [audio.decode() for audio in self.audio]
         self.assertIn("clip:दाम सामने लिखा है, देख लीजिए।", heard)
@@ -317,7 +667,7 @@ class Failures(RoundTest):
         self.start()
         self.round.mic_sent = 32000 * 5  # five seconds already sent on the first connection
         self.ears.events.put_nowait(ConnectionError("gone"))
-        self.script("40 में दे दो", "रहने दो", "ठीक है")
+        self.script("40 में दे दो", "रहने दो", BUY)
         await asyncio.wait_for(self.round.run(), 5)
         self.assertEqual(self.ears.connections, 2)
         self.assertEqual(self.sent[-1]["reveal"]["key_moment"]["clip"]["start_ms"], 5000 + 9000 - 200)
@@ -374,8 +724,47 @@ class Server(unittest.TestCase):
             with self.browser.websocket_connect("/ws/round", headers=self.GOOD) as socket:
                 self.assertEqual(socket.receive_json(), {"type": "trouble", "reason": "crowded"})
 
+    def test_missing_levels_are_refused_without_calling_sarvam(self):
+        with patch("sarvam.listen") as listen, patch("sarvam.speak") as speak:
+            for level in ("4", "5", "6", "0", "-1", "99", "1.0", "true", "null", '"3"', "[3]"):
+                with self.browser.websocket_connect("/ws/round", headers=self.GOOD) as socket:
+                    socket.send_text(f'{{"type": "start_round", "level": {level}, "first_ever": true}}')
+                    with self.assertRaises(WebSocketDisconnect) as refused:
+                        socket.receive_json()
+                    self.assertEqual(refused.exception.code, 1008, level)
+        listen.assert_not_called()
+        speak.assert_not_called()
+
+    def test_say_again_needs_a_known_id_and_frees_its_place(self):
+        with patch("sarvam.listen") as listen, patch("sarvam.speak") as speak:
+            for text in ('{"type": "say_again"}', '{"type": "say_again", "id": "made-up"}', '{"type": "say_again", "id": [1]}'):
+                with self.browser.websocket_connect("/ws/round", headers=self.GOOD) as socket:
+                    socket.send_text(text)
+                    with self.assertRaises(WebSocketDisconnect) as refused:
+                        socket.receive_json()
+                    self.assertEqual(refused.exception.code, 1008, text)
+        listen.assert_not_called()
+        speak.assert_not_called()
+        self.assertEqual(main.open_rounds, set())
+
+    def test_leaving_in_the_middle_of_saying_it_again(self):
+        again_id = say_again.keep(say_again.Before(3, "hurried", Round(300, 180, RULES["hurried"], 5), []))
+        with patch("sarvam.listen", FakeEars().listen):
+            with self.browser, self.browser.websocket_connect("/ws/round", headers=self.GOOD) as socket:
+                socket.send_json({"type": "say_again", "id": again_id})
+                self.assertEqual(socket.receive_json(), {"type": "state", "current_price": 300, "phase": "waiting"})
+                self.assertEqual(len(main.open_rounds), 1)
+                socket.close()
+                # The server must notice by itself. Leaving this block would cancel it.
+                deadline = time.monotonic() + 3
+                while main.open_rounds and time.monotonic() < deadline:
+                    time.sleep(0.01)
+                self.assertEqual(main.open_rounds, set())
+                time.sleep(0.05)
+        self.assertEqual(main.open_rounds, set())
+
     def test_bad_first_message_closes_the_socket(self):
-        for text in ("hello", "[]", '{"type": "say"}', '{"type": "start_round", "level": 3, "first_ever": false}'):
+        for text in ("hello", "[]", '{"type": "say"}', '{"type": "start_round", "first_ever": false}'):
             with self.browser.websocket_connect("/ws/round", headers=self.GOOD) as socket:
                 socket.send_text(text)
                 with self.assertRaises(WebSocketDisconnect):

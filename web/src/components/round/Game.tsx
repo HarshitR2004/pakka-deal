@@ -1,18 +1,21 @@
 "use client";
 
 import { RevealScreen } from "@/components/reveal/RevealScreen";
+import { SayAgain } from "@/components/reveal/SayAgain";
 import { ButtonLink } from "@/components/ui/Button";
 import type { Level } from "@/content/levels";
-import { useProgress } from "@/hooks/useProgress";
+import { useProgress, useProgressLoaded } from "@/hooks/useProgress";
 import { useRound } from "@/hooks/useRound";
 import { isOpen } from "@/lib/progress";
 import { RoundScreen } from "./RoundScreen";
 
 export function Game({ level }: { level: Level }) {
-  const { state, mic, start, say, replay } = useRound(level);
+  const { state, mic, start, buy, sayAgain, say, replay } = useRound(level);
   const progress = useProgress();
+  const loaded = useProgressLoaded();
 
   if (!isOpen(level, progress)) {
+    if (!loaded) return null;
     return (
       <main className="grid min-h-dvh place-content-center justify-items-center gap-5 px-6 text-center">
         <h1 className="font-sign text-5xl">This stall isn&apos;t open yet</h1>
@@ -23,8 +26,15 @@ export function Game({ level }: { level: Level }) {
   }
 
   if (state.reveal) {
-    return <RevealScreen level={level} reveal={state.reveal} onRetry={start} onReplay={replay} />;
+    const { key_moment } = state.reveal;
+    return (
+      <RevealScreen level={level} reveal={state.reveal} onRetry={start} onReplay={replay}>
+        {key_moment.kind === "hesitant" && (
+          <SayAgain moment={key_moment} state={state} mic={mic} onSayAgain={sayAgain} onSay={say} />
+        )}
+      </RevealScreen>
+    );
   }
 
-  return <RoundScreen level={level} state={state} mic={mic} onStart={start} onSay={say} />;
+  return <RoundScreen level={level} state={state} mic={mic} onStart={start} onBuy={buy} onSay={say} />;
 }

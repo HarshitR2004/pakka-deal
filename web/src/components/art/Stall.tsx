@@ -8,6 +8,9 @@ import { SellerFigure } from "./SellerFigure";
 const PAINT: Record<SellerId, { wall: string; awning: string; sign: string; counter: string }> = {
   sabzi: { wall: "fill-mor", awning: "fill-rani", sign: "fill-mehndi", counter: "fill-rani" },
   jacket: { wall: "fill-rani", awning: "fill-mor", sign: "fill-sindoor", counter: "fill-mor" },
+  auto: { wall: "fill-mor", awning: "fill-mehndi", sign: "fill-rani", counter: "fill-mehndi" },
+  mobile: { wall: "fill-sindoor", awning: "fill-neel", sign: "fill-mor", counter: "fill-neel" },
+  landlord: { wall: "fill-mor", awning: "fill-mehndi", sign: "fill-rani", counter: "fill-mehndi" },
   hr: { wall: "fill-mehndi", awning: "fill-sindoor", sign: "fill-neel", counter: "fill-sindoor" },
 };
 
@@ -33,7 +36,7 @@ export function Stall({ level, expression, talking, shutter, children }: StallPr
       <svg
         viewBox="0 0 400 400"
         aria-hidden
-        className="block w-full stroke-neel"
+        className="block w-full overflow-visible stroke-neel"
         fill="none"
         strokeWidth="3"
         strokeLinejoin="round"
@@ -42,19 +45,19 @@ export function Stall({ level, expression, talking, shutter, children }: StallPr
         <rect x="20" y="70" width="360" height="250" className={wall} />
         {!shutter && (
           <>
-            {goods.wall}
+            {goods?.wall}
             <g transform="translate(200 188)">
               <SellerFigure seller={level.seller} expression={expression} talking={talking} />
             </g>
           </>
         )}
-        <path d="M20 60v338M380 60v338" strokeWidth="9" />
+        <path d="M20 60v333M380 60v333" strokeWidth="9" />
         <rect x="8" y="314" width="384" height="84" className={counter} />
         <rect x="8" y="314" width="384" height="12" className="fill-haldi" />
         {PETALS.map((x) => (
           <path key={x} d={`M${x - 14} 398q0-18 14-22q14 4 14 22z`} className="fill-haldi" strokeWidth="2" />
         ))}
-        {shutter ? <Shutter label={shutter} className={wall} /> : goods.counter}
+        {shutter ? <Shutter label={shutter} className={wall} /> : goods?.counter}
         {STRIPES.map((i) => (
           <path
             key={i}

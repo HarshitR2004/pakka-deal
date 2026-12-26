@@ -1,6 +1,5 @@
+import { STAR_MARKS } from "@/lib/bargain";
 import { rupees } from "@/lib/format";
-
-const STAR_MARKS = [60, 80];
 
 interface PriceTrackProps {
   first: number;
