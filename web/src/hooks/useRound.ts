@@ -40,9 +40,14 @@ function reduce(state: RoundState, action: Action): RoundState {
     case "round_started":
       return { ...state, price: action.first_price };
     case "line_started":
-      return { ...state, sellerLine: { id: action.line_id, text: action.text } };
+      return {
+        ...state,
+        sellerLine: { id: action.line_id, text: action.text },
+        // Any reply but "Boliye?" means the player has spoken, so the suggested line is used up.
+        hint: action.line_id === "nudge" ? state.hint : null,
+      };
     case "heard":
-      return { ...state, playerLine: action.text, hint: null };
+      return { ...state, playerLine: action.text };
     case "state":
       return { ...state, phase: action.phase, price: action.current_price };
     case "hint":
