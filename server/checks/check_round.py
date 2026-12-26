@@ -2,7 +2,7 @@
 
 A spoken yes never closes a deal, so every round says "ठीक है" first and then presses the button.
 
-Start the server first (python main.py), then: python check_round.py [first] [jacket] [auto] [interrupt] [shy]
+Start the server first (python main.py), then: python -m checks.check_round [first] [jacket] [auto] [interrupt] [shy]
 
 "shy" plays each seller once with a hesitant ask: tomatoes repairs it, the other two say it again after the round.
 A language code, such as ta-IN, plays one round in that language with the lines the game itself suggests.
@@ -19,8 +19,8 @@ from websockets.asyncio.client import connect
 
 import characters
 import sarvam
-from check_language import PLAYERS
-from check_voice import PIECE, PLAYER_DELIVERY, PLAYER_VOICE, trim_end
+from checks.check_language import PLAYERS
+from checks.check_voice import PIECE, PLAYER_DELIVERY, PLAYER_VOICE, trim_end
 from round_manager import LEVELS
 
 BUY = "(presses Buy)"

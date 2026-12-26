@@ -1,6 +1,6 @@
 """Checks one or more languages against Sarvam: the judge, the spelling of heard prices, the actor and the prepared lines. Uses credits.
 
-python check_language.py ta-IN [bn-IN ...] [judge] [ears] [actor] [back]     (all four if none is named)
+python -m checks.check_language ta-IN [bn-IN ...] [judge] [ears] [actor] [back]     (all four if none is named)
 No native speaker wrote or checked these lines, so a pass here only means that the models agree with them.
 """
 
@@ -14,7 +14,7 @@ from pathlib import Path
 import characters
 import moves
 import sarvam
-from check_voice import PLAYER_DELIVERY, hear, trim_end
+from checks.check_voice import PLAYER_DELIVERY, hear, trim_end
 from engine import Result
 from replies import REACTIONS, format_price, reply
 
@@ -40,7 +40,7 @@ async def turn_for_105b() -> None:
 
 def samples(code: str) -> list[tuple]:
     """Seller, label, move, amount and line: the labelled ones, then the lines the game asks the player to say."""
-    rows = [row.split("\t") for row in Path(__file__).with_name("language_lines.tsv").read_text(encoding="utf-8").splitlines()[1:]]
+    rows = [row.split("\t") for row in Path(characters.__file__).parents[1].joinpath("language_lines.tsv").read_text(encoding="utf-8").splitlines()[1:]]
     lines = [(seller, label, move, int(amount) if amount else None, line) for language, seller, label, move, amount, line in rows if language == code]
     for name, price in zip(SELLERS, (50, 800, 220)):
         seller = characters.load(name, code)

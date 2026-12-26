@@ -26,7 +26,7 @@ PLAYER_DELIVERY = {"pace": 1.0, "loudness": 1.0, "temperature": 0.6}
 PLAYER_LINES = ["भैया, सामने वाली दुकान 900 में दे रही है।", "मेरा budget इतना नहीं है, 600 में दे दो।"]
 PIECE = sarvam.MIC_RATE * 2 // 10  # 100 ms of 16-bit audio
 QUIET = 300
-SAMPLES = Path(__file__).parents[2] / "voice-samples"
+SAMPLES = Path(__file__).parents[3] / "voice-samples"
 
 
 async def audio(text: str, speaker: str, delivery: dict, rate: int = sarvam.VOICE_RATE) -> bytes:

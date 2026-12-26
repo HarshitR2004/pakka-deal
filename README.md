@@ -92,7 +92,7 @@ You need Python 3.12 or newer, Node.js 22 or newer, a microphone and a [Sarvam A
 ```bash
 git clone https://github.com/HarshitR2004/pakka-deal.git
 cd pakka-deal
-python -m pip install "sarvamai==0.1.52" fastapi uvicorn
+python -m pip install -r requirements.txt
 ```
 
 **2. Add two settings files**
@@ -137,7 +137,7 @@ cd server
 python -m unittest
 ```
 
-The tests need no key and no network. The `check_*.py` scripts test against the live Sarvam models, so they use credits.
+The tests need no key and no network. The scripts in `server/checks/` test against the live Sarvam models, so they use credits. Run them from `server/`, for example `python -m checks.check_judge`.
 
 ## Where things are
 
@@ -151,6 +151,8 @@ server/
   sarvam.py          every call to Sarvam
   characters/        one file per seller: prices, moods and voice
   languages/         one file per language: the sellers' lines and the words to listen for
+  tests/             tests that need no key and no network
+  checks/            tests against the live Sarvam models
 web/src/
   app/               the start page and /play/[level]
   components/        the stalls, the round and the reveal
