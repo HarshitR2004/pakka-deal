@@ -5,7 +5,7 @@ import type { Level } from "@/content/levels";
 import { Recording } from "@/lib/audio/recording";
 import { openRound } from "@/lib/connection";
 import { parseProgress, readSaved, saveStars } from "@/lib/progress";
-import type { Phase, Reveal, RoundConnection, ServerMessage } from "@/lib/protocol";
+import type { Phase, Reveal, RoundConnection, ServerMessage, Trouble } from "@/lib/protocol";
 import { useMic } from "./useMic";
 
 export interface RoundState {
@@ -16,7 +16,7 @@ export interface RoundState {
   sellerLine: { id: string; text: string } | null;
   playerLine: string | null;
   hint: { text: string; say: string } | null;
-  trouble: "crowded" | "lost" | null;
+  trouble: Trouble | null;
   reveal: Reveal | null;
 }
 

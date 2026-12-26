@@ -6,14 +6,16 @@ import { MicPanel } from "@/components/ui/MicPanel";
 import type { Level } from "@/content/levels";
 import type { useMic } from "@/hooks/useMic";
 import type { RoundState } from "@/hooks/useRound";
+import type { Trouble } from "@/lib/protocol";
 import { Conversation } from "./Conversation";
 import { Prompt } from "./Prompt";
 import { Stage } from "./Stage";
 import { TypedLine } from "./TypedLine";
 
-const TROUBLE = {
+const TROUBLE: Record<Trouble, string> = {
   crowded: "The market is crowded. Try again in a minute.",
   lost: "The line to the seller dropped. That round doesn't count, so start again.",
+  unreachable: "The seller hasn't opened shop. Check that the game server is running, then try again.",
 };
 
 const never = () => () => {};

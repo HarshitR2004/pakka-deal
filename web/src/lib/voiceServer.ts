@@ -6,6 +6,7 @@ export function openVoiceRound(url: string, onMessage: (message: ServerMessage) 
   const socket = new WebSocket(url);
   socket.binaryType = "arraybuffer";
   const waiting: ClientMessage[] = [];
+  let opened = false;
   let over = false;
 
   const send = (message: ClientMessage) => {
@@ -19,11 +20,14 @@ export function openVoiceRound(url: string, onMessage: (message: ServerMessage) 
     socket.close();
   };
 
-  socket.onopen = () => waiting.splice(0).forEach(send);
+  socket.onopen = () => {
+    opened = true;
+    waiting.splice(0).forEach(send);
+  };
   socket.onclose = () => {
     if (over) return;
     finish();
-    onMessage({ type: "trouble", reason: "lost" });
+    onMessage({ type: "trouble", reason: opened ? "lost" : "unreachable" });
   };
   socket.onmessage = ({ data }: MessageEvent<string | ArrayBuffer>) => {
     if (over) return;

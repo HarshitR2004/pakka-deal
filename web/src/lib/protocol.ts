@@ -53,8 +53,11 @@ export type ServerMessage =
   | { type: "state"; current_price: number; phase: Phase }
   /** `text` marks where the suggested line goes with {SAY}. */
   | { type: "hint"; text: string; say: string }
-  | { type: "trouble"; reason: "crowded" | "lost" }
+  | { type: "trouble"; reason: Trouble }
   | { type: "round_ended"; reveal: Reveal };
+
+/** "unreachable" is raised by the browser itself, when the server never answers. */
+export type Trouble = "crowded" | "lost" | "unreachable";
 
 export interface RoundConnection {
   /** False for the stand-in seller, which can neither hear nor speak. */
