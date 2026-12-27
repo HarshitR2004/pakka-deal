@@ -7,7 +7,9 @@ Plenty of people know a price is too high and pay it anyway, because asking feel
 
 **[Play it now](https://pakka-deal-two.vercel.app)** on a laptop, with a microphone and headphones.
 
-<!-- Add the demo video here. -->
+**[Watch the demo video](https://youtu.be/HpujGrKDm0Q)**
+
+[![Watch the Pakka Deal demo video on YouTube](docs/images/demo.jpg)](https://youtu.be/HpujGrKDm0Q)
 
 ![The home screen, with six characters to play as and a choice of 11 languages](docs/images/start.png)
 
