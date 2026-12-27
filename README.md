@@ -10,7 +10,7 @@ Built for the [Sarvam Year-End Hackathon](https://www.sarvam.ai/year-end-hackath
 
 <!-- Add the demo video here. -->
 
-![The start page, with a choice of 11 languages above the first three stalls](docs/images/start.png)
+![The home screen, with six characters to play as and a choice of 11 languages](docs/images/start.png)
 
 ## What makes it different
 
@@ -28,15 +28,17 @@ Built for the [Sarvam Year-End Hackathon](https://www.sarvam.ai/year-end-hackath
 
 After the round, the game shows the hesitant line that cost you most, plays it back in your own voice, and lets you say it again like you mean it.
 
-![The end of a round: 2 stars, the secret price, and the hesitant line that cost ₹90](docs/images/reveal.png)
+![The end of a round: 2 stars, the secret price, and the hesitant line that cost ₹110](docs/images/reveal.png)
 
 ## Bargain in your own language
 
-Pick a language on the start page: **Hindi, English, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil or Telugu**. Every character speaks it, and you can mix in English as people do in a real market. The screens follow in the same script, except that Hindi keeps English screens with Hindi shop signs.
+Pick a language on the home screen: **Hindi, English, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil or Telugu**. Every character speaks it, and you can mix in English as people do in a real market. The screens change to it too, in its own script. The street signs stay in Hindi, as part of the scenery.
 
-![The start page in Tamil](docs/images/tamil.png)
+![The home screen in Tamil](docs/images/tamil.png)
 
 ## How a round works
+
+Choose one of six characters and enter the bazaar. The six sellers stand along one road, each in their own place, from a sabzi mandi to a glass office. Move between them with the buttons on either side or the arrow keys, and press **Start bargaining** when you reach the one you want.
 
 1. The seller names a price. His mood is never shown, so you have to hear it in his voice.
 2. You bargain by speaking. Make an offer, give a reason, or walk away with "rehne do, bhaiya" or the same in your language. You can walk away for a discount once per round.
@@ -62,9 +64,11 @@ There are six levels, all open from the start:
 | Landlord | Monthly rent | ₹18,000 | Staying calm when the number is big |
 | HR manager | A yearly salary offer | ₹6,00,000 | Asking for more instead of less |
 
+![The auto driver on the city road, between the jacket seller and the mobile shop](docs/images/road.png)
+
 **The last level turns the game around.** With the HR manager you push the number up, and the secret is the most she can pay. The skills you used to save ₹30 on tomatoes are the ones you need for your salary.
 
-![A round with the jacket seller, with captions on](docs/images/round.png)
+![A round with the jacket seller in the mall, with captions on and ₹100 off the price](docs/images/round.png)
 
 ## How it uses Sarvam
 
@@ -168,8 +172,8 @@ server/
   tests/             tests that need no key and no network
   checks/            tests against the live Sarvam models
 web/src/
-  app/               the start page and /play/[level]
-  components/        the stalls, the round and the reveal
+  app/               the home screen and /play/[level]
+  components/        the characters, the road, the round and the reveal
   content/text/      the words on screen, one file per language
   lib/protocol.ts    the messages between browser and server
   mock/              the stand-in seller
