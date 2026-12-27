@@ -4,7 +4,6 @@
 
 Plenty of people know a price is too high and pay it anyway, because asking feels awkward. Reading tips doesn't fix that, since the hard part is saying it aloud to someone who is waiting for an answer. Pakka Deal lets you practise on Indian sellers who talk back, in 11 languages.
 
-Built for the [Sarvam Year-End Hackathon](https://www.sarvam.ai/year-end-hackathon), track **Learn a New Skill**.
 
 **[Play it now](https://pakka-deal-two.vercel.app)** on a laptop, with a microphone and headphones.
 
