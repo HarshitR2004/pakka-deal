@@ -6,7 +6,6 @@ export const te: Text = {
   bargainIn: "బేరమాడే భాష",
   pick: "ఈరోజు మీరు ఎవరు?",
   start: "బజారుకు వెళ్దాం",
-  privacy: "ఆడుతున్నప్పుడు మీ గొంతును అక్షరాలుగా మార్చడానికి Sarvam కు పంపుతాం.",
   startBargaining: "బేరం మొదలుపెట్టండి",
   per: { month: "నెలకు", year: "ఏడాదికి" },
   mic: {

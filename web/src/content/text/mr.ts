@@ -6,7 +6,6 @@ export const mr: Text = {
   bargainIn: "घासाघीसची भाषा",
   pick: "आज तुम्ही कोण?",
   start: "बाजारात चला",
-  privacy: "खेळताना तुमचा आवाज मजकुरात बदलण्यासाठी Sarvam कडे पाठवला जातो.",
   startBargaining: "घासाघीस सुरू करा",
   per: { month: "दर महिना", year: "दर वर्षी" },
   mic: {

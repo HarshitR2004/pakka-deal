@@ -6,7 +6,6 @@ export const gu: Text = {
   bargainIn: "ભાવતાલની ભાષા",
   pick: "આજે તમે કોણ છો?",
   start: "બજારમાં ચાલો",
-  privacy: "રમત દરમિયાન તમારો અવાજ લખાણમાં ફેરવવા માટે Sarvam ને મોકલાય છે.",
   startBargaining: "ભાવતાલ શરૂ કરો",
   per: { month: "મહિને", year: "વર્ષે" },
   mic: {

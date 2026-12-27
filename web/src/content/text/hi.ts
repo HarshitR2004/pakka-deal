@@ -6,7 +6,6 @@ export const hi: Text = {
   bargainIn: "मोलभाव की भाषा",
   pick: "आज आप कौन हैं?",
   start: "बाज़ार चलें",
-  privacy: "खेलते समय आपकी आवाज़ टेक्स्ट में बदलने के लिए Sarvam को भेजी जाती है।",
   startBargaining: "मोलभाव शुरू करें",
   per: { month: "महीना", year: "सालाना" },
   mic: {

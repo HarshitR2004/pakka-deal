@@ -6,7 +6,6 @@ export const pa: Text = {
   bargainIn: "ਭਾਅ-ਤੋਲ ਦੀ ਭਾਸ਼ਾ",
   pick: "ਅੱਜ ਤੁਸੀਂ ਕੌਣ ਹੋ?",
   start: "ਬਾਜ਼ਾਰ ਚੱਲੋ",
-  privacy: "ਖੇਡ ਦੌਰਾਨ ਤੁਹਾਡੀ ਆਵਾਜ਼ ਲਿਖਤ ਵਿੱਚ ਬਦਲਣ ਲਈ Sarvam ਨੂੰ ਭੇਜੀ ਜਾਂਦੀ ਹੈ।",
   startBargaining: "ਭਾਅ-ਤੋਲ ਸ਼ੁਰੂ ਕਰੋ",
   per: { month: "ਮਹੀਨੇ ਦਾ", year: "ਸਾਲ ਦਾ" },
   mic: {

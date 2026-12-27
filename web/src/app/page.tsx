@@ -44,7 +44,6 @@ export default function HomePage() {
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-3 lg:flex-nowrap xl:gap-x-8">
           <div className="min-w-0 flex-1 basis-lg lg:basis-0">
             <LanguagePicker />
-            <p className="mt-2 max-w-3xl text-sm leading-snug opacity-80">{text.privacy}</p>
           </div>
           <div className="flex basis-64 flex-col lg:shrink-0 lg:basis-52 xl:basis-60 items-center gap-1.5 text-center">
             <p aria-live="polite" className="leading-snug">

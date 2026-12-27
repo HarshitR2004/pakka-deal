@@ -5,7 +5,6 @@ export const en = {
   bargainIn: "Bargain in",
   pick: "Who are you today?",
   start: "Enter the bazaar",
-  privacy: "During a round, your voice is sent to Sarvam to be turned into text.",
   startBargaining: "Start bargaining",
   per: { month: "a month", year: "a year" },
   mic: {

@@ -6,7 +6,6 @@ export const bn: Text = {
   bargainIn: "দরদামের ভাষা",
   pick: "আজ আপনি কে?",
   start: "বাজারে চলুন",
-  privacy: "খেলার সময় আপনার গলার আওয়াজ লেখায় বদলানোর জন্য Sarvam-এ পাঠানো হয়।",
   startBargaining: "দরদাম শুরু করুন",
   per: { month: "মাসে", year: "বছরে" },
   mic: {

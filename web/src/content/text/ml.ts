@@ -6,7 +6,6 @@ export const ml: Text = {
   bargainIn: "വിലപേശുന്ന ഭാഷ",
   pick: "ഇന്ന് നിങ്ങൾ ആരാണ്?",
   start: "ചന്തയിലേക്ക് പോകാം",
-  privacy: "കളിക്കുമ്പോൾ നിങ്ങളുടെ ശബ്ദം എഴുത്താക്കി മാറ്റാൻ Sarvam-ലേക്ക് അയയ്ക്കും.",
   startBargaining: "വിലപേശൽ തുടങ്ങൂ",
   per: { month: "മാസം", year: "വർഷം" },
   mic: {

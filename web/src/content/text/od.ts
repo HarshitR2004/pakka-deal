@@ -6,7 +6,6 @@ export const od: Text = {
   bargainIn: "ମୂଲଚାଲର ଭାଷା",
   pick: "ଆଜି ଆପଣ କିଏ?",
   start: "ବଜାରକୁ ଚାଲନ୍ତୁ",
-  privacy: "ଖେଳ ସମୟରେ ଆପଣଙ୍କ ସ୍ୱରକୁ ଲେଖାରେ ବଦଳାଇବା ପାଇଁ Sarvam କୁ ପଠାଯାଏ।",
   startBargaining: "ମୂଲଚାଲ ଆରମ୍ଭ କରନ୍ତୁ",
   per: { month: "ମାସକୁ", year: "ବର୍ଷକୁ" },
   mic: {

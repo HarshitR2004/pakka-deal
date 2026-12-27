@@ -6,7 +6,6 @@ export const kn: Text = {
   bargainIn: "ಚೌಕಾಸಿಯ ಭಾಷೆ",
   pick: "ಇಂದು ನೀವು ಯಾರು?",
   start: "ಮಾರುಕಟ್ಟೆಗೆ ಹೋಗಿ",
-  privacy: "ಆಟದ ಸಮಯದಲ್ಲಿ ನಿಮ್ಮ ಧ್ವನಿಯನ್ನು ಬರಹಕ್ಕೆ ಬದಲಿಸಲು Sarvam ಗೆ ಕಳುಹಿಸಲಾಗುತ್ತದೆ.",
   startBargaining: "ಚೌಕಾಸಿ ಶುರುಮಾಡಿ",
   per: { month: "ತಿಂಗಳಿಗೆ", year: "ವರ್ಷಕ್ಕೆ" },
   mic: {
