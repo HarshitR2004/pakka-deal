@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass, field
 from fractions import Fraction
-from math import ceil
+from math import ceil, floor
 
 
 @dataclass(frozen=True)
@@ -59,7 +59,7 @@ class HesitantAsk:
 
     @property
     def lost(self) -> int:
-        return 0 if self.repaired else self.got - self.if_firm
+        return 0 if self.repaired else abs(self.got - self.if_firm)
 
     def same_ask(self, move: Move) -> bool:
         if move.hesitant or move.kind not in ("offer", "reason", "both"):
@@ -71,7 +71,7 @@ class HesitantAsk:
 
 
 def stars_for(first: int, secret: int, final: Fraction | int) -> int:
-    won = Fraction(first - final, first - secret) if final < first else 0
+    won = Fraction(first - final, first - secret)
     if won <= 0:
         return 0
     return 3 if won >= Fraction(80, 100) else 2 if won >= Fraction(60, 100) else 1
@@ -82,7 +82,8 @@ class Round:
     first: int
     secret: int
     rules: MoodRules
-    step: int = 1  # shown and spoken prices are rounded up to this; stars use the exact price
+    step: int = 1  # shown and spoken prices are rounded to this, in the seller's favour; stars use the exact price
+    up: bool = False  # a salary: the player wants more, so every rule below runs the other way
     price: Fraction = field(init=False)
     agreed: int | None = None  # an offer of the player's that the seller took: the price shown is never above it again
     asks: int = 0
@@ -112,7 +113,7 @@ class Round:
         if self.paid is not None:
             return self.paid
         price = self._round_up(self.price)
-        return price if self.agreed is None else min(price, self.agreed)
+        return price if self.agreed is None else self._kinder(price, self.agreed)
 
     def leave(self) -> None:
         self._end("left", "let_go")
@@ -121,7 +122,7 @@ class Round:
         """The only way to a deal: the player presses the button, at the price shown."""
         if self.outcome:
             raise ValueError("The round is over")
-        if self.would_have_taken is not None and self.shown > self.would_have_taken:
+        if self.would_have_taken is not None and self._beats(self.shown, self.would_have_taken):
             self._remember("overpaid")
         self.paid = self.shown
         return self._end("deal", "accept")
@@ -151,16 +152,16 @@ class Round:
             # Only an insult. The judge may rate "you rob everyone" as a strong reason, but its type is always "other".
             return self._say("last_price" if self.last_price else "firm")
         amount = move.amount if move.kind != "reason" else None
-        if amount is not None and amount >= self.price:
-            self.agreed = min(amount, self.shown)
+        if amount is not None and not self._beats(self.price, amount):
+            self.agreed = self._kinder(amount, self.shown)
             return self._say("agree")
-        if amount is not None and amount * 2 < self.secret:
+        if amount is not None and self._outrageous(amount):
             return self._insult()
         if self.waiting and self.waiting.same_ask(move):
             return self._repair(amount)
 
         effects = []
-        if amount is not None and (self.best_offer is None or amount > self.best_offer):
+        if amount is not None and (self.best_offer is None or self._beats(amount, self.best_offer)):
             effects.append(self.rules.offer)
         if move.kind != "offer" and not move.repeated:
             effects.append(Fraction(self.rules.reason * STRENGTH[move.strength], 100))
@@ -183,11 +184,11 @@ class Round:
         self.asks += 1
         self.waiting = None
         if move.hesitant and not taken:
-            if_firm = amount if amount is not None and amount >= firm else self._round_up(firm)
+            if_firm = amount if amount is not None and not self._beats(firm, amount) else self._round_up(firm)
             self.waiting = HesitantAsk(move, drop / 2, self.shown, if_firm)
             self.hesitant_asks.append(self.waiting)
         if amount is not None:
-            self.best_offer = max(amount, self.best_offer or 0)
+            self.best_offer = amount if self.best_offer is None or self._beats(amount, self.best_offer) else self.best_offer
         if move.kind != "offer" and not move.repeated:
             self.reasons.append(move.reason_type)
         return self._answer(taken, shown_before)
@@ -202,20 +203,20 @@ class Round:
 
     def _lower(self, lower: Fraction, amount: int | None) -> bool:
         """Come down. True if the player's own offer was enough, so the price stops there."""
-        if amount is None or amount < lower:
+        if amount is None or self._beats(lower, amount):
             self.price = lower
             return False
-        if amount > self._round_up(lower):
+        if self._beats(amount, self._round_up(lower)):
             self.would_have_taken = self._round_up(lower)
         self.price = Fraction(amount)
-        self.agreed = min(amount, self.shown)
+        self.agreed = self._kinder(amount, self.shown)
         return True
 
     def _answer(self, taken: bool, shown_before: int) -> Result:
         if taken:
             return self._say("agree")
         # A small discount can round back to the same price. The seller must not sound as if they came down.
-        return self._say("lower" if self.shown < shown_before else "firm")
+        return self._say("lower" if self._beats(shown_before, self.shown) else "firm")
 
     def _walk_away(self) -> Result:
         if self.walked or self.last_price:
@@ -249,4 +250,16 @@ class Round:
         return Result(reaction, self.shown, self.outcome)
 
     def _round_up(self, price: Fraction) -> int:
-        return ceil(price / self.step) * self.step
+        return (floor if self.up else ceil)(price / self.step) * self.step
+
+    def _beats(self, one: Fraction | int, other: Fraction | int) -> bool:
+        """Whether the first is better for the seller: a higher price, or a lower salary."""
+        return one < other if self.up else one > other
+
+    def _kinder(self, one: int, other: int) -> int:
+        """The one that is better for the player."""
+        return max(one, other) if self.up else min(one, other)
+
+    def _outrageous(self, amount: int) -> bool:
+        """Under half of what the seller would take, or over one and a half times what the employer would give."""
+        return amount * 2 > self.secret * 3 if self.up else amount * 2 < self.secret

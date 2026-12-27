@@ -36,6 +36,9 @@ judge_examples = [
   { say = "600 maybe, but it's fine if not", move = "offer", amount = 600, hesitant = true },
 ]
 
+# The landlord and the HR manager never bring these up. The start of a word is enough.
+private = ""
+
 [shop]
 keyterms = []
 hint = "It's a bit too much, bhaiya."
@@ -190,3 +193,119 @@ greeting = "{PRICE} rupees. Since morning everyone is only asking the price."
 speaker = "deven_en_conversation"
 fact_words = ["station", "ready", "traffic", "gas"]
 fallback_accept = "Okay, get in."
+
+[sellers.phone]
+speaker = "ojas_en_social"
+fact_words = ["", "works working switch", "rent"]
+fallback_accept = "Done! It's yours."
+
+[sellers.phone.cheerful]
+greeting = "Come, come! See this phone, it runs so well. Just {PRICE} rupees."
+
+[sellers.phone.grumpy]
+greeting = "{PRICE} rupees for the phone. Look at it, but don't waste my time."
+warn = "That won't even buy a charger. Tell me a proper price."
+
+[sellers.landlord]
+speaker = "rohan_en_recovery"
+hint = "The rent is a bit too much, sir."
+firm_ask = "Sir, please give it for {PRICE}."
+firm_request = "Sir, please reduce the rent a little."
+fact_words = ["", "others people", "maintenance upkeep paint"]
+fallback_price = "The rent is written right there, please look."
+fallback_accept = "Done! The flat is yours."
+
+[sellers.landlord.cheerful]
+greeting = "Welcome, welcome! See how much light this flat gets. Just {PRICE} rupees a month."
+firm = "But it's such a good flat! The rent is still {PRICE}."
+call_back = "Hey, listen! Listen, please! Take the flat for {PRICE}."
+warn = "Nobody rents out a flat for that! Please tell me a proper rent."
+
+[sellers.landlord.hurried]
+examples = [
+  "{PRICE} a month, tell me quickly.",
+  "Come, {PRICE}. Other people are waiting.",
+  "Fine, {PRICE}. Decide quickly, please.",
+]
+greeting = "The flat is {PRICE} a month. Tell me quickly, others are coming."
+call_back = "Hey, listen! Listen, please! Take the flat for {PRICE}."
+send_off = "Not possible. Please see another flat."
+let_go = "Fine. Please see another flat."
+
+[sellers.landlord.grumpy]
+examples = [
+  "You know what upkeep costs? {PRICE}, that's it.",
+  "I've been hearing this since morning. Fine, {PRICE}.",
+  "I also have bills to pay. Give me {PRICE}.",
+]
+greeting = "{PRICE} rupees a month. Everyone wants a flat, nobody wants to pay the rent."
+lower = "The upkeep comes out of my pocket. {PRICE}, that's it."
+firm = "It's still {PRICE}. I pay for the upkeep too."
+call_back = "Hey, listen! Listen, please! Take the flat for {PRICE}."
+warn = "That won't even pay for the paint. Tell me a proper rent."
+
+[sellers.hr]
+speaker = "ishita_en_customer"
+keyterms = ["offer", "salary", "lakh", "experience"]
+leave = "Then I'll have to say no."
+leaving = ["I have another offer then", "I'll take the other offer", "leave it", "no thanks"]
+hint = "The offer is a bit low, ma'am."
+firm_ask = "Ma'am, please make it {PRICE}."
+firm_request = "Ma'am, please raise the offer a little."
+fact_words = ["", "interview", "budget"]
+fallback_price = "It's written in the offer letter, please look."
+fallback_accept = "Great! That salary is confirmed."
+judge_examples = [
+  { say = "Can you go a little higher?", move = "reason", strength = 1, reason_type = "other" },
+  { say = "Please make it 700000", move = "offer", amount = 700000 },
+  { say = "I have five years of experience", move = "reason", strength = 3, reason_type = "experience" },
+  { say = "Another company is giving me 700000", move = "reason", strength = 3, reason_type = "another_offer" },
+  { say = "Then I'll take the other offer", move = "walk_away" },
+  { say = "Okay, I accept the offer", move = "accept" },
+  { say = "Is any increase possible at all?", move = "reason", strength = 1, reason_type = "other", hesitant = true },
+  { say = "700000 would have been nice, but it's fine if not", move = "offer", amount = 700000, hesitant = true },
+]
+
+[sellers.hr.any]
+call_back = "One minute, please listen! I'll make it {PRICE}."
+accept = "Confirmed! {PRICE} a year."
+your_call = "The offer is {PRICE}. You decide."
+agree = "Okay, {PRICE} works for me. You decide."
+ask_again = "How much do you want per year?"
+let_go = "Okay, as you wish."
+go_back = "Yes, tell me. The offer is {PRICE}."
+send_off = "Sorry, that much is not possible."
+last_price = "{PRICE} is my last offer."
+hold = "You already said that. It's still {PRICE}."
+chat = "Good question. The offer is {PRICE}."
+warn = "That's far beyond us. Be realistic, please."
+
+[sellers.hr.cheerful]
+examples = [
+  "That's a good point! Okay, I'll make it {PRICE}.",
+  "I'm glad you told me! The offer is now {PRICE}.",
+  "You came prepared! Let's make it {PRICE}.",
+]
+greeting = "Welcome! We really liked your interview. Our offer is {PRICE} rupees a year."
+lower = "I see your point! Okay, I'll make it {PRICE}."
+firm = "We really liked your interview, but the offer is still {PRICE}."
+
+[sellers.hr.hurried]
+examples = [
+  "Okay, {PRICE}. Tell me quickly, please.",
+  "Right, I'll make it {PRICE}.",
+  "Understood. The offer is now {PRICE}.",
+]
+greeting = "The offer is {PRICE} a year. Quickly please, I have another interview."
+lower = "Okay, I'll make it {PRICE}."
+firm = "It's still {PRICE}. Tell me quickly."
+
+[sellers.hr.grumpy]
+examples = [
+  "I have a budget to follow. Okay, {PRICE}.",
+  "Everyone says that. Okay, {PRICE}.",
+  "It's difficult, but I'll make it {PRICE}.",
+]
+greeting = "{PRICE} rupees a year. The budget is tight, I'm telling you now."
+lower = "The budget will suffer, but I'll make it {PRICE}."
+firm = "It's still {PRICE}. That's all the budget has."

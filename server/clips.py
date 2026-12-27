@@ -25,8 +25,11 @@ async def get(text: str, character: dict, mood: str) -> bytes:
         audio = b"".join([chunk async for chunk in sarvam.speak(text, character["speaker"], delivery, sarvam.VOICE_RATE, character["language"]["code"])])
     if not audio:
         raise RuntimeError("Bulbul sent no audio")
-    FOLDER.mkdir(exist_ok=True)
-    path.write_bytes(audio)
+    try:
+        FOLDER.mkdir(exist_ok=True)
+        path.write_bytes(audio)
+    except OSError:  # Vercel's disk is read-only.
+        logging.warning("A clip could not be saved")
     return audio
 
 

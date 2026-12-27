@@ -432,10 +432,6 @@ class SayAgain(RoundTest):
             return {**UNSURE, "move": "offer", "amount": 200}
         return {**FORM, "move": "small_talk"} if "मौसम" in line else FORM
 
-    async def asyncSetUp(self):
-        await super().asyncSetUp()
-        say_again._kept.clear()
-
     async def again(self, again_id, *lines):
         self.sent.clear()
         self.round = RoundManager(self.send_json, self.send_audio, 3, False, say_again.use(again_id))
@@ -534,21 +530,23 @@ class SayAgain(RoundTest):
         await self.again(moment["again_id"], moment["say"])
         self.assertEqual(self.round.mic_sent, 0)
 
-    async def test_ids_run_out_and_grow_old(self):
-        before = say_again.Before(3, "hurried", Round(300, 180, RULES["hurried"], 5), [])
-        again_id = say_again.keep(before)
-        self.assertEqual([bool(say_again.use(again_id)) for _ in range(6)], [True] * 5 + [False])
-        for wrong in ("nope", None, 5, [], {}):
-            self.assertIsNone(say_again.use(wrong))
-        old = say_again.keep(before)
-        say_again._kept[old].since -= say_again.KEEP_SECONDS + 1
-        say_again._kept.move_to_end(old, last=False)
-        self.assertIsNone(say_again.use(old))
-        first = say_again.keep(before)
-        for _ in range(say_again.MOST):
-            say_again.keep(before)
-        self.assertEqual(len(say_again._kept), say_again.MOST)
-        self.assertIsNone(say_again.use(first))
+    async def test_ids_work_on_any_copy_of_the_server_until_they_are_old(self):
+        before = say_again.Before(3, "hurried", Round(300, 180, RULES["hurried"], 5), ["ठीक है"])
+        with patch.dict("os.environ", SARVAM_API_KEY="one"):
+            again_id = say_again.keep(before)
+            with patch.object(say_again, "_own_secret", b"another copy"):
+                self.assertEqual(say_again.use(again_id), before)
+            with patch("time.time", return_value=time.time() + say_again.KEEP_SECONDS + 1):
+                self.assertIsNone(say_again.use(again_id))
+        with patch.dict("os.environ", SARVAM_API_KEY="two"):
+            self.assertIsNone(say_again.use(again_id))
+
+    async def test_changed_or_made_up_ids_are_refused_unread(self):
+        again_id = say_again.keep(say_again.Before(3, "hurried", Round(300, 180, RULES["hurried"], 5), []))
+        with patch("pickle.loads") as loads:
+            for wrong in ("nope", "", None, 5, [], {}, "é", again_id[:-8], again_id[:60] + "AAAA" + again_id[64:]):
+                self.assertIsNone(say_again.use(wrong))
+        loads.assert_not_called()
 
 
 class Turns(RoundTest):
@@ -719,6 +717,15 @@ class Server(unittest.TestCase):
             with self.assertRaises(WebSocketDisconnect), self.browser.websocket_connect("/ws/round", headers=headers):
                 pass
 
+    def test_the_games_own_address_is_allowed_online(self):
+        own = {"origin": "https://game.example", "host": "game.example"}
+        self.assertFalse(main.allowed(own["origin"], own["host"]))
+        with patch.object(main, "ONLINE", True), patch.object(main, "open_rounds", {1, 2, 3}):
+            with self.browser.websocket_connect("/ws/round", headers=own) as socket:
+                self.assertEqual(socket.receive_json()["reason"], "crowded")
+            for origin in ("https://other.example", "http://game.example", "", "null"):
+                self.assertFalse(main.allowed(origin, own["host"]), origin)
+
     def test_crowded(self):
         with patch.object(main, "open_rounds", {1, 2, 3}):
             with self.browser.websocket_connect("/ws/round", headers=self.GOOD) as socket:
@@ -726,7 +733,7 @@ class Server(unittest.TestCase):
 
     def test_missing_levels_are_refused_without_calling_sarvam(self):
         with patch("sarvam.listen") as listen, patch("sarvam.speak") as speak:
-            for level in ("4", "5", "6", "0", "-1", "99", "1.0", "true", "null", '"3"', "[3]"):
+            for level in ("7", "0", "-1", "99", "1.0", "true", "null", '"3"', "[3]"):
                 with self.browser.websocket_connect("/ws/round", headers=self.GOOD) as socket:
                     socket.send_text(f'{{"type": "start_round", "level": {level}, "first_ever": true}}')
                     with self.assertRaises(WebSocketDisconnect) as refused:

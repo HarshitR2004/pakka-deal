@@ -6,6 +6,7 @@ import logging
 import os
 from contextlib import asynccontextmanager
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import uvicorn
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
@@ -16,8 +17,9 @@ import clips
 import say_again
 from round_manager import LEVELS, RoundManager
 
-ORIGINS = {"http://localhost:3000", "http://localhost:8000"}
+ORIGINS = {"http://localhost:3000", "http://localhost:8000"}  # and the address the server itself is reached at, online
 MAX_ROUNDS = 3  # Sarvam allows 60 calls a minute to the 105B model, at up to two a turn
+ONLINE = "VERCEL" in os.environ
 WEB = Path(__file__).parent.parent / "web" / "out"
 
 open_rounds: set[WebSocket] = set()
@@ -31,6 +33,9 @@ async def prepare_clips() -> None:
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
+    if ONLINE:  # Every new copy of the server would pay for any missing clips. They are made when needed instead.
+        yield
+        return
     preparing = asyncio.create_task(prepare_clips())
     yield
     preparing.cancel()
@@ -39,9 +44,13 @@ async def lifespan(_: FastAPI):
 app = FastAPI(lifespan=lifespan)
 
 
+def allowed(origin: str, host: str | None) -> bool:
+    return origin in ORIGINS or (ONLINE and origin.startswith("https://") and urlsplit(origin).netloc == host)
+
+
 @app.websocket("/ws/round")
 async def play_round(socket: WebSocket) -> None:
-    if socket.headers.get("origin") not in ORIGINS:
+    if not allowed(socket.headers.get("origin", ""), socket.headers.get("host")):
         return await socket.close(1008)
     await socket.accept()
     if len(open_rounds) >= MAX_ROUNDS:

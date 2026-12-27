@@ -36,7 +36,7 @@ interface Moment {
 /** An ask that sounded unsure, so the seller came down less than they would have. */
 export interface HesitantMoment extends Moment {
   kind: "hesitant";
-  /** Rupees more that the same ask would have earned if said firmly. */
+  /** Rupees more that the same ask would have won if said firmly. */
   lost: number;
   /** The same ask in firm, polite words, for the player to say aloud. */
   say: string;
@@ -46,6 +46,7 @@ export interface HesitantMoment extends Moment {
 
 export type KeyMoment = (Moment & { kind: KeyMomentKind }) | HesitantMoment;
 
+/** The secret price is below the first one, except at levels that go up. */
 export interface Reveal {
   outcome: "deal" | "left" | "offended";
   first_price: number;
@@ -62,7 +63,7 @@ export type ClientMessage =
   | { type: "start_round"; level: LevelId; first_ever: boolean; language: LanguageCode }
   /** Opens a connection instead of `start_round`: the seller hears a hesitant line said again. */
   | { type: "say_again"; id: string }
-  /** The only way to close a deal. If the seller has just come down further, the player pays the lower price. */
+  /** The only way to close a deal. If the seller has just given in further, the player gets the better price. */
   | { type: "buy"; price: number }
   | { type: "say"; text: string }
   | { type: "playback_done"; line_id: string };

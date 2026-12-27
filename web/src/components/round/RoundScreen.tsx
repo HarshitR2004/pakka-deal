@@ -55,7 +55,9 @@ export function RoundScreen({ level, state, mic, onStart, onBuy, onSay }: RoundS
                 <Button onClick={onStart} className="self-start">
                   {text.startBargaining}
                 </Button>
-                <p>{text.howTo}</p>
+                <p>
+                  {text.howTo} {text.whenToBuy}
+                </p>
               </>
             ) : (
               <MicPanel status={mic.status} meterRef={mic.meterRef} onStart={onStart} />

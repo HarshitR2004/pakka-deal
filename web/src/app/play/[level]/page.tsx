@@ -6,9 +6,7 @@ import { en } from "@/content/text/en";
 
 export const dynamicParams = false;
 
-const playable = LEVELS.filter((level) => !level.comingSoon);
-
-export const generateStaticParams = () => playable.map(({ id }) => ({ level: String(id) }));
+export const generateStaticParams = () => LEVELS.map(({ id }) => ({ level: String(id) }));
 
 export async function generateMetadata({ params }: PageProps<"/play/[level]">): Promise<Metadata> {
   const level = getLevel(Number((await params).level));

@@ -14,8 +14,8 @@ export function PriceTrack({ first, secret, final }: PriceTrackProps) {
   const won = final === null ? 0 : Math.min(100, Math.max(0, ((first - final) / (first - secret)) * 100));
 
   return (
-    <div className="mt-7">
-      <dl className="grid grid-cols-3 gap-3 [&_dd]:font-sign [&_dd]:text-3xl sm:[&_dd]:text-4xl">
+    <div className="@container mt-7">
+      <dl className="grid grid-cols-3 gap-3 [&_dd]:font-sign [&_dd]:text-[min(2.25rem,6cqw)]">
         <div>
           <dt>{text.firstPrice}</dt>
           <dd>{rupees(first)}</dd>

@@ -38,11 +38,11 @@ async def judge(instructions: str, line: str, schema: dict) -> dict:
     return json.loads(response.choices[0].message.content)
 
 
-async def feel(line: str, questions: dict[str, str]) -> dict[str, float]:
+async def feel(line: str, questions: dict[str, str], setting: str = "A customer is bargaining with a seller in an Indian market.") -> dict[str, float]:
     """How likely each question is a yes for this line, from Prism. It answers in about 0.1 s."""
     response = await client().decisions.create(
         model="sarvam-prism",
-        state={"setting": "A customer is bargaining with a seller in an Indian market.", "customer_said": line},
+        state={"setting": setting, "customer_said" if "customer" in setting else "candidate_said": line},
         questions={name: {"type": "noul", "instructions": text} for name, text in questions.items()},
     )
     return {name: response.answers[name].noul for name in questions}

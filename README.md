@@ -6,9 +6,11 @@ Plenty of people know a price is too high and pay it anyway, because asking feel
 
 Built for the [Sarvam Year-End Hackathon](https://www.sarvam.ai/year-end-hackathon), track **Learn a New Skill**.
 
-<!-- Add the live link and the demo video here. -->
+**[Play it now](https://pakka-deal-two.vercel.app)** on a laptop, with a microphone and headphones.
 
-![The start page, with a choice of 11 languages above the sabzi seller, the jacket seller and the auto driver](docs/images/start.png)
+<!-- Add the demo video here. -->
+
+![The start page, with a choice of 11 languages above the first three stalls](docs/images/start.png)
 
 ## What makes it different
 
@@ -30,7 +32,7 @@ After the round, the game shows the hesitant line that cost you most, plays it b
 
 ## Bargain in your own language
 
-Pick a language on the start page: **Hindi, English, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil or Telugu**. All three sellers speak it, and you can mix in English as people do in a real market. The screens follow in the same script, except that Hindi keeps English screens with Hindi shop signs.
+Pick a language on the start page: **Hindi, English, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil or Telugu**. Every character speaks it, and you can mix in English as people do in a real market. The screens follow in the same script, except that Hindi keeps English screens with Hindi shop signs.
 
 ![The start page in Tamil](docs/images/tamil.png)
 
@@ -38,7 +40,7 @@ Pick a language on the start page: **Hindi, English, Bengali, Gujarati, Kannada,
 
 1. The seller names a price. His mood is never shown, so you have to hear it in his voice.
 2. You bargain by speaking. Make an offer, give a reason, or walk away with "rehne do, bhaiya" or the same in your language. You can walk away for a discount once per round.
-3. When you like the price, press **Buy for ₹X**. Speech never closes a deal, so a stray "theek hai" can't cost you.
+3. When you like the price, press **Buy for ₹X** (**Rent** with the landlord, **Accept** with the HR manager). Speech never closes a deal, so a stray "theek hai" can't cost you.
 4. You see his secret lowest price, his mood, the moment that decided the round, and your stars.
 
 Any discount earns 1 star, 60% of the possible discount earns 2, and 80% earns 3.
@@ -49,7 +51,18 @@ Any discount earns 1 star, 60% of the possible discount earns 2, and 80% earns 3
 | Hurried | Fast, short lines | One clear offer, then walk away |
 | Grumpy | Blunt words and complaints | A reason before you name a price, then walk away |
 
-Three sellers are playable: the **sabzi seller** (tomatoes, ₹80), the **jacket seller** (₹1,200) and the **auto driver** (a ride to the station, ₹300). The mobile shop, landlord and HR manager are marked "Opening soon".
+There are six levels, all open from the start:
+
+| Level | You bargain over | Starts at | You practise |
+|---|---|---|---|
+| Sabzi seller | Tomatoes, 1 kg | ₹80 | Naming a price, then walking away |
+| Jacket seller | A winter jacket | ₹1,200 | Hearing the mood, then choosing what to say |
+| Auto driver | A ride to the station | ₹300 | Saying one clear thing, fast |
+| Mobile shop | A second-hand phone | ₹12,000 | Giving specific reasons |
+| Landlord | Monthly rent | ₹18,000 | Staying calm when the number is big |
+| HR manager | A yearly salary offer | ₹6,00,000 | Asking for more instead of less |
+
+**The last level turns the game around.** With the HR manager you push the number up, and the secret is the most she can pay. The skills you used to save ₹30 on tomatoes are the ones you need for your salary.
 
 ![A round with the jacket seller, with captions on](docs/images/round.png)
 
@@ -142,6 +155,7 @@ The tests need no key and no network. The scripts in `server/checks/` test again
 ## Where things are
 
 ```text
+app.py, vercel.json  run the game on Vercel
 server/
   main.py            the web server, with one WebSocket per round
   round_manager.py   runs a round: listen, judge, price, reply, speak
@@ -161,7 +175,7 @@ web/src/
   mock/              the stand-in seller
 ```
 
-Built with Python and FastAPI, and Next.js, React and Tailwind CSS.
+Built with Python and FastAPI, and Next.js, React and Tailwind CSS. The page and the voice server run together on Vercel.
 
 ## Limits
 

@@ -104,7 +104,8 @@ class MockRound {
     this.mood = firstEver ? "cheerful" : pick(moodsOf(level.id));
     this.lines = linesFor(level.id, this.mood);
     this.rules = firstEver ? FIRST_ROUND : RULES[this.mood];
-    this.secret = firstEver ? 50 : Math.round(level.firstPrice * pick([0.56, 0.58, 0.6, 0.63, 0.65]));
+    const share = pick([0.56, 0.58, 0.6, 0.63, 0.65]);
+    this.secret = firstEver ? 50 : Math.round(level.firstPrice * (level.goesUp ? 1.8 - share : share));
     this.price = level.firstPrice;
 
     emit({ type: "round_started", item: en.sellers[level.seller].item, first_price: level.firstPrice, leave: "Rehne do" });
@@ -148,8 +149,8 @@ class MockRound {
     if (move.kind === "accept") return this.agree();
 
     const { ask, amount } = move;
-    if (amount !== null && amount >= this.price) return this.agree();
-    if (amount !== null && amount < this.secret / 2) return this.takeOffence(text);
+    if (amount !== null && this.suits(amount, this.price)) return this.agree();
+    if (amount !== null && this.isInsult(amount)) return this.takeOffence(text);
     if (this.lastPrice) return this.speak("last_price");
 
     const firm = !isHesitant(text);
@@ -170,10 +171,10 @@ class MockRound {
 
     const drop = dropFor(this.price, this.secret, this.asks, ask, this.rules);
     const next = this.price - (firm ? drop : drop * HESITANT_SHARE);
-    if (amount !== null && amount >= next) {
-      const enough = roundUp(next, this.level.priceStep);
+    if (amount !== null && this.suits(amount, next)) {
+      const enough = this.round(next);
       const lower = `Would have taken ${rupees(enough)}`;
-      if (amount > enough) this.remember("overpaid", [this.step("you", text), this.step("seller", lower)]);
+      if (amount !== enough) this.remember("overpaid", [this.step("you", text), this.step("seller", lower)]);
       this.asks += 1;
       this.price = amount;
       return this.agree();
@@ -198,7 +199,8 @@ class MockRound {
 
   /** Keeps the hesitant ask that cost the most. */
   private regret(text: string, amount: number | null, before: { price: number; asks: number }, firmPrice: number) {
-    const lost = this.shown - Math.max(roundUp(firmPrice, this.level.priceStep), amount ?? 0);
+    const firm = this.round(firmPrice);
+    const lost = Math.abs(this.shown - (amount !== null && this.suits(amount, firm) ? amount : firm));
     if (lost <= (this.hesitant?.moment.lost ?? 0)) return;
     const you = this.step("you", text);
     this.hesitant = {
@@ -244,7 +246,7 @@ class MockRound {
   }
 
   private sell(price: number) {
-    if (price < this.shown) return this.enter(this.phase);
+    if (price !== this.shown && !this.suits(price, this.shown)) return this.enter(this.phase);
     this.paid = this.shown;
     this.speak("deal", () => this.end("deal"));
   }
@@ -275,7 +277,22 @@ class MockRound {
   }
 
   private get shown() {
-    return this.paid ?? roundUp(this.price, this.level.priceStep);
+    return this.paid ?? this.round(this.price);
+  }
+
+  /** Rounds in the seller's favour. */
+  private round(price: number) {
+    const { goesUp, priceStep } = this.level;
+    return goesUp ? -roundUp(-price, priceStep) : roundUp(price, priceStep);
+  }
+
+  /** Whether the seller does at least as well with the player's number as with their own. */
+  private suits(amount: number, price: number) {
+    return this.level.goesUp ? amount <= price : amount >= price;
+  }
+
+  private isInsult(amount: number) {
+    return this.level.goesUp ? amount > this.secret * 1.5 : amount < this.secret / 2;
   }
 
   private step(who: "you" | "seller", text: string): MomentStep {

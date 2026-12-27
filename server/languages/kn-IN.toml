@@ -39,6 +39,9 @@ judge_examples = [
   { say = "ಇನ್ನೂ ಸ್ವಲ್ಪ ಕಡಿಮೆ ಇದ್ದಿದ್ರೆ ಒಳ್ಳೇದಿತ್ತು, ಆದ್ರೂ ಪರವಾಗಿಲ್ಲ", move = "reason", strength = 1, reason_type = "other", hesitant = true },
 ]
 
+# The landlord and the HR manager never bring these up. The start of a word is enough.
+private = "ಧರ್ಮ ಜಾತಿ ಹಿಂದು ಹಿಂದೂ ಮುಸ್ಲಿ ಕ್ರಿಶ್ಚ ಸಸ್ಯಾಹಾರ ಮಾಂಸ ಮದುವೆ ಗಂಡ ಹೆಂಡತಿ ಕುಟುಂಬ ಮಕ್ಕಳ ಹುಡುಗಿ ಹೆಂಗಸ ವಯಸ್ಸ ಬ್ಯಾಚುಲರ್"
+
 [shop]
 keyterms = ["last price"]
 hint = "ರೇಟು ಸ್ವಲ್ಪ ಜಾಸ್ತಿ ಆಯ್ತು, ಅಣ್ಣ."
@@ -194,3 +197,119 @@ greeting = "{PRICE} ರೂಪಾಯಿ. ಬೆಳಿಗ್ಗೆಯಿಂದ ಎ
 speaker = "darshan_kn_customer"
 fact_words = ["station ಸ್ಟೇಷನ್", "ready ರೆಡಿ", "traffic ಟ್ರಾಫಿಕ್", "gas ಗ್ಯಾಸ್"]
 fallback_accept = "ಆಯ್ತು, ಹತ್ತಿ."
+
+[sellers.phone]
+speaker = "chetan_kn_conversation"
+fact_words = ["", "ಕೆಲಸ ಓಡ್ತಾ ಆನ್", "ಬಾಡಿಗೆ"]
+fallback_accept = "ಆಯ್ತು! ಇದು ನಿಮ್ಮದು."
+
+[sellers.phone.cheerful]
+greeting = "ಬನ್ನಿ ಬನ್ನಿ! ಈ phone ನೋಡಿ, ಎಷ್ಟು ಚೆನ್ನಾಗಿ ಕೆಲಸ ಮಾಡುತ್ತೆ. ಬರೀ {PRICE} ರೂಪಾಯಿ."
+
+[sellers.phone.grumpy]
+greeting = "Phone {PRICE} ರೂಪಾಯಿ. ಬೆಳಿಗ್ಗೆಯಿಂದ ಎಲ್ಲರೂ ರೇಟು ಮಾತ್ರ ಕೇಳ್ತಿದ್ದಾರೆ."
+warn = "ಆ ರೇಟಿಗೆ charger ಕೂಡ ಬರಲ್ಲ. ಸರಿಯಾದ ರೇಟು ಹೇಳಿ."
+
+[sellers.landlord]
+speaker = "prajwal_kn_narration"
+hint = "ಬಾಡಿಗೆ ಸ್ವಲ್ಪ ಜಾಸ್ತಿ, ಸರ್."
+firm_ask = "ಸರ್, {PRICE} ರೂಪಾಯಿಗೆ ಕೊಡಿ."
+firm_request = "ಸರ್, ಬಾಡಿಗೆ ಸ್ವಲ್ಪ ಕಮ್ಮಿ ಮಾಡಿ."
+fact_words = ["", "ಬೇರೆ ಜನ", "ನಿರ್ವಹಣೆ ಪೇಂಟ್"]
+fallback_price = "ಬಾಡಿಗೆ ಮುಂದೆ ಬರೆದಿದೆ, ನೋಡಿ."
+fallback_accept = "ಆಯ್ತು! ಮನೆ ನಿಮ್ಮದು."
+
+[sellers.landlord.cheerful]
+greeting = "ಬನ್ನಿ ಬನ್ನಿ! ಮನೆ ನೋಡಿ, ಎಷ್ಟು ಬೆಳಕು! ತಿಂಗಳಿಗೆ ಬರೀ {PRICE} ರೂಪಾಯಿ."
+firm = "ಮನೆ ಎಷ್ಟು ಚೆನ್ನಾಗಿದೆ ನೋಡಿ! ಬಾಡಿಗೆ {PRICE} ರೂಪಾಯಿನೇ."
+call_back = "ಅಯ್ಯೋ, ಕೇಳಿ! ಸ್ವಲ್ಪ ಕೇಳಿ! {PRICE} ರೂಪಾಯಿಗೆ ತಗೊಳ್ಳಿ."
+warn = "ಆ ಬಾಡಿಗೆಗೆ ಯಾರೂ ಮನೆ ಕೊಡಲ್ಲ! ಸರಿಯಾದ ಬಾಡಿಗೆ ಹೇಳಿ."
+
+[sellers.landlord.hurried]
+examples = [
+  "ತಿಂಗಳಿಗೆ {PRICE} ರೂಪಾಯಿ, ಬೇಗ ಹೇಳಿ.",
+  "ಬನ್ನಿ, {PRICE} ರೂಪಾಯಿ. ಬೇರೆಯವರು ಬರ್ತಿದ್ದಾರೆ.",
+  "ತಗೊಳ್ಳಿ, {PRICE} ರೂಪಾಯಿ. ಬೇಗ ಹೇಳಿ.",
+]
+greeting = "ಮನೆ ತಿಂಗಳಿಗೆ {PRICE} ರೂಪಾಯಿ. ಬೇಗ ಹೇಳಿ, ಬೇರೆಯವರು ಬರ್ತಿದ್ದಾರೆ."
+call_back = "ಅಯ್ಯೋ, ಕೇಳಿ! ಸ್ವಲ್ಪ ಕೇಳಿ! {PRICE} ರೂಪಾಯಿಗೆ ತಗೊಳ್ಳಿ."
+send_off = "ಆಗಲ್ಲ. ಬೇರೆ ಮನೆ ನೋಡಿ."
+let_go = "ಪರವಾಗಿಲ್ಲ. ಬೇರೆ ಮನೆ ನೋಡಿ."
+
+[sellers.landlord.grumpy]
+examples = [
+  "ಪೇಂಟ್ ಖರ್ಚು ಯಾರು ಕೊಡ್ತಾರೆ? {PRICE} ರೂಪಾಯಿ, ಅಷ್ಟೇ.",
+  "ಬೆಳಿಗ್ಗೆಯಿಂದ ಇದೇ ಕೇಳ್ತಿದ್ದೀನಿ. ಸರಿ, {PRICE} ರೂಪಾಯಿ.",
+  "ನಮಗೂ ಖರ್ಚು ಇದೆ. {PRICE} ರೂಪಾಯಿ ಕೊಡಿ.",
+]
+greeting = "ತಿಂಗಳಿಗೆ {PRICE} ರೂಪಾಯಿ. ಮನೆ ಎಲ್ಲರಿಗೂ ಬೇಕು, ಬಾಡಿಗೆ ಮಾತ್ರ ಯಾರೂ ಕೊಡಲ್ಲ."
+lower = "ಮನೆ ಪೇಂಟ್ ಖರ್ಚು ನಂದೇ. {PRICE} ರೂಪಾಯಿ, ಅಷ್ಟೇ."
+firm = "{PRICE} ರೂಪಾಯಿನೇ. ಮನೆ ಖರ್ಚು ಕೂಡ ಇದೆ."
+call_back = "ಅಯ್ಯೋ, ಕೇಳಿ! ಸ್ವಲ್ಪ ಕೇಳಿ! {PRICE} ರೂಪಾಯಿಗೆ ತಗೊಳ್ಳಿ."
+warn = "ಅಷ್ಟರಲ್ಲಿ ಪೇಂಟ್ ಕೂಡ ಆಗಲ್ಲ. ಸರಿಯಾದ ಬಾಡಿಗೆ ಹೇಳಿ."
+
+[sellers.hr]
+speaker = "spoorthi_kn_customer"
+keyterms = ["offer", "salary", "lakh", "experience"]
+leave = "ಹಾಗಾದ್ರೆ ನಾನು ಬೇಡ ಅಂತ ಹೇಳಬೇಕಾಗುತ್ತೆ."
+leaving = ["ನನ್ನ ಹತ್ರ ಬೇರೆ offer ಇದೆ ಹಾಗಾದ್ರೆ", "ಹಾಗಾದ್ರೆ ಬೇಡ", "ಬೇಡ", "ಬಿಡಿ"]
+hint = "Offer ಸ್ವಲ್ಪ ಕಮ್ಮಿ, ಮೇಡಂ."
+firm_ask = "ಮೇಡಂ, {PRICE} ರೂಪಾಯಿ ಮಾಡಿ."
+firm_request = "ಮೇಡಂ, offer ಸ್ವಲ್ಪ ಜಾಸ್ತಿ ಮಾಡಿ."
+fact_words = ["", "interview ಇಂಟರ್ವ್ಯೂ ಸಂದರ್ಶನ", "budget ಬಜೆಟ್"]
+fallback_price = "Offer letter ನಲ್ಲಿ ಬರೆದಿದೆ, ನೋಡಿ."
+fallback_accept = "ತುಂಬಾ ಒಳ್ಳೇದು! ಈ salary ಪಕ್ಕಾ."
+judge_examples = [
+  { say = "ಸ್ವಲ್ಪ ಜಾಸ್ತಿ ಮಾಡಿ", move = "reason", strength = 1, reason_type = "other" },
+  { say = "700000 ರೂಪಾಯಿ ಕೊಡಿ please", move = "offer", amount = 700000 },
+  { say = "ನನಗೆ ಐದು ವರ್ಷ experience ಇದೆ", move = "reason", strength = 3, reason_type = "experience" },
+  { say = "ಬೇರೆ company 700000 ಕೊಡ್ತಿದೆ", move = "reason", strength = 3, reason_type = "another_offer" },
+  { say = "ಹಾಗಾದ್ರೆ ನಾನು ಬೇರೆ offer ತಗೋತೀನಿ", move = "walk_away" },
+  { say = "ಸರಿ, offer ಒಪ್ಪಿಗೆ", move = "accept" },
+  { say = "ಸ್ವಲ್ಪನಾದ್ರೂ ಜಾಸ್ತಿ ಆಗುತ್ತಾ?", move = "reason", strength = 1, reason_type = "other", hesitant = true },
+  { say = "700000 ಸಿಕ್ಕಿದ್ರೆ ಚೆನ್ನಾಗಿತ್ತು, ಇಲ್ಲಾಂದ್ರೂ ಪರವಾಗಿಲ್ಲ", move = "offer", amount = 700000, hesitant = true },
+]
+
+[sellers.hr.any]
+call_back = "ಒಂದ್ ನಿಮಿಷ, ಕೇಳಿ! {PRICE} ರೂಪಾಯಿ ಕೊಡ್ತೀನಿ."
+accept = "ಪಕ್ಕಾ! ವರ್ಷಕ್ಕೆ {PRICE} ರೂಪಾಯಿ."
+your_call = "Offer {PRICE} ರೂಪಾಯಿ. ನಿರ್ಧಾರ ನಿಮ್ಮದು."
+agree = "{PRICE} ರೂಪಾಯಿ ನನಗೆ ಒಪ್ಪಿಗೆ. ನಿರ್ಧಾರ ನಿಮ್ಮದು."
+ask_again = "ವರ್ಷಕ್ಕೆ ಎಷ್ಟು salary ಬೇಕು?"
+let_go = "ಪರವಾಗಿಲ್ಲ, ನಿಮ್ಮ ಇಷ್ಟ."
+go_back = "ಹೇಳಿ. Offer {PRICE} ರೂಪಾಯಿನೇ."
+send_off = "ಕ್ಷಮಿಸಿ, ಅಷ್ಟು ಆಗಲ್ಲ."
+last_price = "{PRICE} ರೂಪಾಯಿನೇ ನನ್ನ last offer."
+hold = "ಇದನ್ನ ಆಗಲೇ ಹೇಳಿದ್ರಿ. {PRICE} ರೂಪಾಯಿನೇ."
+chat = "ಒಳ್ಳೆ ಪ್ರಶ್ನೆ. Offer {PRICE} ರೂಪಾಯಿ."
+warn = "ಅಷ್ಟು budget ಇಲ್ಲ. ಸರಿಯಾಗಿ ಹೇಳಿ."
+
+[sellers.hr.cheerful]
+examples = [
+  "ನೀವು ಹೇಳೋದು ನಿಜ! {PRICE} ರೂಪಾಯಿ ಕೊಡ್ತೀನಿ.",
+  "ಒಳ್ಳೆ ವಿಷಯ ಹೇಳಿದ್ರಿ! ಈಗ offer {PRICE} ರೂಪಾಯಿ.",
+  "ಚೆನ್ನಾಗಿ ತಯಾರಾಗಿ ಬಂದಿದ್ದೀರಿ! {PRICE} ರೂಪಾಯಿ ಮಾಡ್ತೀನಿ.",
+]
+greeting = "ಬನ್ನಿ! ನಿಮ್ಮ interview ತುಂಬಾ ಇಷ್ಟ ಆಯ್ತು. ನಮ್ಮ offer ವರ್ಷಕ್ಕೆ {PRICE} ರೂಪಾಯಿ."
+lower = "ನಿಮ್ಮ ಮಾತು ಅರ್ಥ ಆಯ್ತು! {PRICE} ರೂಪಾಯಿ ಕೊಡ್ತೀನಿ."
+firm = "ನಿಮ್ಮ interview ಚೆನ್ನಾಗಿತ್ತು, ಆದ್ರೆ offer {PRICE} ರೂಪಾಯಿನೇ."
+
+[sellers.hr.hurried]
+examples = [
+  "ಸರಿ, {PRICE} ರೂಪಾಯಿ. ಬೇಗ ಹೇಳಿ.",
+  "ಅರ್ಥ ಆಯ್ತು, {PRICE} ರೂಪಾಯಿ ಕೊಡ್ತೀನಿ.",
+  "ಈಗ offer {PRICE} ರೂಪಾಯಿ.",
+]
+greeting = "Offer ವರ್ಷಕ್ಕೆ {PRICE} ರೂಪಾಯಿ. ಬೇಗ ಹೇಳಿ, ಇನ್ನೊಂದು interview ಇದೆ."
+lower = "ಸರಿ, {PRICE} ರೂಪಾಯಿ ಕೊಡ್ತೀನಿ."
+firm = "Offer {PRICE} ರೂಪಾಯಿನೇ. ಬೇಗ ಹೇಳಿ."
+
+[sellers.hr.grumpy]
+examples = [
+  "Budget ನೋಡ್ಬೇಕು. ಸರಿ, {PRICE} ರೂಪಾಯಿ.",
+  "ಎಲ್ಲರೂ ಇದೇ ಹೇಳ್ತಾರೆ. ಸರಿ, {PRICE} ರೂಪಾಯಿ.",
+  "ಕಷ್ಟ ಇದೆ, ಆದ್ರೂ {PRICE} ರೂಪಾಯಿ ಕೊಡ್ತೀನಿ.",
+]
+greeting = "ವರ್ಷಕ್ಕೆ {PRICE} ರೂಪಾಯಿ. Budget ಕಮ್ಮಿ ಇದೆ, ಮೊದಲೇ ಹೇಳ್ತೀನಿ."
+lower = "Budget ಕಷ್ಟ ಆಗುತ್ತೆ, ಆದ್ರೂ {PRICE} ರೂಪಾಯಿ ಕೊಡ್ತೀನಿ."
+firm = "{PRICE} ರೂಪಾಯಿನೇ. Budget ಅಷ್ಟೇ ಇದೆ."

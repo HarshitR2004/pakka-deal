@@ -18,7 +18,7 @@ export function LevelStall({ level, best }: LevelStallProps) {
   return (
     <li className="grid grid-rows-subgrid row-span-3">
       <div className="mx-auto w-full max-w-md self-end px-5 pt-10 lg:px-8">
-        <Stall level={level} shutter={level.comingSoon ? text.shutter : undefined}>
+        <Stall level={level}>
           <PriceTag amount={level.firstPrice} note={level.per && text.per[level.per]} />
         </Stall>
       </div>
@@ -31,13 +31,9 @@ export function LevelStall({ level, best }: LevelStallProps) {
           </div>
           <p className="mt-1 mb-5 text-lg">{teaches}</p>
           <div className="mt-auto flex min-h-12 items-center">
-            {level.comingSoon ? (
-              <p className="font-semibold text-haldi">{text.openingSoon}</p>
-            ) : (
-              <ButtonLink href={`/play/${level.id}/`} tone="rani">
-                {best === undefined ? text.startBargaining : text.playAgain}
-              </ButtonLink>
-            )}
+            <ButtonLink href={`/play/${level.id}/`} tone="rani">
+              {best === undefined ? text.startBargaining : text.playAgain}
+            </ButtonLink>
           </div>
         </div>
       </div>

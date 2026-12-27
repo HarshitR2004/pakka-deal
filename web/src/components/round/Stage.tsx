@@ -36,7 +36,7 @@ export function Stage({ level, state }: { level: Level; state: RoundState }) {
           }`}
         >
           <Stall level={level} talking={state.phase === "seller_talking"}>
-            <PriceTag key={state.price} amount={state.price} />
+            <PriceTag key={state.price} amount={state.price} note={level.per && text.per[level.per]} />
           </Stall>
         </div>
       </div>

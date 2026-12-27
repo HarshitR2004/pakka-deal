@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "fastapi",
+  "regions": ["bom1"],
+  "buildCommand": "cd web && npm ci && NEXT_PUBLIC_ROUND_URL=/ws/round npm run build",
+  "functions": {
+    "app.py": {
+      "maxDuration": 300,
+      "excludeFiles": "{docs,web/node_modules,web/.next,web/src,web/public,server/tests,server/checks}/**"
+    }
+  }
+}

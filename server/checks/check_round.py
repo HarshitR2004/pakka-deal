@@ -6,6 +6,7 @@ Start the server first (python main.py), then: python -m checks.check_round [fir
 
 "shy" plays each seller once with a hesitant ask: tomatoes repairs it, the other two say it again after the round.
 A language code, such as ta-IN, plays one round in that language with the lines the game itself suggests.
+"phone:ta-IN", "landlord:en-IN" and "hr:hi-IN" play the levels with big amounts, with a reason from level_lines.tsv.
 """
 
 import asyncio
@@ -20,6 +21,7 @@ from websockets.asyncio.client import connect
 import characters
 import sarvam
 from checks.check_language import PLAYERS
+from checks.check_levels import NAMES, samples
 from checks.check_voice import PIECE, PLAYER_DELIVERY, PLAYER_VOICE, trim_end
 from round_manager import LEVELS
 
@@ -51,6 +53,20 @@ async def play_language(code: str) -> list[float]:
     yes = next(example["say"] for example in seller["language"]["judge_examples"] if example["move"] == "accept")
     lines = [seller["firm_request"], seller["firm_ask"].replace("{PRICE}", offer), seller["language"]["leave"], yes, BUY]
     waits, _ = await talk(code, {"type": "start_round", "level": level, "first_ever": False, "language": code}, lines, code)
+    return waits
+
+
+BIG_OFFERS = {"phone": "9,500", "landlord": "15,500", "hr": "7,00,000"}
+
+
+async def play_level(name: str) -> list[float]:
+    who, code = name.split(":")
+    level, seller = next(level for level, each in LEVELS.items() if each == who), characters.load(who, code)
+    lines = [
+        samples(who, code)[5][3], seller["firm_request"], seller["firm_ask"].replace("{PRICE}", BIG_OFFERS[who]), seller["language"]["leave"],
+        "ठीक है।" if code == characters.HINDI else next(each["say"] for each in seller["language"]["judge_examples"] if each["move"] == "accept"), BUY,
+    ]
+    waits, _ = await talk(name, {"type": "start_round", "level": level, "first_ever": False, "language": code}, lines, code)
     return waits
 
 
@@ -153,8 +169,9 @@ async def talk(name: str, start: dict, lines: list[str], code: str = characters.
 
 async def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
-    names = [name for name in (*ROUNDS, *LANGUAGE_LEVELS) if name in sys.argv[1:] or name.split("-")[0] in sys.argv[1:]] or list(ROUNDS)
-    rounds = (play_language(name) if name in LANGUAGE_LEVELS else play(name) for name in names)
+    names = [name for name in (*ROUNDS, *LANGUAGE_LEVELS) if name in sys.argv[1:] or name.split("-")[0] in sys.argv[1:]] or ([] if any(":" in name for name in sys.argv) else list(ROUNDS))
+    names += [name for name in sys.argv[1:] if name.split(":")[0] in NAMES]
+    rounds = (play_level(name) if ":" in name else play_language(name) if name in LANGUAGE_LEVELS else play(name) for name in names)
     results = await asyncio.gather(*(asyncio.wait_for(each, 100) for each in rounds), return_exceptions=True)
     waits = []
     for name, result in zip(names, results):

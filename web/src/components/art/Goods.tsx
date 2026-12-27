@@ -28,8 +28,15 @@ const Jacket = ({ x, className }: { x: number; className: string }) => (
   </g>
 );
 
-/** What hangs behind the seller and what sits on the counter. Drawn in the Stall's 400 x 400 space. Sellers that aren't open yet have none. */
-export const GOODS: Partial<Record<SellerId, { wall: ReactNode; counter: ReactNode }>> = {
+const Phone = ({ x, y, className }: { x: number; y: number; className: string }) => (
+  <g transform={`translate(${x} ${y})`}>
+    <rect x="-9" y="-40" width="18" height="40" rx="4" className={className} />
+    <path d="M-2-6h4" strokeWidth="2" />
+  </g>
+);
+
+/** What hangs behind the seller and what sits on the counter. Drawn in the Stall's 400 x 400 space. */
+export const GOODS: Record<SellerId, { wall: ReactNode; counter: ReactNode }> = {
   sabzi: {
     wall: (
       <>
@@ -116,6 +123,62 @@ export const GOODS: Partial<Record<SellerId, { wall: ReactNode; counter: ReactNo
         <path d="M59 262v-12h24v12" className="fill-haldi" />
         <path d="M312 300q-14 2-14-8t14-10q22-2 30-14l14 40q-14-6-28-6z" className="fill-haldi" />
         <circle cx="304" cy="291" r="13" className="fill-neel" />
+      </>
+    ),
+  },
+  mobile: {
+    wall: (
+      <>
+        {[74, 326].map((x) => (
+          <g key={x} transform={`translate(${x} 0)`}>
+            {[186, 250].map((y, row) => (
+              <g key={y}>
+                {spots(3, 28, -28).map((at, i) => (
+                  <Phone key={at} x={at} y={y} className={["fill-haldi", "fill-malai", "fill-rani"][(i + row) % 3]} />
+                ))}
+                <rect x="-46" y={y} width="92" height="8" className="fill-malai" />
+              </g>
+            ))}
+          </g>
+        ))}
+      </>
+    ),
+    counter: (
+      <>
+        <path d="M34 314v-40h94v40z" className="fill-malai" />
+        <path d="M34 286h94" strokeWidth="2" />
+        <path d="M44 314l6-20h16l-6 20zM74 314l6-20h16l-6 20zM104 314l6-20h14l-6 20z" className="fill-mor" strokeWidth="2.5" />
+        <rect x="330" y="284" width="30" height="30" rx="5" className="fill-malai" />
+        <path d="M338 284v-9M352 284v-9" strokeWidth="4" />
+        <path d="M330 300q-22 0-20-12t-20-8q-14 8-4 20t-14 14" />
+      </>
+    ),
+  },
+  landlord: {
+    wall: (
+      <>
+        <rect x="32" y="126" width="84" height="104" className="fill-haldi" />
+        <circle cx="86" cy="172" r="17" className="fill-sindoor" />
+        <path d="M32 204q18-14 40-4t44-6v36H32z" className="fill-mehndi" />
+        <path d="M74 126v104" strokeWidth="5" />
+        <rect x="32" y="126" width="84" height="104" strokeWidth="6" />
+        <path d="M24 234h100v10H24zM24 274h100v8H24z" className="fill-malai" />
+        <path d={spots(7, 14, 32).map((x) => `M${x} 244v30`).join("")} />
+        <path d="M288 322V160q0-28 40-28t40 28v162z" className="fill-sindoor" strokeWidth="5" />
+        <path d="M328 134v188M298 176h20v46h-20zM338 176h20v46h-20zM298 240h20v46h-20zM338 240h20v46h-20z" strokeWidth="2.5" />
+        <circle cx="320" cy="232" r="4" className="fill-haldi" />
+        <circle cx="336" cy="232" r="4" className="fill-haldi" />
+      </>
+    ),
+    counter: (
+      <>
+        <path d="M34 314l10-36h62l-6 36z" className="fill-malai" />
+        <path d="M52 288h42M50 296h42M48 304h20" strokeWidth="2" />
+        <path d="M340 286h26l-4 28h-18z" fill="#c98a3a" />
+        <path d="M348 278q-5-6 0-12M359 278q-5-6 0-12" strokeWidth="2.5" />
+        <path d="M290 298h38v14h-7v-7h-6v7h-7v-7h-18z" className="fill-haldi" />
+        <circle cx="282" cy="301" r="12" className="fill-haldi" />
+        <circle cx="280" cy="301" r="3.5" className="fill-malai" />
       </>
     ),
   },

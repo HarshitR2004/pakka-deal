@@ -8,9 +8,10 @@ export interface Level {
   firstPrice: number;
   /** Follows the price on the start page, for prices that repeat. */
   per?: "month" | "year";
+  /** The player bargains the number up, not down. */
+  goesUp?: boolean;
   /** Prices are shown and spoken in steps of this many rupees. */
   priceStep: number;
-  comingSoon?: boolean;
 }
 
 export const LEVELS: Level[] = [
@@ -37,7 +38,6 @@ export const LEVELS: Level[] = [
     seller: "mobile",
     firstPrice: 12000,
     priceStep: 100,
-    comingSoon: true,
   },
   {
     id: 5,
@@ -45,15 +45,14 @@ export const LEVELS: Level[] = [
     firstPrice: 18000,
     per: "month",
     priceStep: 100,
-    comingSoon: true,
   },
   {
     id: 6,
     seller: "hr",
     firstPrice: 600000,
     per: "year",
-    priceStep: 1000,
-    comingSoon: true,
+    goesUp: true,
+    priceStep: 5000,
   },
 ];
 

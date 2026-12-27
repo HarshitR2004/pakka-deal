@@ -1,16 +1,21 @@
-"""Remembers the moment before a hesitant ask, so the player can say it again after the round. Kept in memory only."""
+"""Lets the player say a hesitant ask again after the round.
 
+The moment before the ask travels in the id itself, signed so that nobody can change it. Online, the new connection may
+reach another copy of the server, which has no memory of the round.
+"""
+
+import base64
 import copy
+import hmac
+import os
+import pickle
 import secrets
 import time
-from collections import OrderedDict
-from dataclasses import dataclass, field, replace
+from dataclasses import dataclass, replace
 
 from engine import Move, Round
 
 KEEP_SECONDS = 30 * 60
-TRIES = 5
-MOST = 200
 
 
 @dataclass(frozen=True)
@@ -37,35 +42,27 @@ class Before:
         return copy.deepcopy(self.game), list(self.recent)
 
 
-@dataclass
-class _Kept:
-    before: Before
-    tries: int = 0
-    since: float = field(default_factory=time.monotonic)
+_own_secret = secrets.token_bytes(32)
 
 
-_kept: OrderedDict[str, _Kept] = OrderedDict()
-
-
-def _drop_old() -> None:
-    while _kept and time.monotonic() - next(iter(_kept.values())).since > KEEP_SECONDS:
-        _kept.popitem(last=False)
+def _sign(body: bytes) -> bytes:
+    key = os.environ.get("SARVAM_API_KEY", "").encode() or _own_secret
+    return hmac.digest(key, b"say again" + body, "sha256")
 
 
 def keep(before: Before) -> str:
-    _drop_old()
-    while len(_kept) >= MOST:
-        _kept.popitem(last=False)
-    again_id = secrets.token_urlsafe(16)
-    _kept[again_id] = _Kept(before)
-    return again_id
+    body = pickle.dumps((time.time(), before))
+    return base64.urlsafe_b64encode(_sign(body) + body).decode()
 
 
 def use(again_id: object) -> Before | None:
-    """Uses up one try. None if the id is unknown, too old or has no tries left."""
-    _drop_old()
-    kept = _kept.get(again_id) if isinstance(again_id, str) else None
-    if not kept or kept.tries >= TRIES:
+    """None if the id is not one of ours or is too old."""
+    try:
+        signed = base64.urlsafe_b64decode(again_id)
+        signature, body = signed[:32], signed[32:]
+        if not hmac.compare_digest(signature, _sign(body)):
+            return None
+        since, before = pickle.loads(body)  # safe only because the signature is ours
+    except Exception:  # not an id at all, or from an older version of the game
         return None
-    kept.tries += 1
-    return kept.before
+    return before if time.time() - since <= KEEP_SECONDS else None

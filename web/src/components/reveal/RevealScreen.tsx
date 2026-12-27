@@ -64,7 +64,7 @@ export function RevealScreen({ level, reveal, onRetry, onReplay, children }: Rev
           <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-3">
             <Button onClick={onRetry}>{text.tryAgain}</Button>
             {missed && <p className="text-lg font-semibold">{missed}</p>}
-            {next && !next.comingSoon ? (
+            {next ? (
               <ButtonLink href={`/play/${next.id}/`} tone="haldi">
                 {fill(text.next, { SELLER: text.sellers[next.seller].title })}
               </ButtonLink>

@@ -15,6 +15,24 @@ export type LineId =
 
 type Lines = Partial<Record<LineId, string>>;
 
+const FLAT: Lines = {
+  discount: "चलिए, {PRICE} महीना दे दीजिए।",
+  callback: "अरे, सुनिए! सुनिए तो! {PRICE} महीने में ले लीजिए।",
+  last_price: "{PRICE} महीना, last price।",
+  deal: "पक्का! {PRICE} महीना। चाबी ले लीजिए।",
+};
+
+const OFFER: Lines = {
+  discount: "ठीक है, हम {PRICE} तक जा सकते हैं।",
+  callback: "अरे, रुकिए! {PRICE} में बात बन सकती है।",
+  last_price: "{PRICE} हमारा last offer है।",
+  go_back: "जी, {PRICE} का offer है।",
+  insult: "इतना तो हमारे manager को भी नहीं मिलता! ठीक से बताइए।",
+  unclear: "जी? आप कितना सोच रहे हैं?",
+  no_deal: "फिर तो बात नहीं बन पाएगी।",
+  deal: "बधाई हो! {PRICE} साल का, पक्का।",
+};
+
 /** What each seller says in their own words. The moods listed here are the ones they can be in. */
 const SELLERS: Partial<Record<LevelId, Partial<Record<Mood, Lines & { greeting: string }>>>> = {
   1: {
@@ -44,6 +62,20 @@ const SELLERS: Partial<Record<LevelId, Partial<Record<Mood, Lines & { greeting: 
       no_deal: "जाइए, बस से चले जाइए।",
       deal: "ठीक है, {PRICE}। बैठिए।",
     },
+  },
+  4: {
+    cheerful: { greeting: "आइए, आइए! फ़ोन एकदम नए जैसा है। बस {PRICE} रुपये।" },
+    grumpy: { greeting: "ये फ़ोन {PRICE} का है। चलता है, और क्या चाहिए।" },
+  },
+  5: {
+    cheerful: { ...FLAT, greeting: "आइए, बैठिए! मकान अपना ही समझिए। {PRICE} रुपये महीना।" },
+    hurried: { ...FLAT, greeting: "किराया {PRICE} महीना। जल्दी बताइए, दूसरे लोग भी देखने आ रहे हैं।" },
+    grumpy: { ...FLAT, greeting: "{PRICE} रुपये महीना। पिछले किरायेदार ने दीवारें ख़राब कर दीं।" },
+  },
+  6: {
+    cheerful: { ...OFFER, greeting: "आपसे मिलकर बहुत अच्छा लगा! हमारा offer {PRICE} रुपये साल का है।" },
+    hurried: { ...OFFER, greeting: "Offer {PRICE} साल का है। मेरी अगली meeting है, जल्दी बताइए।" },
+    grumpy: { ...OFFER, greeting: "Budget वैसे ही कम है। {PRICE} साल का, बस।" },
   },
 };
 
@@ -83,6 +115,7 @@ const MOODS: Record<Mood, Lines> = {
 
 /** The player's ask again in firm, polite words. */
 export const firmWords = (level: LevelId, amount: number | null) => {
+  if (level === 6) return amount === null ? "मुझे इससे ज़्यादा चाहिए।" : `मुझे ${amount} चाहिए।`;
   const verb = level === 3 ? "चलिए" : "दे दीजिए";
   return amount === null ? "भैया, थोड़ा कम कर दीजिए।" : `भैया, ${amount} में ${verb}।`;
 };

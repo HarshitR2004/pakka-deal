@@ -13,8 +13,7 @@ interface Costume {
 
 const TORSO = "M-78 132q0-66 46-76l20-6h24l20 6q46 10 46 76z";
 
-/** Sellers that aren't open yet have none. */
-const COSTUMES: Partial<Record<SellerId, Costume>> = {
+const COSTUMES: Record<SellerId, Costume> = {
   sabzi: {
     skin: "#b5713f",
     body: (
@@ -73,6 +72,52 @@ const COSTUMES: Partial<Record<SellerId, Costume>> = {
       </>
     ),
   },
+  mobile: {
+    skin: "#b87a48",
+    body: (
+      <>
+        <path d={TORSO} className="fill-haldi" />
+        <path d="M-50 74q-8 22-8 58M50 74q8 22 8 58" />
+        <path d="M-20 50q20 22 40 0l8 5q-28 32-56 0z" className="fill-rani" />
+        <path d="M-14 100l10-16v11h14l-10 16v-11z" className="fill-rani" />
+        <path d="M-30 74q-4-26 12-40M30 74q4-26-12-40" strokeWidth="6" />
+        <rect x="-36" y="68" width="16" height="24" rx="7" className="fill-sindoor" />
+        <rect x="20" y="68" width="16" height="24" rx="7" className="fill-sindoor" />
+      </>
+    ),
+    front: (
+      <>
+        <path d="M-37 0q-8-26 2-38q8-22 40-20q-4 4-4 6q22-4 34 14q8 14 2 38q-5-10-7-20q-30-2-44-12q-14 8-23 32z" className="fill-neel" />
+        <path d="M-36 6q4 38 36 40q32-2 36-40q-8 22-18 24h-36q-10-2-18-24z" className="fill-neel" opacity="0.3" stroke="none" />
+      </>
+    ),
+  },
+  landlord: {
+    skin: "#bd8252",
+    body: (
+      <>
+        <path d={TORSO} className="fill-malai" />
+        <path d="M-34 52q-16 30-14 80h38l-2-68zM34 52q16 30 14 80H10l2-68z" className="fill-rani" />
+        <path d="M-20 48l20 18 20-18" />
+        <path d="M0 66v66M-38 106h18" />
+        <path d="M22 100q8-6 16 0" className="stroke-haldi" />
+        <g className="fill-neel" stroke="none">
+          <circle cx="-16" cy="84" r="2.5" />
+          <circle cx="-16" cy="104" r="2.5" />
+        </g>
+      </>
+    ),
+    front: (
+      <>
+        <path d="M-35 4q-14-3-12-16q-5-12 9-17q8 5 5 17zM35 4q14-3 12-16q5-12-9-17q-8 5-5 17z" className="fill-malai" />
+        <path d="M-32-30q32-20 64 0" strokeWidth="2" />
+        <path d="M0 11q-14-6-24 6q10 6 24 0q14 6 24 0q-10-12-24-6z" className="fill-malai" />
+        <circle cx="-14" cy="-1" r="12" />
+        <circle cx="14" cy="-1" r="12" />
+        <path d="M-2-2h4M-26-3l-10-3M26-3l10-3" />
+      </>
+    ),
+  },
   hr: {
     skin: "#a8683b",
     back: <path d="M-42 6q-8-58 42-58t42 58l4 44h-92z" className="fill-neel" />,
@@ -102,9 +147,7 @@ interface SellerFigureProps {
 
 /** An SVG group centred on the seller's head. Place it inside an <svg> with a transform. */
 export function SellerFigure({ seller, expression = "neutral", talking = false }: SellerFigureProps) {
-  const costume = COSTUMES[seller];
-  if (!costume) return null;
-  const { skin, back, body, front } = costume;
+  const { skin, back, body, front } = COSTUMES[seller];
   return (
     <g fill="none" className="stroke-neel" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round">
       {back}

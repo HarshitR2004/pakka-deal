@@ -7,6 +7,9 @@ nudge = "बोलिए?"
 # The short way to walk away, shown to the player.
 leave = "Rehne do"
 
+# The landlord and the HR manager never bring these up. The start of a word is enough.
+private = "धर्म मज़हब जाति जात हिंदू हिन्दू मुस्लि मुसल सिख ईसाई शाकाहार मांस शादी विवाह पति पत्नी बीवी परिवार फ़ैमिली फैमिली बच्चे बच्चों लड़की महिला उम्र बैचलर"
+
 [sellers.sabzi_seller]
 speaker = "tarun_hi_conversational"
 keyterms = ["last price"]
@@ -197,3 +200,192 @@ chat = "बातें छोड़िए... {PRICE} लगेंगे।"
 ask_again = "क्या... किराया बोलिए, किराया।"
 let_go = "इससे कम में नहीं जाऊँगा। आपकी मर्ज़ी।"
 go_back = "फिर आ गए... {PRICE} ही लगेंगे।"
+
+[sellers.phone]
+speaker = "shubh_hi_ecomm"
+keyterms = ["last price"]
+speech = "Everyday spoken Hindi with a few English words. Always polite enough to say आप."
+hint = "Thoda zyada hai, bhaiya."
+firm_ask = "भैया, {PRICE} में दे दीजिए।"
+firm_request = "भैया, थोड़ा कम कर दीजिए।"
+fact_words = ["", "चलता चल चालू on", "rent रेंट किराया किराए किराये"]
+fallback_price = "दाम सामने लिखा है, देख लीजिए।"
+fallback_accept = "पक्का! ये आपका हुआ।"
+
+[sellers.phone.cheerful]
+examples = [
+  "अरे वाह, आप तो पूरी तैयारी से आए हैं! चलिए, {PRICE} दे दीजिए।",
+  "इतना अच्छा phone और कहाँ मिलेगा! {PRICE} में ले जाइए।",
+  "आप भी ना, बड़े पक्के customer हैं! {PRICE}, बस।",
+]
+greeting = "आइए, आइए! ये phone देखिए, एकदम मस्त चलता है। बस {PRICE} रुपये।"
+lower = "अरे, आप भी ना! चलिए, {PRICE} दे दीजिए।"
+hold = "ये तो आप पहले भी बोल चुके हैं! {PRICE} ही लगेगा जी।"
+firm = "Phone तो एकदम मस्त है ना! {PRICE} ही लगेगा जी।"
+call_back = "अरे, सुनिए! सुनिए तो! {PRICE} में ले जाइए।"
+last_price = "बस जी, {PRICE} last price। इससे कम में मैं घर क्या ले जाऊँगा!"
+warn = "इतने में तो हमें भी नहीं मिलता! ठीक दाम बोलिए।"
+send_off = "रहने दीजिए जी, इतने में नहीं हो पाएगा।"
+accept = "पक्का! {PRICE} में आपका।"
+your_call = "दाम {PRICE} है जी, आगे आपकी मर्ज़ी!"
+agree = "चलिए, {PRICE} मंज़ूर है! आगे आपकी मर्ज़ी।"
+chat = "हा हा, बातें तो होती रहेंगी! Phone {PRICE} का है, बोलिए।"
+ask_again = "क्या बोले आप? कितने में लेंगे?"
+let_go = "ठीक है जी, जैसी आपकी मर्ज़ी।"
+go_back = "हाँ हाँ, बताइए! {PRICE} में ले जाइए।"
+
+[sellers.phone.grumpy]
+examples = [
+  "दुकान का किराया कौन देगा? {PRICE}, बस।",
+  "सुबह से यही सुन रहा हूँ। चलिए, {PRICE}।",
+  "हम भी कमाने बैठे हैं। {PRICE} दीजिए।",
+]
+greeting = "Phone {PRICE} का है। सुबह से सब बस दाम ही पूछ रहे हैं।"
+lower = "दुकान का किराया भी देना होता है। {PRICE}, बस।"
+hold = "एक ही बात कितनी बार बोलेंगे? {PRICE}।"
+firm = "{PRICE} ही लगेगा। दुकान का किराया भी तो है।"
+call_back = "अरे, सुनिए! सुनिए तो! {PRICE} में ले जाइए।"
+last_price = "कह दिया ना, {PRICE}। एक रुपया कम नहीं।"
+warn = "इतने में तो charger भी नहीं आता। ठीक दाम बोलिए।"
+send_off = "जाइए, कहीं और देख लीजिए।"
+accept = "ठीक है, {PRICE}। ले जाइए।"
+your_call = "{PRICE} बोला है। लेना न लेना आपके हाथ में है।"
+agree = "ठीक है, {PRICE} ही सही। अब आप देख लीजिए।"
+chat = "बातें छोड़िए। {PRICE} का है।"
+ask_again = "क्या? दाम बोलिए, दाम।"
+let_go = "जाइए, आपकी मर्ज़ी।"
+go_back = "फिर आ गए? {PRICE} ही लगेगा।"
+
+[sellers.landlord]
+speaker = "ashutosh_hi_conversational"
+keyterms = ["advance", "parking"]
+speech = "Everyday spoken Hindi with a few English words. Always polite enough to say आप."
+hint = "Kiraya thoda zyada hai, sir."
+firm_ask = "Sir, {PRICE} में दे दीजिए।"
+firm_request = "Sir, किराया थोड़ा कम कर दीजिए।"
+fact_words = ["", "लोग", "मरम्मत रंगाई पुताई"]
+fallback_price = "किराया सामने लिखा है, देख लीजिए।"
+fallback_accept = "पक्का! Flat आपका हुआ।"
+
+[sellers.landlord.cheerful]
+examples = [
+  "अरे वाह, आप तो पूरी तैयारी से आए हैं! चलिए, {PRICE} दे दीजिए।",
+  "ऐसा flat आसानी से नहीं मिलता! {PRICE} महीना, बस।",
+  "आपसे क्या बहस करना! {PRICE} में ले लीजिए।",
+]
+greeting = "आइए, आइए! Flat देखिए, कितनी रोशनी है! बस {PRICE} रुपये महीना।"
+lower = "अरे, आप भी ना! चलिए, {PRICE} दे दीजिए।"
+hold = "ये तो आप पहले भी बोल चुके हैं! किराया {PRICE} ही है जी।"
+firm = "Flat तो कितना अच्छा है! किराया {PRICE} ही है जी।"
+call_back = "अरे, सुनिए! सुनिए तो! {PRICE} में ले लीजिए।"
+last_price = "बस जी, {PRICE} last है। इससे कम में मेरा कैसे चलेगा!"
+warn = "इतने में तो कोई flat नहीं देता! ठीक किराया बोलिए।"
+send_off = "रहने दीजिए जी, इतने में नहीं हो पाएगा।"
+accept = "पक्का! {PRICE} महीने में flat आपका।"
+your_call = "किराया {PRICE} है जी, आगे आपकी मर्ज़ी!"
+agree = "चलिए, {PRICE} मंज़ूर है! आगे आपकी मर्ज़ी।"
+chat = "हा हा, बातें तो होती रहेंगी! किराया {PRICE} है, बोलिए।"
+ask_again = "क्या बोले आप? कितना किराया देंगे?"
+let_go = "ठीक है जी, जैसी आपकी मर्ज़ी।"
+go_back = "हाँ हाँ, बताइए! {PRICE} में ले लीजिए।"
+
+[sellers.landlord.hurried]
+examples = [
+  "{PRICE} महीना, जल्दी बताइए।",
+  "चलिए, {PRICE}। और लोग आ रहे हैं।",
+  "ठीक है, {PRICE}। जल्दी सोच लीजिए।",
+]
+greeting = "Flat {PRICE} महीना है। जल्दी बताइए, और लोग आ रहे हैं।"
+lower = "ठीक है, {PRICE}। जल्दी सोच लीजिए।"
+hold = "सुन लिया। {PRICE}, जल्दी बोलिए।"
+firm = "किराया {PRICE} ही है। जल्दी बोलिए।"
+call_back = "अरे, सुनिए! सुनिए तो! {PRICE} में लीजिए।"
+last_price = "{PRICE}, last है। लेना है तो लीजिए।"
+warn = "मज़ाक का time नहीं है। सही किराया बोलिए।"
+send_off = "नहीं होगा। दूसरा flat देख लीजिए।"
+accept = "पक्का। {PRICE} महीना।"
+your_call = "किराया {PRICE} है। आप तय कीजिए।"
+agree = "ठीक है, {PRICE} मंज़ूर। आप तय कीजिए।"
+chat = "बातों का time नहीं है। {PRICE}, सोच लीजिए।"
+ask_again = "कितना? साफ़ बोलिए।"
+let_go = "ठीक है। दूसरा flat देख लीजिए।"
+go_back = "हाँ, {PRICE}। जल्दी।"
+
+[sellers.landlord.grumpy]
+examples = [
+  "मरम्मत का ख़र्चा कौन देगा? {PRICE}, बस।",
+  "सुबह से यही सुन रहा हूँ। चलिए, {PRICE}।",
+  "हमारे भी ख़र्चे हैं। {PRICE} दीजिए।",
+]
+greeting = "{PRICE} रुपये महीना। Flat सबको चाहिए, किराया कोई नहीं देना चाहता।"
+lower = "मरम्मत का ख़र्चा भी मेरा होता है। {PRICE}, बस।"
+hold = "एक ही बात कितनी बार बोलेंगे? {PRICE}।"
+firm = "किराया {PRICE} ही है। मरम्मत का ख़र्चा भी तो है।"
+call_back = "अरे, सुनिए! सुनिए तो! {PRICE} में ले लीजिए।"
+last_price = "कह दिया ना, {PRICE}। एक रुपया कम नहीं।"
+warn = "इतने में तो रंगाई भी नहीं होती। ठीक किराया बोलिए।"
+send_off = "जाइए, कोई और flat देख लीजिए।"
+accept = "ठीक है, {PRICE}। Flat आपका।"
+your_call = "{PRICE} बोला है। लेना न लेना आपके हाथ में है।"
+agree = "ठीक है, {PRICE} ही सही। अब आप देख लीजिए।"
+chat = "बातें छोड़िए। किराया {PRICE} है।"
+ask_again = "क्या? किराया बोलिए, किराया।"
+let_go = "जाइए, आपकी मर्ज़ी।"
+go_back = "फिर आ गए? {PRICE} ही लगेगा।"
+
+[sellers.hr]
+speaker = "sanchita_hi_interview"
+keyterms = ["offer", "salary", "lakh", "experience"]
+leave = "Phir mujhe mana karna padega."
+leaving = ["फिर मुझे मना करना पड़ेगा", "मेरे पास दूसरा offer है फिर", "तो फिर रहने दीजिए", "रहने दीजिए", "रहने दो"]
+speech = "Everyday spoken Hindi with a few English words. She speaks as a woman and always says आप."
+hint = "Offer thoda kam hai, ma'am."
+firm_ask = "Ma'am, {PRICE} कर दीजिए।"
+firm_request = "Ma'am, offer थोड़ा बढ़ा दीजिए।"
+fact_words = ["", "interview इंटरव्यू", "budget बजट"]
+fallback_price = "Offer letter में लिखा है, देख लीजिए।"
+fallback_accept = "बहुत अच्छा! ये salary पक्की।"
+
+[sellers.hr.any]
+call_back = "एक minute, सुनिए! {PRICE} कर देती हूँ।"
+accept = "पक्का! साल के {PRICE}।"
+your_call = "Offer {PRICE} है। फ़ैसला आपका।"
+agree = "ठीक है, {PRICE} मंज़ूर। फ़ैसला आपका।"
+ask_again = "पूरे साल की कितनी salary चाहिए?"
+let_go = "ठीक है, जैसी आपकी मर्ज़ी।"
+go_back = "हाँ, बताइए। Offer {PRICE} ही है।"
+send_off = "माफ़ कीजिए, इतना नहीं हो पाएगा।"
+last_price = "{PRICE} मेरा last offer है।"
+hold = "ये आप बता चुके हैं। {PRICE} ही।"
+chat = "अच्छी बात है। Offer {PRICE} है।"
+warn = "इतना तो budget में नहीं है। ठीक बताइए।"
+
+[sellers.hr.cheerful]
+examples = [
+  "आपकी बात में दम है! चलिए, {PRICE} कर देती हूँ।",
+  "ये तो अच्छी बात बताई आपने! अब offer {PRICE} है।",
+  "आपकी तैयारी अच्छी है! {PRICE} कर देते हैं।",
+]
+greeting = "आइए! आपका interview बहुत अच्छा लगा। हमारा offer साल के {PRICE} रुपये है।"
+lower = "आपकी बात समझ में आई! चलिए, {PRICE} कर देती हूँ।"
+firm = "हमें आपका interview अच्छा लगा, पर offer {PRICE} ही है।"
+
+[sellers.hr.hurried]
+examples = [
+  "ठीक है, {PRICE}। जल्दी बताइए।",
+  "चलिए, {PRICE} कर देती हूँ।",
+  "समझ गई। अब offer {PRICE} है।",
+]
+greeting = "Offer साल का {PRICE} है। जल्दी बताइए, मेरा अगला interview है।"
+lower = "ठीक है, {PRICE} कर देती हूँ।"
+firm = "Offer {PRICE} ही है। जल्दी बताइए।"
+
+[sellers.hr.grumpy]
+examples = [
+  "Budget देखना पड़ता है। चलिए, {PRICE}।",
+  "सब यही कहते हैं। ठीक है, {PRICE}।",
+  "मुश्किल है, पर {PRICE} कर देती हूँ।",
+]
+greeting = "साल के {PRICE} रुपये। Budget कम है, पहले ही बता देती हूँ।"
+lower = "Budget पर बात आएगी, पर {PRICE} कर देती हूँ।"
+firm = "{PRICE} ही है। Budget इतना ही है।"

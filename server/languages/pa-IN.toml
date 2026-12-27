@@ -34,6 +34,9 @@ judge_examples = [
   { say = "600 ਵਿੱਚ ਮਿਲ ਜਾਂਦਾ ਤਾਂ ਚੰਗਾ ਸੀ, ਨਹੀਂ ਤਾਂ ਕੋਈ ਗੱਲ ਨਹੀਂ", move = "offer", amount = 600, hesitant = true },
 ]
 
+# The landlord and the HR manager never bring these up. The start of a word is enough.
+private = "ਧਰਮ ਜਾਤ ਹਿੰਦੂ ਮੁਸਲ ਸਿੱਖ ਈਸਾਈ ਸ਼ਾਕਾਹਾਰ ਮੀਟ ਮਾਸ ਵਿਆਹ ਘਰਵਾਲ ਪਤਨੀ ਪਰਿਵਾਰ ਬੱਚੇ ਬੱਚਿਆਂ ਕੁੜੀ ਔਰਤ ਉਮਰ ਬੈਚਲਰ"
+
 [shop]
 keyterms = ["last price"]
 hint = "ਰੇਟ ਥੋੜ੍ਹਾ ਜ਼ਿਆਦਾ ਹੈ, ਭਾਜੀ।"
@@ -189,3 +192,119 @@ greeting = "{PRICE} ਰੁਪਏ। ਸਵੇਰ ਦੇ ਸਾਰੇ ਬੱਸ �
 speaker = "anand_pa_customer"
 fact_words = ["station ਸਟੇਸ਼ਨ", "ready ਤਿਆਰ", "traffic ਟ੍ਰੈਫਿਕ ਟਰੈਫਿਕ", "gas ਗੈਸ"]
 fallback_accept = "ਠੀਕ ਹੈ, ਬੈਠੋ।"
+
+[sellers.phone]
+speaker = "jaspal_pa_banking"
+fact_words = ["", "ਚੱਲਦਾ ਚੱਲ ਚਾਲੂ", "ਕਿਰਾਇਆ ਕਿਰਾਏ"]
+fallback_accept = "ਠੀਕ ਹੈ ਜੀ! ਇਹ ਤੁਹਾਡਾ।"
+
+[sellers.phone.cheerful]
+greeting = "ਆਓ ਜੀ ਆਓ! ਇਹ phone ਦੇਖੋ, ਕਿੰਨਾ ਵਧੀਆ ਚੱਲਦਾ ਹੈ। ਸਿਰਫ਼ {PRICE} ਰੁਪਏ।"
+
+[sellers.phone.grumpy]
+greeting = "Phone {PRICE} ਰੁਪਏ ਦਾ। ਸਵੇਰ ਦੇ ਸਾਰੇ ਬੱਸ ਰੇਟ ਹੀ ਪੁੱਛ ਰਹੇ ਨੇ।"
+warn = "ਉਸ ਰੇਟ ਤੇ ਤਾਂ charger ਵੀ ਨਹੀਂ ਆਉਂਦਾ। ਸਹੀ ਰੇਟ ਦੱਸੋ।"
+
+[sellers.landlord]
+speaker = "anand_pa_conversation"
+hint = "ਕਿਰਾਇਆ ਥੋੜ੍ਹਾ ਜ਼ਿਆਦਾ ਹੈ, ਭਾਜੀ।"
+firm_ask = "ਭਾਜੀ, {PRICE} ਰੁਪਏ ਵਿੱਚ ਦੇ ਦਿਓ।"
+firm_request = "ਭਾਜੀ, ਕਿਰਾਇਆ ਥੋੜ੍ਹਾ ਘੱਟ ਕਰੋ।"
+fact_words = ["", "ਹੋਰ ਲੋਕ", "ਮੁਰੰਮਤ ਰੰਗ"]
+fallback_price = "ਕਿਰਾਇਆ ਸਾਹਮਣੇ ਲਿਖਿਆ ਹੈ, ਦੇਖ ਲਓ।"
+fallback_accept = "ਠੀਕ ਹੈ ਜੀ! ਫਲੈਟ ਤੁਹਾਡਾ।"
+
+[sellers.landlord.cheerful]
+greeting = "ਆਓ ਜੀ ਆਓ! ਫਲੈਟ ਦੇਖੋ, ਕਿੰਨੀ ਰੌਸ਼ਨੀ ਹੈ! ਮਹੀਨੇ ਦੇ ਸਿਰਫ਼ {PRICE} ਰੁਪਏ।"
+firm = "ਪਰ ਫਲੈਟ ਕਿੰਨਾ ਵਧੀਆ ਹੈ! ਕਿਰਾਇਆ {PRICE} ਰੁਪਏ ਹੀ ਹੈ।"
+call_back = "ਸੁਣੋ ਤਾਂ ਜੀ! {PRICE} ਰੁਪਏ ਵਿੱਚ ਲੈ ਲਓ।"
+warn = "ਉਸ ਕਿਰਾਏ ਤੇ ਤਾਂ ਕੋਈ ਫਲੈਟ ਨਹੀਂ ਦਿੰਦਾ! ਕੋਈ ਸਹੀ ਕਿਰਾਇਆ ਦੱਸੋ।"
+
+[sellers.landlord.hurried]
+examples = [
+  "ਮਹੀਨੇ ਦੇ {PRICE} ਰੁਪਏ, ਛੇਤੀ ਦੱਸੋ।",
+  "ਚਲੋ, {PRICE} ਰੁਪਏ। ਹੋਰ ਲੋਕ ਆ ਰਹੇ।",
+  "ਆਹ ਲਓ, {PRICE} ਰੁਪਏ ਵਿੱਚ ਲੈ ਲਓ।",
+]
+greeting = "ਫਲੈਟ ਮਹੀਨੇ ਦਾ {PRICE} ਰੁਪਏ। ਛੇਤੀ ਦੱਸੋ, ਹੋਰ ਲੋਕ ਆ ਰਹੇ ਨੇ।"
+call_back = "ਸੁਣੋ ਤਾਂ ਜੀ! {PRICE} ਰੁਪਏ ਵਿੱਚ ਲੈ ਲਓ।"
+send_off = "ਨਹੀਂ ਹੋਣਾ। ਹੋਰ ਫਲੈਟ ਦੇਖ ਲਓ।"
+let_go = "ਠੀਕ ਹੈ। ਹੋਰ ਫਲੈਟ ਦੇਖ ਲਓ।"
+
+[sellers.landlord.grumpy]
+examples = [
+  "ਮੁਰੰਮਤ ਦਾ ਖਰਚਾ ਕੌਣ ਦੇਊ? {PRICE} ਰੁਪਏ, ਬੱਸ।",
+  "ਸਵੇਰ ਦਾ ਇਹੀ ਸੁਣ ਰਿਹਾ ਹਾਂ। ਚਲੋ, {PRICE} ਰੁਪਏ।",
+  "ਸਾਡੇ ਵੀ ਖਰਚੇ ਨੇ ਜੀ। {PRICE} ਰੁਪਏ ਦਿਓ।",
+]
+greeting = "ਮਹੀਨੇ ਦੇ {PRICE} ਰੁਪਏ। ਫਲੈਟ ਸਾਰਿਆਂ ਨੂੰ ਚਾਹੀਦਾ, ਕਿਰਾਇਆ ਕੋਈ ਨਹੀਂ ਦੇਣਾ ਚਾਹੁੰਦਾ।"
+lower = "ਮੁਰੰਮਤ ਦਾ ਖਰਚਾ ਵੀ ਮੇਰਾ ਹੁੰਦਾ। {PRICE} ਰੁਪਏ, ਬੱਸ।"
+firm = "{PRICE} ਰੁਪਏ ਹੀ। ਮੁਰੰਮਤ ਦਾ ਖਰਚਾ ਵੀ ਹੈ।"
+call_back = "ਸੁਣੋ ਤਾਂ ਜੀ! {PRICE} ਰੁਪਏ ਵਿੱਚ ਲੈ ਲਓ।"
+warn = "ਐਨੇ ਦਾ ਤਾਂ ਰੰਗ ਵੀ ਨਹੀਂ ਹੁੰਦਾ। ਸਹੀ ਕਿਰਾਇਆ ਦੱਸੋ।"
+
+[sellers.hr]
+speaker = "harpreet_pa_narration"
+keyterms = ["offer", "salary", "lakh", "experience"]
+leave = "ਫਿਰ ਮੈਨੂੰ ਨਾਂਹ ਕਰਨੀ ਪਵੇਗੀ।"
+leaving = ["ਮੇਰੇ ਕੋਲ ਹੋਰ offer ਹੈ ਫਿਰ", "ਫਿਰ ਰਹਿਣ ਦਿਓ", "ਰਹਿਣ ਦਿਓ", "ਨਹੀਂ ਚਾਹੀਦਾ"]
+hint = "Offer ਥੋੜ੍ਹਾ ਘੱਟ ਹੈ, ਮੈਡਮ।"
+firm_ask = "ਮੈਡਮ, {PRICE} ਰੁਪਏ ਕਰ ਦਿਓ।"
+firm_request = "ਮੈਡਮ, offer ਥੋੜ੍ਹਾ ਵਧਾ ਦਿਓ।"
+fact_words = ["", "interview ਇੰਟਰਵਿਊ", "budget ਬਜਟ"]
+fallback_price = "Offer letter ਵਿੱਚ ਲਿਖਿਆ ਹੈ, ਦੇਖ ਲਓ।"
+fallback_accept = "ਬਹੁਤ ਵਧੀਆ! ਇਹ salary ਪੱਕੀ।"
+judge_examples = [
+  { say = "ਥੋੜ੍ਹਾ ਵਧਾ ਦਿਓ", move = "reason", strength = 1, reason_type = "other" },
+  { say = "700000 ਰੁਪਏ ਦੇ ਦਿਓ please", move = "offer", amount = 700000 },
+  { say = "ਮੈਨੂੰ ਪੰਜ ਸਾਲ ਦਾ experience ਹੈ", move = "reason", strength = 3, reason_type = "experience" },
+  { say = "ਦੂਜੀ company 700000 ਦੇ ਰਹੀ ਹੈ", move = "reason", strength = 3, reason_type = "another_offer" },
+  { say = "ਫਿਰ ਮੈਂ ਦੂਜਾ offer ਲੈ ਲਵਾਂਗਾ", move = "walk_away" },
+  { say = "ਠੀਕ ਹੈ, offer ਮਨਜ਼ੂਰ ਹੈ", move = "accept" },
+  { say = "ਥੋੜ੍ਹਾ ਵੀ ਵਧ ਸਕਦਾ ਹੈ?", move = "reason", strength = 1, reason_type = "other", hesitant = true },
+  { say = "700000 ਮਿਲ ਜਾਂਦੇ ਤਾਂ ਚੰਗਾ ਸੀ, ਨਹੀਂ ਤਾਂ ਕੋਈ ਗੱਲ ਨਹੀਂ", move = "offer", amount = 700000, hesitant = true },
+]
+
+[sellers.hr.any]
+call_back = "ਇੱਕ ਮਿੰਟ, ਸੁਣੋ! {PRICE} ਰੁਪਏ ਦਿੰਦੀ ਹਾਂ।"
+accept = "ਪੱਕਾ! ਸਾਲ ਦੇ {PRICE} ਰੁਪਏ।"
+your_call = "Offer {PRICE} ਰੁਪਏ ਹੈ। ਫ਼ੈਸਲਾ ਤੁਹਾਡਾ।"
+agree = "{PRICE} ਰੁਪਏ ਮੈਨੂੰ ਮਨਜ਼ੂਰ। ਫ਼ੈਸਲਾ ਤੁਹਾਡਾ।"
+ask_again = "ਸਾਲ ਦੀ ਕਿੰਨੀ salary ਚਾਹੀਦੀ ਹੈ?"
+let_go = "ਕੋਈ ਗੱਲ ਨਹੀਂ, ਤੁਹਾਡੀ ਮਰਜ਼ੀ।"
+go_back = "ਹਾਂ, ਦੱਸੋ। Offer {PRICE} ਰੁਪਏ ਹੀ ਹੈ।"
+send_off = "ਮਾਫ਼ ਕਰਨਾ, ਐਨਾ ਨਹੀਂ ਹੋ ਸਕਦਾ।"
+last_price = "{PRICE} ਰੁਪਏ ਮੇਰਾ last offer ਹੈ।"
+hold = "ਇਹ ਪਹਿਲਾਂ ਵੀ ਦੱਸਿਆ। {PRICE} ਰੁਪਏ ਹੀ।"
+chat = "ਚੰਗਾ ਸਵਾਲ। Offer {PRICE} ਰੁਪਏ ਹੈ।"
+warn = "ਐਨਾ budget ਨਹੀਂ ਹੈ। ਸਹੀ ਦੱਸੋ।"
+
+[sellers.hr.cheerful]
+examples = [
+  "ਤੁਹਾਡੀ ਗੱਲ ਸਹੀ ਹੈ! {PRICE} ਰੁਪਏ ਕਰ ਦਿੰਦੀ ਹਾਂ।",
+  "ਚੰਗੀ ਗੱਲ ਦੱਸੀ! ਹੁਣ offer {PRICE} ਰੁਪਏ ਹੈ।",
+  "ਵਧੀਆ ਤਿਆਰੀ ਕਰਕੇ ਆਏ ਹੋ! {PRICE} ਰੁਪਏ ਕਰ ਦਿੰਦੀ ਹਾਂ।",
+]
+greeting = "ਆਓ ਜੀ! ਤੁਹਾਡਾ interview ਬਹੁਤ ਵਧੀਆ ਲੱਗਿਆ। ਸਾਡਾ offer ਸਾਲ ਦੇ {PRICE} ਰੁਪਏ ਹੈ।"
+lower = "ਤੁਹਾਡੀ ਗੱਲ ਸਮਝ ਆਈ! {PRICE} ਰੁਪਏ ਕਰ ਦਿੰਦੀ ਹਾਂ।"
+firm = "ਤੁਹਾਡਾ interview ਵਧੀਆ ਲੱਗਿਆ, ਪਰ offer {PRICE} ਰੁਪਏ ਹੀ ਹੈ।"
+
+[sellers.hr.hurried]
+examples = [
+  "ਚਲੋ, {PRICE} ਰੁਪਏ। ਛੇਤੀ ਦੱਸੋ।",
+  "ਸਮਝ ਗਈ, {PRICE} ਰੁਪਏ ਦਿੰਦੀ ਹਾਂ।",
+  "ਹੁਣ offer {PRICE} ਰੁਪਏ ਹੈ।",
+]
+greeting = "Offer ਸਾਲ ਦੇ {PRICE} ਰੁਪਏ ਹੈ। ਛੇਤੀ ਦੱਸੋ, ਅਗਲਾ interview ਹੈ।"
+lower = "ਚਲੋ, {PRICE} ਰੁਪਏ ਦਿੰਦੀ ਹਾਂ।"
+firm = "Offer {PRICE} ਰੁਪਏ ਹੀ ਹੈ। ਛੇਤੀ ਦੱਸੋ।"
+
+[sellers.hr.grumpy]
+examples = [
+  "Budget ਦੇਖਣਾ ਪੈਂਦਾ ਹੈ। ਚਲੋ, {PRICE} ਰੁਪਏ।",
+  "ਸਾਰੇ ਇਹੀ ਕਹਿੰਦੇ ਨੇ। ਚਲੋ, {PRICE} ਰੁਪਏ।",
+  "ਔਖਾ ਹੈ, ਪਰ {PRICE} ਰੁਪਏ ਕਰ ਦਿੰਦੀ ਹਾਂ।",
+]
+greeting = "ਸਾਲ ਦੇ {PRICE} ਰੁਪਏ। Budget ਘੱਟ ਹੈ, ਪਹਿਲਾਂ ਹੀ ਦੱਸ ਦਿੰਦੀ ਹਾਂ।"
+lower = "Budget ਔਖਾ ਹੈ, ਪਰ {PRICE} ਰੁਪਏ ਕਰ ਦਿੰਦੀ ਹਾਂ।"
+firm = "{PRICE} ਰੁਪਏ ਹੀ। Budget ਐਨਾ ਹੀ ਹੈ।"

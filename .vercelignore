@@ -1,0 +1,6 @@
+# Like .gitignore, but server/clips/ is sent too, so the sellers' recordings are not paid for again.
+.env*
+.next
+node_modules
+__pycache__
+web/out

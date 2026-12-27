@@ -23,12 +23,12 @@ import say_again
 from engine import FIRST_ROUND, RULES, Result, Round
 from replies import NUMBER_WORDS, format_price, mentions, reply
 
-LEVELS = {1: "sabzi_seller", 2: "jacket_seller", 3: "auto_driver"}
+LEVELS = {1: "sabzi_seller", 2: "jacket_seller", 3: "auto_driver", 4: "phone", 5: "landlord", 6: "hr"}
 
 NUDGE_SECONDS = 6
 LINE_SECONDS = 20
 VOICE_SECONDS = 3
-ROUND_SECONDS = 300  # an open tab must not use up credits for ever
+ROUND_SECONDS = 240  # an open tab must not use up credits for ever, and Vercel cuts a connection at 300
 AGAIN_SECONDS = 30  # to start saying a line again
 ASKS = ("offer", "reason", "both")
 MAX_FRAME = 16000
@@ -94,7 +94,7 @@ class RoundManager:
         else:
             self.mood = random.choice(list(self.character["moods"]))
             secret, rules = random.choice(self.character["secret_prices"]), RULES[self.mood]
-        self.game = Round(first, secret, rules, self.character["price_step"])
+        self.game = Round(first, secret, rules, self.character["price_step"], self.character.get("up", False))
         self.recent: list[str] = []
         if before:
             self.first_round, self.mood = None, before.mood
@@ -138,7 +138,7 @@ class RoundManager:
         """The button. Closes the deal at the price shown, even if the player pressed just before it came down."""
         if self.before or self.over or self.game.outcome or self.bought or not self.playing:
             return
-        if self.opened and type(price) is int and self.game.shown <= price <= self.game.first:
+        if self.opened and type(price) is int and price in range(min(self.game.first, self.game.shown), max(self.game.first, self.game.shown) + 1):
             self.bought = True
             self.cut_off = bool(self.speaking)
             self.playing.cancel()
@@ -308,7 +308,7 @@ class RoundManager:
         while True:
             self.words.clear()
             used = self.game.reasons
-            judging = asyncio.create_task(moves.read(heard.text, self.character, used))
+            judging = asyncio.create_task(moves.read(heard.text, self.character, used, self.game.shown))
             carrying_on = asyncio.create_task(self.words.wait())
             try:
                 await asyncio.wait({judging, carrying_on}, return_when=asyncio.FIRST_COMPLETED)
@@ -464,7 +464,7 @@ class RoundManager:
         if self.moment:
             heard, answer = self.moment
             if game.key_moment == "overpaid":
-                answer = f"Would have taken ₹{format_price(game.would_have_taken)}"
+                answer = f"Would have {'given' if game.up else 'taken'} ₹{format_price(game.would_have_taken)}"
             moment |= self._replay(heard, answer)
         costly = max(self.hesitant, key=lambda place: game.hesitant_asks[place].lost, default=None)
         if costly is not None and game.hesitant_asks[costly].lost > 0 and game.key_moment != "offended":

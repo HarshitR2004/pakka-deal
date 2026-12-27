@@ -37,8 +37,8 @@ export function starsFor(first: number, secret: number, final: number) {
   // Whole thousandths of a rupee, so exactly reaching a mark always counts.
   const won = Math.round((first - final) * 1000);
   const possible = Math.round((first - secret) * 1000);
-  if (won <= 0) return 0;
-  return 1 + STAR_MARKS.filter((mark) => won * 100 >= possible * mark).length;
+  if (won * possible <= 0) return 0;
+  return 1 + STAR_MARKS.filter((mark) => Math.abs(won) * 100 >= Math.abs(possible) * mark).length;
 }
 
 const WALK_AWAY = /रहने (दो|दीजिए)|जाने दो|छोड़ो|नहीं चाहिए|re?hne? (do|dijiye|dijie)|ja+ne do|chh?od+o|nahi+n? chahiye|leave it|forget it/i;

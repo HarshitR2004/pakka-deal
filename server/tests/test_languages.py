@@ -15,7 +15,7 @@ from replies import (
 )
 from round_manager import RoundManager, new_words
 
-SELLERS = ("sabzi_seller", "jacket_seller", "auto_driver")
+SELLERS = ("sabzi_seller", "jacket_seller", "auto_driver", "phone", "landlord", "hr")
 OTHERS = [code for code in characters.LANGUAGES if code != "hi-IN"]
 WANTED = {"greeting", *REACTIONS}
 FORM = {"move": "reason", "amount": None, "strength": 1, "reason_type": "other", "repeated": False, "rude": False, "hesitant": False}
@@ -25,6 +25,11 @@ def everyone(codes=characters.LANGUAGES):
     for code in codes:
         for name in SELLERS:
             yield code, characters.load(name, code)
+
+
+def quick(seller):
+    """The mood with the shortest lines. The phone seller is never hurried."""
+    return seller["moods"].get("hurried") or seller["moods"]["grumpy"]
 
 
 class Files(unittest.TestCase):
@@ -121,7 +126,7 @@ class Lines(unittest.TestCase):
     def test_no_line_asks_for_a_spoken_yes(self):
         for code, seller in everyone(OTHERS):
             for line in seller["language"]["asks_for_yes"]:
-                self.assertFalse(fits_language(f"{seller['moods']['hurried']['lines']['lower']} {line}?", seller["language"]), (code, line))
+                self.assertFalse(fits_language(f"{quick(seller)['lines']['lower']} {line}?", seller["language"]), (code, line))
             for line in seller["fallback"].values():
                 self.assertNotRegex(line, ASKS_FOR_YES)
 
@@ -133,7 +138,7 @@ class Lines(unittest.TestCase):
 
 class Actor(unittest.TestCase):
     def say(self, seller, reaction, line, said="..."):
-        mood = "hurried"
+        mood = "hurried" if "hurried" in seller["moods"] else "grumpy"
         with patch("sarvam.act", AsyncMock(return_value=line)) as actor:
             return asyncio.run(reply(seller, mood, Result(reaction, 225), said, [], "test")), actor.await_count
 
@@ -147,7 +152,7 @@ class Actor(unittest.TestCase):
 
     def test_lines_that_break_a_guardrail_are_replaced(self):
         for code, seller in everyone(OTHERS):
-            language, lines = seller["language"], seller["moods"]["hurried"]["lines"]
+            language, lines = seller["language"], quick(seller)["lines"]
             good = lines["lower"]
             self.assertEqual(self.say(seller, "lower", good), ((good.replace("{PRICE}", "225"), True), 1), code)
             other = "ਠੀਕ ਹੈ" if code != "pa-IN" else "சரி"
@@ -163,7 +168,7 @@ class Actor(unittest.TestCase):
             for reaction in ("ask_again", *(HOLDING if not seller["language"].get("actor_can_hold", True) else ())):
                 (line, acted), calls = self.say(seller, reaction, "x")
                 self.assertEqual((acted, calls), (False, 0), code)
-            lowering = seller["moods"]["hurried"]["lines"]["lower"]
+            lowering = quick(seller)["lines"]["lower"]
             for reaction in ("chat", "go_back"):
                 if mentions(lowering, seller["language"]["giving_in"]):
                     self.assertFalse(self.say(seller, reaction, lowering)[0][1], code)
@@ -206,7 +211,7 @@ class Understanding(unittest.TestCase):
 
     def test_suggested_lines(self):
         for code, seller in everyone(OTHERS):
-            for amount, written in ((40, "40"), (1010, "1,010")):
+            for amount, written in () if seller.get("up") else ((40, "40"), (1010, "1,010")):  # the judge reads a salary
                 self.assertEqual(self.rule(seller, seller["firm_ask"].replace("{PRICE}", written)), Move("offer", amount=amount), code)
             self.assertEqual(self.rule(seller, seller["language"]["leave"]), Move("walk_away"), code)
 
@@ -277,7 +282,7 @@ class Understanding(unittest.TestCase):
 
     def test_the_sellers_own_voice_is_ignored(self):
         for code, seller in everyone(OTHERS):
-            line = seller["moods"]["hurried"]["lines"]["lower"].replace("{PRICE}", "210")
+            line = quick(seller)["lines"]["lower"].replace("{PRICE}", "210")
             self.assertEqual(new_words(line, line, seller["language"]), 0, code)
             self.assertGreaterEqual(new_words(seller["firm_request"], line, seller["language"]), 1, code)
 

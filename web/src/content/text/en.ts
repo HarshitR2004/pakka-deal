@@ -7,9 +7,6 @@ export const en = {
     "During a round, your voice is sent to Sarvam to be turned into text. The recording for your replay stays in this tab and is gone when you close it.",
   startBargaining: "Start bargaining",
   playAgain: "Play again",
-  openingSoon: "Opening soon",
-  /** Painted on a closed shutter, so it has to be short. */
-  shutter: "जल्द आ रहे हैं",
   per: { month: "a month", year: "a year" },
   mic: {
     off: "Mic is off",
@@ -20,8 +17,8 @@ export const en = {
     retry: "Retry mic",
     help: "Check that a mic is connected, then open the site settings beside the address bar and set Microphone to Allow. The game is played by voice, so it needs the mic.",
   },
-  howTo:
-    "Bargain by speaking, in English. Polite is fine, but unsure costs you. When you like the price, press Buy.",
+  howTo: "Bargain by speaking, in English. Polite is fine, but unsure costs you.",
+  whenToBuy: "When you like the price, press Buy.",
   leaveStall: "Leave stall",
   yourSide: "Your side",
   callback: "अरे, सुनिए!",
@@ -169,6 +166,87 @@ export const en = {
       teaches: "Ask for more instead of less",
       story: "They want you. Now they have named a number.",
       item: "Salary offer",
+    },
+  },
+  /** What replaces the words above at a stall where they don't fit. */
+  own: {
+    landlord: {
+      whenToBuy: "When you like the rent, press Rent.",
+      hints: { buy: "Press Rent for {PRICE}" },
+      choice: "Press Rent to take it at {PRICE} a month, or say {SAY} to leave.",
+      buy: "Rent for {PRICE} a month",
+    },
+    hr: {
+      whenToBuy: "When you like the offer, press Accept.",
+      leaveStall: "Leave the interview",
+      status: {
+        seller_talking: "The manager is talking",
+        player_talking: "The manager is thinking it over",
+        choice: "The manager let you go",
+      },
+      hints: { buy: "Press Accept for {PRICE}" },
+      choice: "Press Accept to take {PRICE} a year, or say {SAY} to leave.",
+      buy: "Accept {PRICE} a year",
+      trouble: {
+        lost: "The line to the manager dropped. That round doesn't count, so start again.",
+        refused: "The manager isn't in the office today. Pick another stall.",
+        unreachable: "The manager hasn't come in yet. Check that the game server is running, then try again.",
+      },
+      wins: ["You took the first offer", "You got a raise", "You negotiated well", "You nailed the negotiation"],
+      offended: "The manager ended the talk",
+      left: "You left without the job",
+      firstPrice: "First offer",
+      youPaid: "You got",
+      secretPrice: "Secret limit",
+      wonShare: "You won {SHARE}% of the raise you could have had.",
+      nearMiss: "{PRICE} more would have been 3 stars.",
+      seller: "Manager",
+      moments: {
+        hesitant: {
+          reason:
+            "The manager heard the doubt and held back. The same ask, said firmly, would have got you {PRICE} more.",
+        },
+        walk_away_worked: {
+          reason: "You showed you could live without the job, so the manager called you back with a better offer.",
+        },
+        asked_too_much: {
+          reason: "The manager ran out of patience and fixed the last offer. After that, walking away doesn't help.",
+        },
+        overpaid: {
+          title: "You asked for less than you could have",
+          reason: "The manager was ready to go higher than your number, so they took it at once.",
+        },
+        never_walked_away: {
+          reason: "The offer was still moving. Walking away would have brought it up again.",
+        },
+        took_first_price: {
+          title: "You took the first offer",
+          reason: "The first offer is only where the talking starts. Even a small ask brings it up.",
+        },
+        offended: {
+          title: "The manager took offence",
+          reason: "Two asks were far above a fair salary, so the manager ended the talk.",
+        },
+      },
+      moods: {
+        cheerful: {
+          name: "Cheerful manager",
+          tactic: "Keep talking: a number, then a reason, then walk away.",
+        },
+        hurried: {
+          name: "Hurried manager",
+          tactic: "Name one clear number, then walk away. Asking twice ends the raises.",
+        },
+        grumpy: {
+          name: "Grumpy manager",
+          tactic: "Give a reason before you name a number, then walk away.",
+        },
+      },
+      again: {
+        firm: "This time you meant it. In that moment, the manager would have gone up to {PRICE}.",
+        lost: "The manager didn't hear you. Try once more.",
+        refused: "The manager has left for the day, so you can't say this one again.",
+      },
     },
   },
 };

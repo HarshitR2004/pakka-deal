@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { Shutter } from "./Shutter";
 import type { Level, SellerId } from "@/content/levels";
 import { useText } from "@/hooks/useText";
 import type { Expression } from "./Face";
@@ -22,13 +21,11 @@ interface StallProps {
   level: Level;
   expression?: Expression;
   talking?: boolean;
-  /** Painted on a closed shutter, which then hides the seller. */
-  shutter?: string;
   /** Sits on the front of the counter, usually the price. */
   children?: ReactNode;
 }
 
-export function Stall({ level, expression, talking, shutter, children }: StallProps) {
+export function Stall({ level, expression, talking, children }: StallProps) {
   const text = useText();
   const { wall, awning, sign, counter } = PAINT[level.seller];
   const goods = GOODS[level.seller];
@@ -45,21 +42,17 @@ export function Stall({ level, expression, talking, shutter, children }: StallPr
         strokeLinecap="round"
       >
         <rect x="20" y="70" width="360" height="250" className={wall} />
-        {!shutter && (
-          <>
-            {goods?.wall}
-            <g transform="translate(200 188)">
-              <SellerFigure seller={level.seller} expression={expression} talking={talking} />
-            </g>
-          </>
-        )}
+        {goods.wall}
+        <g transform="translate(200 188)">
+          <SellerFigure seller={level.seller} expression={expression} talking={talking} />
+        </g>
         <path d="M20 60v333M380 60v333" strokeWidth="9" />
         <rect x="8" y="314" width="384" height="84" className={counter} />
         <rect x="8" y="314" width="384" height="12" className="fill-haldi" />
         {PETALS.map((x) => (
           <path key={x} d={`M${x - 14} 398q0-18 14-22q14 4 14 22z`} className="fill-haldi" strokeWidth="2" />
         ))}
-        {shutter ? <Shutter label={shutter} className={wall} /> : goods?.counter}
+        {goods.counter}
         {STRIPES.map((i) => (
           <path
             key={i}

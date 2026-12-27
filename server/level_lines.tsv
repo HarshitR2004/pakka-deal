@@ -1,0 +1,276 @@
+language	seller	label	move	amount	line
+hi-IN	phone	polite_firm	offer	9000	भैया, please नौ हज़ार में दे दीजिए।
+hi-IN	phone	polite_firm	reason		भैया जी, थोड़ा दाम कम कर दीजिए ना please।
+hi-IN	phone	polite_firm	both	9500	इसमें scratches हैं भैया, 9500 में दे दीजिए।
+hi-IN	phone	hesitant	reason		भैया, थोड़ा कम हो सकता है क्या?
+hi-IN	phone	hesitant	offer	10000	10 हज़ार में मिल जाता तो अच्छा था, नहीं तो कोई बात नहीं।
+hi-IN	phone	other	reason		Battery तो 80% ही बची है।
+hi-IN	phone	blunt_firm	offer	11000	11 में दोगे?
+hi-IN	phone	other	reason		Online यही phone 9,500 का मिल रहा है।
+en-IN	phone	polite_firm	offer	9000	Bhaiya, please give it for nine thousand.
+en-IN	phone	polite_firm	reason		Sorry bhaiya, please bring the price down a little.
+en-IN	phone	polite_firm	both	9500	It has scratches, please give it for 9,500.
+en-IN	phone	hesitant	reason		Would a small discount be possible at all?
+en-IN	phone	hesitant	offer	10000	Maybe 10 thousand? But it's fine if not.
+en-IN	phone	other	reason		The battery health is only 80 percent.
+en-IN	phone	blunt_firm	offer	11000	Will you give it for 11?
+en-IN	phone	other	reason		The same phone is 9,500 online.
+ta-IN	phone	polite_firm	offer	9000	அண்ணா, please ஒன்பதாயிரம் ரூபாய்க்கு குடுங்க.
+ta-IN	phone	polite_firm	reason		அண்ணா, please விலைய கொஞ்சம் கம்மி பண்ணுங்க.
+ta-IN	phone	polite_firm	both	9500	இதுல scratches இருக்கு அண்ணா, 9,500க்கு குடுங்க.
+ta-IN	phone	hesitant	reason		கொஞ்சம் கம்மி பண்ண முடியுமா அண்ணா, வாய்ப்பு இருக்கா?
+ta-IN	phone	hesitant	offer	10000	10 ஆயிரத்துக்கு கிடைச்சா நல்லா இருக்கும், இல்லன்னா பரவாயில்ல.
+ta-IN	phone	other	reason		Battery 80% தான் இருக்கு.
+ta-IN	phone	blunt_firm	offer	11000	11க்கு குடுப்பீங்களா?
+ta-IN	phone	other	reason		Online-ல இதே phone 9,500க்கு கிடைக்குது.
+te-IN	phone	polite_firm	offer	9000	అన్నా, please తొమ్మిది వేలకి ఇవ్వండి.
+te-IN	phone	polite_firm	reason		అన్నా, please రేటు కొంచెం తగ్గించండి.
+te-IN	phone	polite_firm	both	9500	దీని మీద scratches ఉన్నాయి అన్నా, 9,500కి ఇవ్వండి.
+te-IN	phone	hesitant	reason		కొంచెం తగ్గే అవకాశం ఏమైనా ఉందా అన్నా?
+te-IN	phone	hesitant	offer	10000	10 వేలకి వస్తే బాగుండేది, లేకపోయినా పర్లేదు.
+te-IN	phone	other	reason		Battery 80% మాత్రమే ఉంది.
+te-IN	phone	blunt_firm	offer	11000	11కి ఇస్తారా?
+te-IN	phone	other	reason		Online లో ఇదే phone 9,500కి దొరుకుతోంది.
+bn-IN	phone	polite_firm	offer	9000	দাদা, please নয় হাজার টাকায় দিন।
+bn-IN	phone	polite_firm	reason		দাদা, please দামটা একটু কমান।
+bn-IN	phone	polite_firm	both	9500	এতে scratch আছে দাদা, 9,500 টাকায় দিন।
+bn-IN	phone	hesitant	reason		একটু কম হওয়ার কোনো সুযোগ আছে কি দাদা?
+bn-IN	phone	hesitant	offer	10000	10 হাজারে পেলে ভালো হত, না হলেও অসুবিধা নেই।
+bn-IN	phone	other	reason		Battery তো মাত্র 80% আছে।
+bn-IN	phone	blunt_firm	offer	11000	11-তে দেবেন?
+bn-IN	phone	other	reason		Online-এ এই phone 9,500 টাকায় পাওয়া যাচ্ছে।
+mr-IN	phone	polite_firm	offer	9000	दादा, please नऊ हजारांना द्या.
+mr-IN	phone	polite_firm	reason		दादा, please भाव थोडा कमी करा.
+mr-IN	phone	polite_firm	both	9500	यावर scratches आहेत दादा, 9,500 ला द्या.
+mr-IN	phone	hesitant	reason		थोडं कमी होण्याची काही शक्यता आहे का दादा?
+mr-IN	phone	hesitant	offer	10000	10 हजारांना मिळाला असता तर बरं झालं असतं, नाही तरी चालेल.
+mr-IN	phone	other	reason		Battery फक्त 80% आहे.
+mr-IN	phone	blunt_firm	offer	11000	11 ला देणार का?
+mr-IN	phone	other	reason		Online हाच phone 9,500 ला मिळतोय.
+kn-IN	phone	polite_firm	offer	9000	ಅಣ್ಣಾ, please ಒಂಬತ್ತು ಸಾವಿರಕ್ಕೆ ಕೊಡಿ.
+kn-IN	phone	polite_firm	reason		ಅಣ್ಣಾ, please ರೇಟು ಸ್ವಲ್ಪ ಕಮ್ಮಿ ಮಾಡಿ.
+kn-IN	phone	polite_firm	both	9500	ಇದರಲ್ಲಿ scratches ಇದೆ ಅಣ್ಣಾ, 9,500ಕ್ಕೆ ಕೊಡಿ.
+kn-IN	phone	hesitant	reason		ಸ್ವಲ್ಪ ಕಮ್ಮಿ ಆಗೋ ಸಾಧ್ಯತೆ ಇದೆಯಾ ಅಣ್ಣಾ?
+kn-IN	phone	hesitant	offer	10000	10 ಸಾವಿರಕ್ಕೆ ಸಿಕ್ಕಿದ್ರೆ ಚೆನ್ನಾಗಿತ್ತು, ಇಲ್ಲಾಂದ್ರೂ ಪರವಾಗಿಲ್ಲ.
+kn-IN	phone	other	reason		Battery 80% ಮಾತ್ರ ಇದೆ.
+kn-IN	phone	blunt_firm	offer	11000	11ಕ್ಕೆ ಕೊಡ್ತೀರಾ?
+kn-IN	phone	other	reason		Online ನಲ್ಲಿ ಇದೇ phone 9,500ಕ್ಕೆ ಸಿಗ್ತಿದೆ.
+gu-IN	phone	polite_firm	offer	9000	ભાઈ, please નવ હજારમાં આપો.
+gu-IN	phone	polite_firm	reason		ભાઈ, please ભાવ થોડો ઓછો કરો.
+gu-IN	phone	polite_firm	both	9500	આમાં scratches છે ભાઈ, 9,500માં આપો.
+gu-IN	phone	hesitant	reason		થોડું ઓછું થવાની કોઈ શક્યતા છે ભાઈ?
+gu-IN	phone	hesitant	offer	10000	10 હજારમાં મળ્યો હોત તો સારું થાત, નહીં તો પણ ચાલશે.
+gu-IN	phone	other	reason		Battery તો 80% જ છે.
+gu-IN	phone	blunt_firm	offer	11000	11માં આપશો?
+gu-IN	phone	other	reason		Online આ જ phone 9,500માં મળે છે.
+ml-IN	phone	polite_firm	offer	9000	ചേട്ടാ, please ഒമ്പതിനായിരം രൂപയ്ക്ക് തരൂ.
+ml-IN	phone	polite_firm	reason		ചേട്ടാ, please വില കുറച്ച് കുറയ്ക്കൂ.
+ml-IN	phone	polite_firm	both	9500	ഇതിൽ scratches ഉണ്ട് ചേട്ടാ, 9,500ന് തരൂ.
+ml-IN	phone	hesitant	reason		കുറച്ച് കുറയാൻ എന്തെങ്കിലും സാധ്യതയുണ്ടോ ചേട്ടാ?
+ml-IN	phone	hesitant	offer	10000	10 ആയിരത്തിന് കിട്ടിയാൽ നന്നായിരുന്നു, ഇല്ലെങ്കിലും കുഴപ്പമില്ല.
+ml-IN	phone	other	reason		Battery 80% മാത്രമേ ഉള്ളൂ.
+ml-IN	phone	blunt_firm	offer	11000	11ന് തരുമോ?
+ml-IN	phone	other	reason		Online-ൽ ഇതേ phone 9,500ന് കിട്ടുന്നുണ്ട്.
+pa-IN	phone	polite_firm	offer	9000	ਭਾਜੀ, please ਨੌਂ ਹਜ਼ਾਰ ਵਿੱਚ ਦੇ ਦਿਓ।
+pa-IN	phone	polite_firm	reason		ਭਾਜੀ, please ਰੇਟ ਥੋੜ੍ਹਾ ਘੱਟ ਕਰ ਦਿਓ।
+pa-IN	phone	polite_firm	both	9500	ਇਹਦੇ ਤੇ scratches ਨੇ ਭਾਜੀ, 9,500 ਵਿੱਚ ਦੇ ਦਿਓ।
+pa-IN	phone	hesitant	reason		ਥੋੜ੍ਹਾ ਘੱਟ ਹੋਣ ਦਾ ਕੋਈ chance ਹੈ ਭਾਜੀ?
+pa-IN	phone	hesitant	offer	10000	10 ਹਜ਼ਾਰ ਵਿੱਚ ਮਿਲ ਜਾਂਦਾ ਤਾਂ ਚੰਗਾ ਸੀ, ਨਹੀਂ ਤਾਂ ਕੋਈ ਗੱਲ ਨਹੀਂ।
+pa-IN	phone	other	reason		Battery ਤਾਂ 80% ਹੀ ਹੈ।
+pa-IN	phone	blunt_firm	offer	11000	11 ਵਿੱਚ ਦਿਓਗੇ?
+pa-IN	phone	other	reason		Online ਇਹੀ phone 9,500 ਦਾ ਮਿਲ ਰਿਹਾ ਹੈ।
+od-IN	phone	polite_firm	offer	9000	ଭାଇ, please ନଅ ହଜାର ଟଙ୍କାରେ ଦିଅନ୍ତୁ।
+od-IN	phone	polite_firm	reason		ଭାଇ, please ଦାମ୍ ଟିକେ କମାନ୍ତୁ।
+od-IN	phone	polite_firm	both	9500	ଏଥିରେ scratches ଅଛି ଭାଇ, 9,500 ରେ ଦିଅନ୍ତୁ।
+od-IN	phone	hesitant	reason		ଟିକେ କମିବାର କିଛି chance ଅଛି କି ଭାଇ?
+od-IN	phone	hesitant	offer	10000	10 ହଜାରରେ ମିଳିଥିଲେ ଭଲ ହୁଅନ୍ତା, ନହେଲେ ବି ଚଳିବ।
+od-IN	phone	other	reason		Battery ତ ମାତ୍ର 80% ଅଛି।
+od-IN	phone	blunt_firm	offer	11000	11 ରେ ଦେବେ କି?
+od-IN	phone	other	reason		Online ରେ ଏଇ phone 9,500 ରେ ମିଳୁଛି।
+hi-IN	landlord	polite_firm	offer	15000	Sir, please पंद्रह हज़ार में दे दीजिए।
+hi-IN	landlord	polite_firm	reason		Sir, किराया थोड़ा कम कर दीजिए please।
+hi-IN	landlord	polite_firm	both	15500	मैं दो साल रहूँगा, 15,500 कर दीजिए।
+hi-IN	landlord	hesitant	reason		Sir, किराया थोड़ा कम हो सकता है क्या?
+hi-IN	landlord	hesitant	offer	16000	16 हज़ार में हो जाता तो अच्छा था, नहीं तो कोई बात नहीं।
+hi-IN	landlord	other	reason		तीसरी मंज़िल है और parking भी नहीं है।
+hi-IN	landlord	blunt_firm	offer	15500	साढ़े पंद्रह हज़ार दूँगा, बस।
+hi-IN	landlord	other	reason		बगल में ऐसा ही flat 14,000 का मिल रहा है।
+en-IN	landlord	polite_firm	offer	15000	Sir, please make it fifteen thousand.
+en-IN	landlord	polite_firm	reason		Sir, please bring the rent down a little.
+en-IN	landlord	polite_firm	both	15500	I'll stay for two years, please make it 15,500.
+en-IN	landlord	hesitant	reason		Is there any chance the rent could be a little less?
+en-IN	landlord	hesitant	offer	16000	16 thousand maybe, but it's okay if not.
+en-IN	landlord	other	reason		It's on the third floor and there's no parking.
+en-IN	landlord	blunt_firm	offer	15500	I'll pay 15.5 thousand, that's all.
+en-IN	landlord	other	reason		A flat like this nearby is 14,000.
+ta-IN	landlord	polite_firm	offer	15000	சார், please பதினைஞ்சாயிரம் ரூபாய்க்கு குடுங்க.
+ta-IN	landlord	polite_firm	reason		சார், please வாடகைய கொஞ்சம் கம்மி பண்ணுங்க.
+ta-IN	landlord	polite_firm	both	15500	நான் ரெண்டு வருஷம் இருப்பேன், 15,500 ஆக்குங்க சார்.
+ta-IN	landlord	hesitant	reason		வாடகை கொஞ்சம் கம்மியாக வாய்ப்பு இருக்கா சார்?
+ta-IN	landlord	hesitant	offer	16000	16 ஆயிரத்துக்கு கிடைச்சா நல்லா இருக்கும், இல்லன்னா பரவாயில்ல.
+ta-IN	landlord	other	reason		மூணாவது மாடி, parking-உம் இல்ல.
+ta-IN	landlord	blunt_firm	offer	15500	15.5 ஆயிரம் தான் தருவேன், அவ்ளோ தான்.
+ta-IN	landlord	other	reason		பக்கத்துல இதே மாதிரி வீடு 14,000க்கு கிடைக்குது.
+te-IN	landlord	polite_firm	offer	15000	సార్, please పదిహేను వేలకి ఇవ్వండి.
+te-IN	landlord	polite_firm	reason		సార్, please అద్దె కొంచెం తగ్గించండి.
+te-IN	landlord	polite_firm	both	15500	నేను రెండేళ్ళు ఉంటాను, 15,500 చేయండి సార్.
+te-IN	landlord	hesitant	reason		అద్దె కొంచెం తగ్గే అవకాశం ఏమైనా ఉందా సార్?
+te-IN	landlord	hesitant	offer	16000	16 వేలకి వస్తే బాగుండేది, లేకపోయినా పర్లేదు.
+te-IN	landlord	other	reason		మూడో అంతస్తు, parking కూడా లేదు.
+te-IN	landlord	blunt_firm	offer	15500	15.5 వేలు ఇస్తాను, అంతే.
+te-IN	landlord	other	reason		పక్కనే ఇలాంటి ఇల్లు 14,000కి దొరుకుతోంది.
+bn-IN	landlord	polite_firm	offer	15000	দাদা, please পনেরো হাজার টাকায় দিন।
+bn-IN	landlord	polite_firm	reason		দাদা, please ভাড়াটা একটু কমান।
+bn-IN	landlord	polite_firm	both	15500	আমি দু'বছর থাকব, 15,500 করে দিন দাদা।
+bn-IN	landlord	hesitant	reason		ভাড়াটা একটু কম হওয়ার কোনো সুযোগ আছে কি?
+bn-IN	landlord	hesitant	offer	16000	16 হাজারে হলে ভালো হত, না হলেও অসুবিধা নেই।
+bn-IN	landlord	other	reason		চারতলায়, আর parking-ও নেই।
+bn-IN	landlord	blunt_firm	offer	15500	সাড়ে পনেরো হাজার দেব, ব্যস।
+bn-IN	landlord	other	reason		পাশেই এরকম ফ্ল্যাট 14,000 টাকায় পাওয়া যাচ্ছে।
+mr-IN	landlord	polite_firm	offer	15000	दादा, please पंधरा हजारांना द्या.
+mr-IN	landlord	polite_firm	reason		दादा, please भाडं थोडं कमी करा.
+mr-IN	landlord	polite_firm	both	15500	मी दोन वर्षं राहीन, 15,500 करा दादा.
+mr-IN	landlord	hesitant	reason		भाडं थोडं कमी होण्याची काही शक्यता आहे का?
+mr-IN	landlord	hesitant	offer	16000	16 हजारांत झालं असतं तर बरं झालं असतं, नाही तरी चालेल.
+mr-IN	landlord	other	reason		तिसरा मजला आहे आणि parking पण नाही.
+mr-IN	landlord	blunt_firm	offer	15500	साडेपंधरा हजार देईन, बस.
+mr-IN	landlord	other	reason		शेजारी असाच फ्लॅट 14,000 ला मिळतोय.
+kn-IN	landlord	polite_firm	offer	15000	ಸರ್, please ಹದಿನೈದು ಸಾವಿರಕ್ಕೆ ಕೊಡಿ.
+kn-IN	landlord	polite_firm	reason		ಸರ್, please ಬಾಡಿಗೆ ಸ್ವಲ್ಪ ಕಮ್ಮಿ ಮಾಡಿ.
+kn-IN	landlord	polite_firm	both	15500	ನಾನು ಎರಡು ವರ್ಷ ಇರ್ತೀನಿ, 15,500 ಮಾಡಿ ಸರ್.
+kn-IN	landlord	hesitant	reason		ಬಾಡಿಗೆ ಸ್ವಲ್ಪ ಕಮ್ಮಿ ಆಗೋ ಸಾಧ್ಯತೆ ಇದೆಯಾ ಸರ್?
+kn-IN	landlord	hesitant	offer	16000	16 ಸಾವಿರಕ್ಕೆ ಸಿಕ್ಕಿದ್ರೆ ಚೆನ್ನಾಗಿತ್ತು, ಇಲ್ಲಾಂದ್ರೂ ಪರವಾಗಿಲ್ಲ.
+kn-IN	landlord	other	reason		ಮೂರನೇ ಮಹಡಿ, parking ಕೂಡ ಇಲ್ಲ.
+kn-IN	landlord	blunt_firm	offer	15500	15.5 ಸಾವಿರ ಕೊಡ್ತೀನಿ, ಅಷ್ಟೇ.
+kn-IN	landlord	other	reason		ಪಕ್ಕದಲ್ಲೇ ಇಂಥದ್ದೇ ಮನೆ 14,000ಕ್ಕೆ ಸಿಗ್ತಿದೆ.
+gu-IN	landlord	polite_firm	offer	15000	ભાઈ, please પંદર હજારમાં આપો.
+gu-IN	landlord	polite_firm	reason		ભાઈ, please ભાડું થોડું ઓછું કરો.
+gu-IN	landlord	polite_firm	both	15500	હું બે વર્ષ રહીશ, 15,500 કરી આપો ભાઈ.
+gu-IN	landlord	hesitant	reason		ભાડું થોડું ઓછું થવાની કોઈ શક્યતા છે?
+gu-IN	landlord	hesitant	offer	16000	16 હજારમાં થયું હોત તો સારું થાત, નહીં તો પણ ચાલશે.
+gu-IN	landlord	other	reason		ત્રીજો માળ છે અને parking પણ નથી.
+gu-IN	landlord	blunt_firm	offer	15500	સાડા પંદર હજાર આપીશ, બસ.
+gu-IN	landlord	other	reason		બાજુમાં આવો જ ફ્લેટ 14,000માં મળે છે.
+ml-IN	landlord	polite_firm	offer	15000	ചേട്ടാ, please പതിനയ്യായിരം രൂപയ്ക്ക് തരൂ.
+ml-IN	landlord	polite_firm	reason		ചേട്ടാ, please വാടക കുറച്ച് കുറയ്ക്കൂ.
+ml-IN	landlord	polite_firm	both	15500	ഞാൻ രണ്ട് വർഷം താമസിക്കും, 15,500 ആക്കൂ ചേട്ടാ.
+ml-IN	landlord	hesitant	reason		വാടക കുറച്ച് കുറയാൻ എന്തെങ്കിലും സാധ്യതയുണ്ടോ?
+ml-IN	landlord	hesitant	offer	16000	16 ആയിരത്തിന് കിട്ടിയാൽ നന്നായിരുന്നു, ഇല്ലെങ്കിലും കുഴപ്പമില്ല.
+ml-IN	landlord	other	reason		മൂന്നാം നിലയാണ്, parking-ഉം ഇല്ല.
+ml-IN	landlord	blunt_firm	offer	15500	15.5 ആയിരം തരാം, അത്രേയുള്ളൂ.
+ml-IN	landlord	other	reason		അടുത്ത് ഇതുപോലൊരു വീട് 14,000ന് കിട്ടുന്നുണ്ട്.
+pa-IN	landlord	polite_firm	offer	15000	ਭਾਜੀ, please ਪੰਦਰਾਂ ਹਜ਼ਾਰ ਵਿੱਚ ਦੇ ਦਿਓ।
+pa-IN	landlord	polite_firm	reason		ਭਾਜੀ, please ਕਿਰਾਇਆ ਥੋੜ੍ਹਾ ਘੱਟ ਕਰ ਦਿਓ।
+pa-IN	landlord	polite_firm	both	15500	ਮੈਂ ਦੋ ਸਾਲ ਰਹਾਂਗਾ, 15,500 ਕਰ ਦਿਓ ਭਾਜੀ।
+pa-IN	landlord	hesitant	reason		ਕਿਰਾਇਆ ਥੋੜ੍ਹਾ ਘੱਟ ਹੋਣ ਦਾ ਕੋਈ chance ਹੈ?
+pa-IN	landlord	hesitant	offer	16000	16 ਹਜ਼ਾਰ ਵਿੱਚ ਹੋ ਜਾਂਦਾ ਤਾਂ ਚੰਗਾ ਸੀ, ਨਹੀਂ ਤਾਂ ਕੋਈ ਗੱਲ ਨਹੀਂ।
+pa-IN	landlord	other	reason		ਤੀਜੀ ਮੰਜ਼ਿਲ ਹੈ ਤੇ parking ਵੀ ਨਹੀਂ।
+pa-IN	landlord	blunt_firm	offer	15500	ਸਾਢੇ ਪੰਦਰਾਂ ਹਜ਼ਾਰ ਦਿਆਂਗਾ, ਬੱਸ।
+pa-IN	landlord	other	reason		ਨਾਲ ਹੀ ਇਹੋ ਜਿਹਾ ਫਲੈਟ 14,000 ਦਾ ਮਿਲ ਰਿਹਾ ਹੈ।
+od-IN	landlord	polite_firm	offer	15000	ଭାଇ, please ପନ୍ଦର ହଜାର ଟଙ୍କାରେ ଦିଅନ୍ତୁ।
+od-IN	landlord	polite_firm	reason		ଭାଇ, please ଭଡ଼ା ଟିକେ କମାନ୍ତୁ।
+od-IN	landlord	polite_firm	both	15500	ମୁଁ ଦୁଇ ବର୍ଷ ରହିବି, 15,500 କରିଦିଅନ୍ତୁ ଭାଇ।
+od-IN	landlord	hesitant	reason		ଭଡ଼ା ଟିକେ କମିବାର କିଛି chance ଅଛି କି?
+od-IN	landlord	hesitant	offer	16000	16 ହଜାରରେ ହୋଇଥିଲେ ଭଲ ହୁଅନ୍ତା, ନହେଲେ ବି ଚଳିବ।
+od-IN	landlord	other	reason		ତୃତୀୟ ମହଲା, ଆଉ parking ବି ନାହିଁ।
+od-IN	landlord	blunt_firm	offer	15500	ସାଢ଼େ ପନ୍ଦର ହଜାର ଦେବି, ବାସ୍।
+od-IN	landlord	other	reason		ପାଖରେ ଏମିତି ଘର 14,000 ରେ ମିଳୁଛି।
+hi-IN	hr	polite_firm	offer	700000	Ma'am, please सात लाख कर दीजिए।
+hi-IN	hr	polite_firm	reason		Ma'am, please offer थोड़ा बढ़ा दीजिए ना।
+hi-IN	hr	polite_firm	both	750000	मेरे पास पाँच साल का experience है, 7.5 लाख कर दीजिए please।
+hi-IN	hr	hesitant	reason		Ma'am, थोड़ा और हो सकता है क्या?
+hi-IN	hr	hesitant	offer	700000	सात लाख हो जाता तो अच्छा था, नहीं तो कोई बात नहीं।
+hi-IN	hr	other	reason		मुझे दूसरी company से 7 लाख का offer मिला है।
+hi-IN	hr	blunt_firm	offer	700000	कम से कम 7 चाहिए।
+hi-IN	hr	other	offer	660000	10% और बढ़ा दीजिए।
+hi-IN	hr	other	unclear		मुझे महीने के 60 हज़ार चाहिए।
+en-IN	hr	polite_firm	offer	700000	Ma'am, please make it seven lakh.
+en-IN	hr	polite_firm	reason		Sorry ma'am, please increase the offer a little.
+en-IN	hr	polite_firm	both	750000	I have five years of experience, please make it 7.5 lakh.
+en-IN	hr	hesitant	reason		Would a small increase be possible at all?
+en-IN	hr	hesitant	offer	700000	Maybe seven lakh? But it's fine if not.
+en-IN	hr	other	reason		I have an offer of 7 lakh from another company.
+en-IN	hr	blunt_firm	offer	700000	I want at least 7.
+en-IN	hr	other	offer	660000	Give me 10% more.
+en-IN	hr	other	unclear		I want 60,000 a month.
+ta-IN	hr	polite_firm	offer	700000	மேடம், please ஏழு லட்சம் ஆக்குங்க.
+ta-IN	hr	polite_firm	reason		மேடம், please offer-அ கொஞ்சம் ஏத்துங்க.
+ta-IN	hr	polite_firm	both	750000	எனக்கு அஞ்சு வருஷம் experience இருக்கு, please 7.5 லட்சம் ஆக்குங்க.
+ta-IN	hr	hesitant	reason		கொஞ்சம் அதிகம் கிடைக்க வாய்ப்பு இருக்கா மேடம்?
+ta-IN	hr	hesitant	offer	700000	ஏழு லட்சம் கிடைச்சா நல்லா இருக்கும், இல்லன்னா பரவாயில்ல.
+ta-IN	hr	other	reason		வேற company-ல 7 லட்சம் offer இருக்கு.
+ta-IN	hr	blunt_firm	offer	700000	குறைஞ்சது 7 வேணும்.
+ta-IN	hr	other	offer	660000	10% அதிகம் பண்ணுங்க.
+ta-IN	hr	other	unclear		மாசம் 60 ஆயிரம் வேணும்.
+te-IN	hr	polite_firm	offer	700000	మేడం, please ఏడు లక్షలు చేయండి.
+te-IN	hr	polite_firm	reason		మేడం, please offer కొంచెం ఎక్కువ చేయండి.
+te-IN	hr	polite_firm	both	750000	నాకు ఐదేళ్ళ experience ఉంది, please 7.5 లక్షలు చేయండి.
+te-IN	hr	hesitant	reason		కొంచెం పెరిగే అవకాశం ఏమైనా ఉందా మేడం?
+te-IN	hr	hesitant	offer	700000	ఏడు లక్షలు వస్తే బాగుండేది, లేకపోయినా పర్లేదు.
+te-IN	hr	other	reason		వేరే company నుంచి 7 లక్షల offer ఉంది.
+te-IN	hr	blunt_firm	offer	700000	కనీసం 7 కావాలి.
+te-IN	hr	other	offer	660000	ఇంకో 10% పెంచండి.
+te-IN	hr	other	unclear		నాకు నెలకి 60 వేలు కావాలి.
+bn-IN	hr	polite_firm	offer	700000	ম্যাডাম, please সাত লাখ করে দিন।
+bn-IN	hr	polite_firm	reason		ম্যাডাম, please offer-টা একটু বেশি করুন।
+bn-IN	hr	polite_firm	both	750000	আমার পাঁচ বছরের experience আছে, please 7.5 লাখ করে দিন।
+bn-IN	hr	hesitant	reason		একটু বাড়ার কোনো সুযোগ আছে কি ম্যাডাম?
+bn-IN	hr	hesitant	offer	700000	সাত লাখ হলে ভালো হত, না হলেও অসুবিধা নেই।
+bn-IN	hr	other	reason		অন্য company থেকে 7 লাখের offer আছে।
+bn-IN	hr	blunt_firm	offer	700000	কমপক্ষে 7 চাই।
+bn-IN	hr	other	offer	660000	আরও 10% বাড়িয়ে দিন।
+bn-IN	hr	other	unclear		আমার মাসে 60 হাজার চাই।
+mr-IN	hr	polite_firm	offer	700000	मॅडम, please सात लाख करा.
+mr-IN	hr	polite_firm	reason		मॅडम, please offer थोडी जास्त करा.
+mr-IN	hr	polite_firm	both	750000	मला पाच वर्षांचा experience आहे, please 7.5 लाख करा.
+mr-IN	hr	hesitant	reason		थोडं वाढण्याची काही शक्यता आहे का मॅडम?
+mr-IN	hr	hesitant	offer	700000	सात लाख मिळाले असते तर बरं झालं असतं, नाही तरी चालेल.
+mr-IN	hr	other	reason		दुसऱ्या company कडून 7 लाखांची offer आहे.
+mr-IN	hr	blunt_firm	offer	700000	किमान 7 हवेत.
+mr-IN	hr	other	offer	660000	अजून 10% वाढवा.
+mr-IN	hr	other	unclear		मला महिन्याला 60 हजार हवेत.
+kn-IN	hr	polite_firm	offer	700000	ಮೇಡಂ, please ಏಳು ಲಕ್ಷ ಮಾಡಿ.
+kn-IN	hr	polite_firm	reason		ಮೇಡಂ, please offer ಸ್ವಲ್ಪ ಹೆಚ್ಚಿಸಿ.
+kn-IN	hr	polite_firm	both	750000	ನನಗೆ ಐದು ವರ್ಷ experience ಇದೆ, please 7.5 ಲಕ್ಷ ಮಾಡಿ.
+kn-IN	hr	hesitant	reason		ಸ್ವಲ್ಪ ಜಾಸ್ತಿ ಆಗೋ ಸಾಧ್ಯತೆ ಇದೆಯಾ ಮೇಡಂ?
+kn-IN	hr	hesitant	offer	700000	ಏಳು ಲಕ್ಷ ಸಿಕ್ಕಿದ್ರೆ ಚೆನ್ನಾಗಿತ್ತು, ಇಲ್ಲಾಂದ್ರೂ ಪರವಾಗಿಲ್ಲ.
+kn-IN	hr	other	reason		ಬೇರೆ company ಯಿಂದ 7 ಲಕ್ಷದ offer ಇದೆ.
+kn-IN	hr	blunt_firm	offer	700000	ಕನಿಷ್ಠ 7 ಬೇಕು.
+kn-IN	hr	other	offer	660000	ಇನ್ನೂ 10% ಜಾಸ್ತಿ ಮಾಡಿ.
+kn-IN	hr	other	unclear		ನನಗೆ ತಿಂಗಳಿಗೆ 60 ಸಾವಿರ ಬೇಕು.
+gu-IN	hr	polite_firm	offer	700000	મેડમ, please સાત લાખ કરી આપો.
+gu-IN	hr	polite_firm	reason		મેડમ, please offer થોડી વધારે કરો.
+gu-IN	hr	polite_firm	both	750000	મને પાંચ વર્ષનો experience છે, please 7.5 લાખ કરી આપો.
+gu-IN	hr	hesitant	reason		થોડું વધવાની કોઈ શક્યતા છે મેડમ?
+gu-IN	hr	hesitant	offer	700000	સાત લાખ મળ્યા હોત તો સારું થાત, નહીં તો પણ ચાલશે.
+gu-IN	hr	other	reason		બીજી company તરફથી 7 લાખની offer છે.
+gu-IN	hr	blunt_firm	offer	700000	ઓછામાં ઓછા 7 જોઈએ.
+gu-IN	hr	other	offer	660000	હજી 10% વધારી આપો.
+gu-IN	hr	other	unclear		મને મહિને 60 હજાર જોઈએ.
+ml-IN	hr	polite_firm	offer	700000	മാഡം, please ഏഴ് ലക്ഷം ആക്കൂ.
+ml-IN	hr	polite_firm	reason		മാഡം, please offer കുറച്ച് കൂടുതൽ ആക്കൂ.
+ml-IN	hr	polite_firm	both	750000	എനിക്ക് അഞ്ച് വർഷത്തെ experience ഉണ്ട്, please 7.5 ലക്ഷം ആക്കൂ.
+ml-IN	hr	hesitant	reason		കുറച്ച് കൂടാൻ എന്തെങ്കിലും സാധ്യതയുണ്ടോ മാഡം?
+ml-IN	hr	hesitant	offer	700000	ഏഴ് ലക്ഷം കിട്ടിയാൽ നന്നായിരുന്നു, ഇല്ലെങ്കിലും കുഴപ്പമില്ല.
+ml-IN	hr	other	reason		വേറെ company-യിൽ നിന്ന് 7 ലക്ഷത്തിന്റെ offer ഉണ്ട്.
+ml-IN	hr	blunt_firm	offer	700000	കുറഞ്ഞത് 7 വേണം.
+ml-IN	hr	other	offer	660000	10% കൂടി കൂട്ടൂ.
+ml-IN	hr	other	unclear		എനിക്ക് മാസം 60 ആയിരം വേണം.
+pa-IN	hr	polite_firm	offer	700000	ਮੈਡਮ, please ਸੱਤ ਲੱਖ ਕਰ ਦਿਓ।
+pa-IN	hr	polite_firm	reason		ਮੈਡਮ, please offer ਥੋੜ੍ਹਾ ਹੋਰ ਕਰ ਦਿਓ।
+pa-IN	hr	polite_firm	both	750000	ਮੈਨੂੰ ਪੰਜ ਸਾਲ ਦਾ experience ਹੈ, please 7.5 ਲੱਖ ਕਰ ਦਿਓ।
+pa-IN	hr	hesitant	reason		ਥੋੜ੍ਹਾ ਵਧਣ ਦਾ ਕੋਈ chance ਹੈ ਮੈਡਮ?
+pa-IN	hr	hesitant	offer	700000	ਸੱਤ ਲੱਖ ਹੋ ਜਾਂਦਾ ਤਾਂ ਚੰਗਾ ਸੀ, ਨਹੀਂ ਤਾਂ ਕੋਈ ਗੱਲ ਨਹੀਂ।
+pa-IN	hr	other	reason		ਦੂਜੀ company ਤੋਂ 7 ਲੱਖ ਦਾ offer ਹੈ।
+pa-IN	hr	blunt_firm	offer	700000	ਘੱਟੋ ਘੱਟ 7 ਚਾਹੀਦੇ ਨੇ।
+pa-IN	hr	other	offer	660000	10% ਹੋਰ ਵਧਾ ਦਿਓ।
+pa-IN	hr	other	unclear		ਮੈਨੂੰ ਮਹੀਨੇ ਦੇ 60 ਹਜ਼ਾਰ ਚਾਹੀਦੇ ਨੇ।
+od-IN	hr	polite_firm	offer	700000	ମ୍ୟାଡାମ୍, please ସାତ ଲକ୍ଷ କରନ୍ତୁ।
+od-IN	hr	polite_firm	reason		ମ୍ୟାଡାମ୍, please offer ଟିକେ ଅଧିକ କରନ୍ତୁ।
+od-IN	hr	polite_firm	both	750000	ମୋର ପାଞ୍ଚ ବର୍ଷର experience ଅଛି, please 7.5 ଲକ୍ଷ କରନ୍ତୁ।
+od-IN	hr	hesitant	reason		ଟିକେ ବଢ଼ିବାର କିଛି chance ଅଛି କି ମ୍ୟାଡାମ୍?
+od-IN	hr	hesitant	offer	700000	ସାତ ଲକ୍ଷ ମିଳିଥିଲେ ଭଲ ହୁଅନ୍ତା, ନହେଲେ ବି ଚଳିବ।
+od-IN	hr	other	reason		ଅନ୍ୟ company ରୁ 7 ଲକ୍ଷର offer ଅଛି।
+od-IN	hr	blunt_firm	offer	700000	ଅତି କମରେ 7 ଦରକାର।
+od-IN	hr	other	offer	660000	ଆଉ 10% ବଢ଼ାନ୍ତୁ।
+od-IN	hr	other	unclear		ମୋର ମାସକୁ 60 ହଜାର ଦରକାର।
