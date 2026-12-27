@@ -11,7 +11,7 @@ import { useText } from "@/hooks/useText";
 import { shortOfThreeStars } from "@/lib/bargain";
 import { fill, rupees } from "@/lib/format";
 import type { Reveal } from "@/lib/protocol";
-import { KeyMoment, type KeyMomentProps } from "./KeyMoment";
+import { KeyMoment } from "./KeyMoment";
 import { PriceTrack } from "./PriceTrack";
 
 function headline({ outcome, stars }: Reveal, text: Text) {
@@ -34,12 +34,11 @@ interface RevealScreenProps {
   level: Level;
   reveal: Reveal;
   onRetry: () => void;
-  onReplay: KeyMomentProps["onReplay"];
   /** Sits under the key moment. */
   children?: ReactNode;
 }
 
-export function RevealScreen({ level, reveal, onRetry, onReplay, children }: RevealScreenProps) {
+export function RevealScreen({ level, reveal, onRetry, children }: RevealScreenProps) {
   const text = useText();
   const [player] = usePlayer();
   const { title, item } = text.sellers[level.seller];
@@ -91,7 +90,7 @@ export function RevealScreen({ level, reveal, onRetry, onReplay, children }: Rev
         </article>
 
         <div className="flex flex-col gap-9 text-malai">
-          <KeyMoment moment={reveal.key_moment} onReplay={onReplay} />
+          <KeyMoment moment={reveal.key_moment} />
           {children}
           <section className="flex items-center gap-5">
             <svg viewBox="-62 -62 124 124" aria-hidden className="w-32 shrink-0 rounded-full bg-haldi">

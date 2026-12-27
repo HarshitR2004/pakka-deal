@@ -26,7 +26,7 @@ Built for the [Sarvam Year-End Hackathon](https://www.sarvam.ai/year-end-hackath
 - **Rudeness doesn't pay.** Insult the seller and he loses patience sooner. An insult on its own earns no discount. If you sound fed up, he answers more gently, at the same price.
 - **You can fix a hesitant ask.** Ask for the same thing again without the doubt, and you get the other half.
 
-After the round, the game shows the hesitant line that cost you most, plays it back in your own voice, and lets you say it again like you mean it.
+After the round, the game shows the hesitant line that cost you most and lets you say it again like you mean it.
 
 ![The end of a round: 2 stars, the secret price, and the hesitant line that cost ₹110](docs/images/reveal.png)
 
@@ -68,7 +68,7 @@ There are six levels, all open from the start:
 
 **The last level turns the game around.** With the HR manager you push the number up, and the secret is the most she can pay. The skills you used to save ₹30 on tomatoes are the ones you need for your salary.
 
-![A round with the jacket seller in the mall, with captions on and ₹100 off the price](docs/images/round.png)
+![A round with the jacket seller in the mall, with ₹100 off the price](docs/images/round.png)
 
 ## How it uses Sarvam
 

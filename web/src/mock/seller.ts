@@ -202,13 +202,11 @@ class MockRound {
     const firm = this.round(firmPrice);
     const lost = Math.abs(this.shown - (amount !== null && this.suits(amount, firm) ? amount : firm));
     if (lost <= (this.hesitant?.moment.lost ?? 0)) return;
-    const you = this.step("you", text);
     this.hesitant = {
       ...before,
       moment: {
         kind: "hesitant",
-        steps: [you, this.step("seller", this.lastSellerLine)],
-        clip: { start_ms: 0, end_ms: you.seconds * 1000 },
+        steps: [this.step("you", text), this.step("seller", this.lastSellerLine)],
         lost,
         say: firmWords(this.level.id, amount),
         again_id: crypto.randomUUID(),
@@ -296,7 +294,7 @@ class MockRound {
   }
 
   private step(who: "you" | "seller", text: string): MomentStep {
-    return { who, text, seconds: speakingMs(text) / 1000 };
+    return { who, text };
   }
 
   private speak(id: LineId, then?: () => void) {

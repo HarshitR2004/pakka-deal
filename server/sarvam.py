@@ -112,6 +112,5 @@ def listen(keyterms: list[str], language: str = "hi-IN"):
         endpointing="vad",
         silence_duration_ms="700",
         sample_rate=str(MIC_RATE),
-        timestamp_granularity="word",
         keyterms=json.dumps(keyterms),
     )

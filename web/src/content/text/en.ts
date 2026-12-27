@@ -5,8 +5,7 @@ export const en = {
   bargainIn: "Bargain in",
   pick: "Who are you today?",
   start: "Enter the bazaar",
-  privacy:
-    "During a round, your voice is sent to Sarvam to be turned into text. The recording for your replay stays in this tab and is gone when you close it.",
+  privacy: "During a round, your voice is sent to Sarvam to be turned into text.",
   startBargaining: "Start bargaining",
   per: { month: "a month", year: "a year" },
   mic: {
@@ -20,11 +19,9 @@ export const en = {
   },
   howTo: "Bargain by speaking, in English. Polite is fine, but unsure costs you.",
   leaveStall: "Leave stall",
+  home: "Home",
   yourSide: "Your side",
   callback: "Hey, listen!",
-  captionsOn: "Captions on",
-  captionsOff: "Captions off",
-  listen: "Listen to how they say it. That tells you their mood.",
   status: {
     ready: "",
     seller_talking: "The seller is talking",
@@ -65,8 +62,6 @@ export const en = {
   back: "Back to the bazaar",
   you: "You",
   seller: "Seller",
-  replay: "Replay the moment",
-  replaying: "Replaying…",
   moments: {
     hesitant: {
       title: "You asked like you were sorry",

@@ -53,14 +53,13 @@ class FakeEars:
     def partial(self, text):
         self.events.put_nowait(Event(event="transcript.partial", text=text))
 
-    def final(self, text, start=1.0, end=2.0):
-        words = [Event(start=start, end=end)] if text else []
-        self.events.put_nowait(Event(event="transcript.final", text=text, words=words))
+    def final(self, text):
+        self.events.put_nowait(Event(event="transcript.final", text=text))
 
-    def say(self, text, **times):
+    def say(self, text):
         self.start()
         self.partial(text)
-        self.final(text, **times)
+        self.final(text)
 
 
 class RoundTest(unittest.IsolatedAsyncioTestCase):
@@ -123,7 +122,7 @@ class RoundTest(unittest.IsolatedAsyncioTestCase):
                 if line is BUY:
                     self.pressing = asyncio.create_task(self.round.buy(message["current_price"]))
                 else:
-                    self.ears.say(line, start=10 - len(left), end=11 - len(left))
+                    self.ears.say(line)
 
         self.on_message = on_message
 
@@ -157,7 +156,6 @@ class WholeRounds(RoundTest):
         })
         self.assertEqual(moment["kind"], "walk_away_worked")
         self.assertEqual([step["text"] for step in moment["steps"]], ["रहने दो, भैया।", "अरे, सुनिए! सुनिए तो! 56 में ले जाइए।"])
-        self.assertEqual(moment["clip"], {"start_ms": 8800, "end_ms": 10200})
 
     async def test_messages_follow_the_contract(self):
         await self.play("40 में दे दो", BUY)
@@ -222,10 +220,9 @@ class WholeRounds(RoundTest):
             seen.add(manager.mood)
         self.assertEqual(seen, {"hurried", "grumpy"})
 
-    async def test_first_price_has_nothing_to_replay(self):
+    async def test_first_price_shows_only_the_seller(self):
         moment = (await self.play(BUY))["key_moment"]
         self.assertEqual(moment["kind"], "took_first_price")
-        self.assertNotIn("clip", moment)
         self.assertEqual([step["who"] for step in moment["steps"]], ["seller"])
 
 
@@ -444,7 +441,6 @@ class SayAgain(RoundTest):
         moment = reveal["key_moment"]
         self.assertEqual((moment["kind"], moment["lost"], moment["say"]), ("hesitant", 5, "भैया, किराया थोड़ा कम कर दीजिए।"))
         self.assertEqual([step["text"] for step in moment["steps"]][0], SHY)
-        self.assertEqual(moment["clip"], {"start_ms": 7800, "end_ms": 9200})
         self.assertGreaterEqual(len(moment["again_id"]), 20)
         self.assertNotIn("again_id", repr(self.sent[:-1]))
 
@@ -523,12 +519,6 @@ class SayAgain(RoundTest):
         self.round.playback_done(self.sent[-1]["line_id"])
         await asyncio.wait_for(running, 3)
         self.assertEqual([m["type"] for m in self.sent[-3:]], ["line_ended", "state", "say_again_ended"])
-
-    async def test_clip_times_start_from_zero_on_the_new_connection(self):
-        moment = (await self.play(SHY_OFFER, BUY, mood="hurried", **self.AUTO))["key_moment"]
-        self.round.mic_sent = 32000
-        await self.again(moment["again_id"], moment["say"])
-        self.assertEqual(self.round.mic_sent, 0)
 
     async def test_ids_work_on_any_copy_of_the_server_until_they_are_old(self):
         before = say_again.Before(3, "hurried", Round(300, 180, RULES["hurried"], 5), ["ठीक है"])
@@ -640,9 +630,9 @@ class Turns(RoundTest):
         with patch("sarvam.judge", slow):
             await self.running()
             await self.until(lambda: self.phase() == "waiting")
-            self.ears.say("भैया सामने वाले के यहाँ", start=1, end=2)
+            self.ears.say("भैया सामने वाले के यहाँ")
             await self.until(lambda: self.judged)
-            self.ears.say("60 का मिल रहा है", start=2.5, end=3)
+            self.ears.say("60 का मिल रहा है")
             await self.until(lambda: "lower" in self.spoken())
         self.assertIn("भैया सामने वाले के यहाँ 60 का मिल रहा है", self.judged[-1])
         self.assertEqual(self.round.game.asks, 1)
@@ -661,14 +651,13 @@ class Failures(RoundTest):
         self.assertIn("clip:दाम सामने लिखा है, देख लीजिए।", heard)
         self.assertIn("clip:पक्का! ये आपके हुए।", heard)
 
-    async def test_one_reconnect_keeps_the_round_and_the_clip_times(self):
+    async def test_one_reconnect_keeps_the_round(self):
         self.start()
-        self.round.mic_sent = 32000 * 5  # five seconds already sent on the first connection
         self.ears.events.put_nowait(ConnectionError("gone"))
         self.script("40 में दे दो", "रहने दो", BUY)
         await asyncio.wait_for(self.round.run(), 5)
         self.assertEqual(self.ears.connections, 2)
-        self.assertEqual(self.sent[-1]["reveal"]["key_moment"]["clip"]["start_ms"], 5000 + 9000 - 200)
+        self.assertEqual(self.sent[-1]["reveal"]["final_price"], 56)
 
     async def test_trouble(self):
         for error, reason in ((ConnectionError("gone"), "lost"), (ConnectionError("Rate limit exceeded"), "crowded")):

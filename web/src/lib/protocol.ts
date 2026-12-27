@@ -24,13 +24,10 @@ export type HintKind = "try" | "now" | "could" | "buy";
 export interface MomentStep {
   who: "you" | "seller";
   text: string;
-  seconds: number;
 }
 
 interface Moment {
   steps: MomentStep[];
-  /** Part of the player's recording to replay, counted from the first mic frame of the round. */
-  clip?: { start_ms: number; end_ms: number };
 }
 
 /** An ask that sounded unsure, so the seller came down less than they would have. */

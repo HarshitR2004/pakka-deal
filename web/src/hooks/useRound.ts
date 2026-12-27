@@ -1,10 +1,9 @@
 "use client";
 
-import { useEffect, useReducer, useRef, useState } from "react";
+import { useEffect, useReducer, useRef } from "react";
 import type { LanguageCode } from "@/content/languages";
 import type { Level } from "@/content/levels";
 import { playCoin } from "@/lib/audio/coin";
-import { Recording } from "@/lib/audio/recording";
 import { openRound } from "@/lib/connection";
 import { parseProgress, savedStars, saveStars } from "@/lib/progress";
 import { isLast } from "@/lib/protocol";
@@ -33,7 +32,7 @@ export interface RoundState {
   again: Again;
 }
 
-type Action = ServerMessage | { type: "opened"; hasVoice: boolean } | { type: "buying" } | { type: "saying_again" };
+type Action = ServerMessage | { type: "opened"; hasVoice: boolean } | { type: "buying" } | { type: "saying_again" } | { type: "left"; level: Level };
 
 const newRound = (level: Level): RoundState => ({
   phase: "ready",
@@ -63,6 +62,8 @@ function reduce(state: RoundState, action: Action): RoundState {
         reveal: null,
         again: "untried",
       };
+    case "left":
+      return newRound(action.level);
     case "buying":
       return { ...state, canBuy: false, hint: null };
     case "saying_again":
@@ -105,14 +106,7 @@ function reduce(state: RoundState, action: Action): RoundState {
 export function useRound(level: Level, language: LanguageCode) {
   const [state, dispatch] = useReducer(reduce, level, newRound);
   const connection = useRef<RoundConnection | null>(null);
-  const [recording] = useState(() => new Recording());
-
-  // The recording and the server get the same frames, so the server's clip times fit the recording.
-  const mic = useMic((frame) => {
-    if (!connection.current) return;
-    recording.add(frame);
-    connection.current.sendAudio(frame);
-  });
+  const mic = useMic((frame) => connection.current?.sendAudio(frame));
 
   useEffect(() => () => connection.current?.close(), []);
 
@@ -136,11 +130,18 @@ export function useRound(level: Level, language: LanguageCode) {
   async function start() {
     if (!(await mic.start())) return;
     connection.current?.close();
-    recording.clear();
     const firstEver = level.id === 1 && parseProgress(savedStars.read())[level.id] === undefined;
     const opened = connect();
     dispatch({ type: "opened", hasVoice: opened.hasVoice });
     opened.send({ type: "start_round", level: level.id, first_ever: firstEver, language });
+  }
+
+  /** Walks off in the middle of a round. It doesn't count, and the same seller is ready for a new one. */
+  function leave() {
+    connection.current?.close();
+    connection.current = null;
+    mic.stop();
+    dispatch({ type: "left", level });
   }
 
   /** After the reveal, the player says their hesitant line again and hears the seller's answer. */
@@ -157,5 +158,5 @@ export function useRound(level: Level, language: LanguageCode) {
 
   const say = (text: string) => connection.current?.send({ type: "say", text });
 
-  return { state, mic, start, buy, sayAgain, say, replay: recording.play.bind(recording) };
+  return { state, mic, start, leave, buy, sayAgain, say };
 }

@@ -5,9 +5,9 @@ import { useText } from "@/hooks/useText";
 const BUBBLE = "absolute animate-pop rounded-2xl border-3 border-neel px-4 pt-2 pb-1.5 text-lg leading-snug";
 
 /** Speech bubbles in the street: the seller's beside the sign, the player's beside their character. */
-export function Words({ state: { phase, sellerLine, playerLine }, captions }: { state: RoundState; captions: boolean }) {
+export function Words({ state: { phase, sellerLine, playerLine } }: { state: RoundState }) {
   const text = useText();
-  const line = phase === "ready" ? text.callback : captions && phase !== "player_talking" && sellerLine?.text;
+  const line = phase === "ready" ? text.callback : phase !== "player_talking" && sellerLine?.text;
   return (
     <>
       {line && (
