@@ -59,28 +59,29 @@ export function CityRoad() {
       <path d="M-520 349H520" stroke="#f2ecd8" strokeWidth="5" strokeDasharray="44 36" strokeLinecap="butt" />
       <path d="M186 432h32l22 128h-46zM244 432h32l44 128h-46zM302 432h32l66 128h-46z" fill="#f2ecd8" />
 
-      <Passing y={340} seconds={13} ahead={2} back>
+      {/* India drives on the left, so the near lane goes left and the far lane right. */}
+      <Passing y={340} seconds={13} ahead={2}>
         <Car fill="#6f9fd8" roof="#5b87bd" />
       </Passing>
-      <Passing y={340} seconds={13} ahead={5} back>
+      <Passing y={340} seconds={13} ahead={5}>
         <Motorbike shirt="#f3a63a" helmet="#4b4570" />
       </Passing>
-      <Passing y={340} seconds={13} ahead={8.6} back>
+      <Passing y={340} seconds={13} ahead={8.6}>
         <Bus />
       </Passing>
-      <Passing y={340} seconds={13} ahead={11.6} back>
+      <Passing y={340} seconds={13} ahead={11.6}>
         <Cycle />
       </Passing>
-      <Passing y={382} seconds={11} ahead={1}>
+      <Passing y={382} seconds={11} ahead={1} back>
         <AutoSide />
       </Passing>
-      <Passing y={382} seconds={11} ahead={3.4}>
+      <Passing y={382} seconds={11} ahead={3.4} back>
         <Motorbike shirt="#8fc574" helmet="#d8402c" />
       </Passing>
-      <Passing y={382} seconds={11} ahead={6}>
+      <Passing y={382} seconds={11} ahead={6} back>
         <Car fill="#fff6dc" roof="#e8dcc0" />
       </Passing>
-      <Passing y={382} seconds={11} ahead={8.4}>
+      <Passing y={382} seconds={11} ahead={8.4} back>
         <Car fill="#ee8fb0" roof="#d6769a" />
       </Passing>
     </>

@@ -1,6 +1,6 @@
 import { Wheels } from "./kit";
 
-/** Vehicles seen from the side. They stand on y = 0 and face right. */
+/** Vehicles seen from the side. They stand on y = 0 and face right. Only use one with words on it where it goes right. */
 
 export const Car = ({ fill, roof }: { fill: string; roof: string }) => (
   <>
@@ -18,7 +18,7 @@ export const Bus = () => (
     <rect x="-104" y="-98" width="208" height="86" rx="10" fill="#e4604a" />
     <rect x="-104" y="-40" width="208" height="9" fill="#ffe08a" />
     <path d="M-92-86h30v32h-30zM-54-86h30v32h-30zM-16-86h30v32h-30zM22-86h30v32H22z" fill="#d9f0f6" />
-    <path d="M66-86h32v72H66z" fill="#c9e6ee" />
+    <path d="M66-86h32v40H66z" fill="#c9e6ee" />
     {[-78, -40, 36].map((x) => (
       <g key={x}>
         <circle cx={x} cy="-68" r="8" fill="#a5653a" />
