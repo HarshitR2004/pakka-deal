@@ -11,7 +11,7 @@ export function Prompt({ phase, price, hint, leave }: RoundState) {
   const [before, after] = fill(prompt, { PRICE: rupees(price) }).split("{SAY}");
 
   return (
-    <p className="animate-pop rounded-lg border-2 border-dashed border-haldi px-4 pt-3 pb-2 text-xl">
+    <p className="animate-pop mt-1 rounded-lg border-2 border-dashed border-haldi px-3 pt-1.5 pb-1 text-lg leading-snug">
       {before}
       {after !== undefined && (
         <>

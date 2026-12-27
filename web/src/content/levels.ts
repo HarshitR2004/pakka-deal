@@ -6,7 +6,7 @@ export interface Level {
   id: LevelId;
   seller: SellerId;
   firstPrice: number;
-  /** Follows the price on the start page, for prices that repeat. */
+  /** Follows the price on the counter, for prices that repeat. */
   per?: "month" | "year";
   /** The player bargains the number up, not down. */
   goesUp?: boolean;
@@ -55,5 +55,7 @@ export const LEVELS: Level[] = [
     priceStep: 5000,
   },
 ];
+
+export const levelPath = ({ id }: Level) => `/play/${id}/`;
 
 export const getLevel = (id: number) => LEVELS.find((level) => level.id === id);

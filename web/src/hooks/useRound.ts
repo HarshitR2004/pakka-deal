@@ -3,6 +3,7 @@
 import { useEffect, useReducer, useRef, useState } from "react";
 import type { LanguageCode } from "@/content/languages";
 import type { Level } from "@/content/levels";
+import { playCoin } from "@/lib/audio/coin";
 import { Recording } from "@/lib/audio/recording";
 import { openRound } from "@/lib/connection";
 import { parseProgress, savedStars, saveStars } from "@/lib/progress";
@@ -18,6 +19,8 @@ export interface RoundState {
   phase: "ready" | Phase;
   hasVoice: boolean;
   price: number;
+  /** The price before the seller last gave in. Null until they do. */
+  was: number | null;
   /** From the end of the seller's opening line until the player buys. */
   canBuy: boolean;
   sellerLine: { id: string; text: string } | null;
@@ -36,6 +39,7 @@ const newRound = (level: Level): RoundState => ({
   phase: "ready",
   hasVoice: false,
   price: level.firstPrice,
+  was: null,
   canBuy: false,
   sellerLine: null,
   playerLine: null,
@@ -64,7 +68,7 @@ function reduce(state: RoundState, action: Action): RoundState {
     case "saying_again":
       return { ...state, phase: "waiting", sellerLine: null, playerLine: null, trouble: null, again: "live" };
     case "round_started":
-      return { ...state, price: action.first_price, leave: action.leave };
+      return { ...state, price: action.first_price, was: null, leave: action.leave };
     case "line_started":
       return {
         ...state,
@@ -79,6 +83,7 @@ function reduce(state: RoundState, action: Action): RoundState {
         ...state,
         phase: action.phase,
         price: action.current_price,
+        was: action.current_price === state.price ? state.was : state.price,
         // Reopens after a press only if the seller carries on, not while the closing line plays.
         canBuy: state.canBuy || action.phase === "waiting" || action.current_price !== state.price,
       };
@@ -110,6 +115,10 @@ export function useRound(level: Level, language: LanguageCode) {
   });
 
   useEffect(() => () => connection.current?.close(), []);
+
+  useEffect(() => {
+    if (state.was !== null) playCoin();
+  }, [state.was, state.price]);
 
   function connect() {
     const opened = openRound((message) => {

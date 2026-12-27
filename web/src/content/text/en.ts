@@ -3,10 +3,11 @@ export const en = {
   title: ["Say your price.", "Make it pakka."],
   intro: "Practise bargaining out loud with Indian sellers, and learn which words win you a better price.",
   bargainIn: "Bargain in",
+  pick: "Who are you today?",
+  start: "Enter the bazaar",
   privacy:
     "During a round, your voice is sent to Sarvam to be turned into text. The recording for your replay stays in this tab and is gone when you close it.",
   startBargaining: "Start bargaining",
-  playAgain: "Play again",
   per: { month: "a month", year: "a year" },
   mic: {
     off: "Mic is off",
@@ -18,10 +19,9 @@ export const en = {
     help: "Check that a mic is connected, then open the site settings beside the address bar and set Microphone to Allow. The game is played by voice, so it needs the mic.",
   },
   howTo: "Bargain by speaking, in English. Polite is fine, but unsure costs you.",
-  whenToBuy: "When you like the price, press Buy.",
   leaveStall: "Leave stall",
   yourSide: "Your side",
-  callback: "अरे, सुनिए!",
+  callback: "Hey, listen!",
   captionsOn: "Captions on",
   captionsOff: "Captions off",
   listen: "Listen to how they say it. That tells you their mood.",
@@ -40,6 +40,7 @@ export const en = {
   },
   choice: "Press Buy to take it at {PRICE}, or say {SAY} to leave.",
   buy: "Buy for {PRICE}",
+  off: "{PRICE} off",
   trouble: {
     crowded: "The market is crowded. Try again in a minute.",
     lost: "The line to the seller dropped. That round doesn't count, so start again.",
@@ -123,61 +124,56 @@ export const en = {
     lost: "The seller didn't hear you. Try once more.",
     refused: "The seller has packed up, so you can't say this one again.",
   },
+  /** The characters to pick from. */
+  players: {
+    ananya: { name: "Ananya", line: "College student on pocket money" },
+    harpreet: { name: "Harpreet", line: "Cricket fan, saving for a new bat" },
+    zoya: { name: "Zoya", line: "First job, first salary" },
+    sunita: { name: "Sunita Aunty", line: "Bargaining expert" },
+    mohan: { name: "Mohan Uncle", line: "Always feeling cold" },
+    lalita: { name: "Lalita Dadi", line: "Remembers when it cost ₹2" },
+  },
   /** `sign` is the shop name painted above the awning. */
   sellers: {
     sabzi: {
       title: "Sabzi seller",
       sign: "ताज़ी सब्ज़ी",
-      teaches: "Name a price, then walk away",
-      story: "Guests are coming for dinner and the dal still needs its tomatoes.",
       item: "Tomatoes, 1 kg",
     },
     jacket: {
       title: "Jacket seller",
       sign: "फ़ैशन जैकेट",
-      teaches: "Hear the mood, then choose what to say",
-      story: "Your Manali bus leaves tonight and you own nothing warmer than a hoodie.",
       item: "Winter jacket",
     },
     auto: {
       title: "Auto driver",
       sign: "ऑटो स्टैंड",
-      teaches: "Say one clear thing, fast",
-      story: "Your train leaves in forty minutes and the meter, of course, is broken.",
       item: "Ride to the station",
     },
     mobile: {
       title: "Mobile shop",
       sign: "मोबाइल घर",
-      teaches: "Give specific reasons",
-      story: "Your screen gave up this morning and a new phone is out of the question.",
       item: "Second-hand phone",
     },
     landlord: {
       title: "Landlord",
       sign: "किराये का मकान",
-      teaches: "Stay calm when the number is big",
-      story: "The flat is ten minutes from work and the balcony gets the morning sun.",
       item: "Monthly rent",
     },
     hr: {
       title: "HR manager",
       sign: "एच आर ऑफ़िस",
-      teaches: "Ask for more instead of less",
-      story: "They want you. Now they have named a number.",
       item: "Salary offer",
     },
   },
   /** What replaces the words above at a stall where they don't fit. */
   own: {
     landlord: {
-      whenToBuy: "When you like the rent, press Rent.",
       hints: { buy: "Press Rent for {PRICE}" },
       choice: "Press Rent to take it at {PRICE} a month, or say {SAY} to leave.",
       buy: "Rent for {PRICE} a month",
     },
     hr: {
-      whenToBuy: "When you like the offer, press Accept.",
       leaveStall: "Leave the interview",
       status: {
         seller_talking: "The manager is talking",
@@ -187,6 +183,7 @@ export const en = {
       hints: { buy: "Press Accept for {PRICE}" },
       choice: "Press Accept to take {PRICE} a year, or say {SAY} to leave.",
       buy: "Accept {PRICE} a year",
+      off: "{PRICE} more",
       trouble: {
         lost: "The line to the manager dropped. That round doesn't count, so start again.",
         refused: "The manager isn't in the office today. Pick another stall.",

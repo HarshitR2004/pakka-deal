@@ -1,4 +1,3 @@
-import type { RefObject } from "react";
 import type { MicStatus } from "@/hooks/useMic";
 import { useText } from "@/hooks/useText";
 import { Button } from "./Button";
@@ -7,17 +6,17 @@ const BARS = [0.5, 0.8, 1, 0.7, 0.45];
 
 interface MicPanelProps {
   status: MicStatus;
-  meterRef: RefObject<HTMLDivElement | null>;
   onStart: () => void;
 }
 
-export function MicPanel({ status, meterRef, onStart }: MicPanelProps) {
+/** The bars follow `--level`, set on whatever holds the `meterRef` of useMic. */
+export function MicPanel({ status, onStart }: MicPanelProps) {
   const { mic } = useText();
 
   return (
     <div>
       <div className="flex min-h-12 flex-wrap items-center gap-x-4 gap-y-3">
-        <div ref={meterRef} aria-hidden className="flex h-9 items-center gap-1">
+        <div aria-hidden className="flex h-9 items-center gap-1">
           {BARS.map((reach, i) => (
             <span
               key={i}

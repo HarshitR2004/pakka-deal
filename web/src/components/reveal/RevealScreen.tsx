@@ -1,10 +1,12 @@
 import type { ReactNode } from "react";
 import { Toran } from "@/components/art/Toran";
+import { PlayerFigure } from "@/components/art/PlayerFigure";
 import { SellerFigure } from "@/components/art/SellerFigure";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { Stars } from "@/components/ui/Stars";
-import { LEVELS, type Level } from "@/content/levels";
+import { getLevel, levelPath, type Level } from "@/content/levels";
 import type { Text } from "@/content/text";
+import { usePlayer } from "@/hooks/usePlayer";
 import { useText } from "@/hooks/useText";
 import { shortOfThreeStars } from "@/lib/bargain";
 import { fill, rupees } from "@/lib/format";
@@ -14,6 +16,12 @@ import { PriceTrack } from "./PriceTrack";
 
 function headline({ outcome, stars }: Reveal, text: Text) {
   return outcome === "deal" ? text.wins[stars] : text[outcome];
+}
+
+/** The player's character celebrates a good deal and sulks over a bad one. */
+function feeling({ stars }: Reveal) {
+  if (stars >= 2) return { expression: "cheerful", pose: "cheer" } as const;
+  return { expression: stars === 1 ? "neutral" : "sad", pose: "rest" } as const;
 }
 
 /** How close a deal came to 3 stars. Nothing to say after a perfect round or one without a deal. */
@@ -33,8 +41,9 @@ interface RevealScreenProps {
 
 export function RevealScreen({ level, reveal, onRetry, onReplay, children }: RevealScreenProps) {
   const text = useText();
+  const [player] = usePlayer();
   const { title, item } = text.sellers[level.seller];
-  const next = LEVELS.find(({ id }) => id === level.id + 1);
+  const next = getLevel(level.id + 1);
   const mood = text.moods[reveal.mood];
   const deal = reveal.final_price !== null;
   const missed = nearMiss(level, reveal, text);
@@ -58,21 +67,26 @@ export function RevealScreen({ level, reveal, onRetry, onReplay, children }: Rev
               {deal ? text.stamps.deal : text.stamps.noDeal}
             </p>
           </header>
-          <h1 className="mt-6 font-sign text-4xl leading-tight text-balance sm:text-5xl">{headline(reveal, text)}</h1>
-          <Stars won={reveal.stars} animate className="mt-3 h-12" />
+          <div className="flex items-end justify-between gap-4 border-b-4 border-neel">
+            <div className="self-center py-5">
+              <h1 className="font-sign text-4xl leading-tight text-balance sm:text-5xl">{headline(reveal, text)}</h1>
+              <Stars won={reveal.stars} animate className="mt-3 h-12" />
+            </div>
+            <svg viewBox="-88 -72 200 312" aria-hidden className="w-40 shrink-0 animate-pop overflow-visible sm:w-44">
+              <PlayerFigure player={player} {...feeling(reveal)} />
+            </svg>
+          </div>
           <PriceTrack first={reveal.first_price} secret={reveal.secret_price} final={reveal.final_price} />
           <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-3">
-            <Button onClick={onRetry}>{text.tryAgain}</Button>
-            {missed && <p className="text-lg font-semibold">{missed}</p>}
             {next ? (
-              <ButtonLink href={`/play/${next.id}/`} tone="haldi">
-                {fill(text.next, { SELLER: text.sellers[next.seller].title })}
-              </ButtonLink>
+              <ButtonLink href={levelPath(next)}>{fill(text.next, { SELLER: text.sellers[next.seller].title })}</ButtonLink>
             ) : (
-              <ButtonLink href="/" tone="haldi">
-                {text.back}
-              </ButtonLink>
+              <ButtonLink href="/">{text.back}</ButtonLink>
             )}
+            <Button onClick={onRetry} tone="haldi">
+              {text.tryAgain}
+            </Button>
+            {missed && <p className="text-lg font-semibold">{missed}</p>}
           </div>
         </article>
 

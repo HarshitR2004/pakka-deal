@@ -5,7 +5,7 @@ import { loudness, openMic, type MicFrame } from "@/lib/audio/mic";
 
 export type MicStatus = "off" | "asking" | "on" | "blocked";
 
-/** Opens the mic and writes its loudness (0 to 1) to the `--level` CSS variable of `meterRef`. */
+/** Opens the mic and writes its loudness (0 to 1) to the `--level` CSS variable of `meterRef`, for everything inside it. */
 export function useMic(onFrame?: (frame: MicFrame) => void) {
   const [status, setStatus] = useState<MicStatus>("off");
   const meterRef = useRef<HTMLDivElement>(null);

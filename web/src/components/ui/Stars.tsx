@@ -1,7 +1,8 @@
 import { useText } from "@/hooks/useText";
 import { fill } from "@/lib/format";
 
-const STAR = "M12 1.8l3.1 6.5 7.1.9-5.2 4.9 1.3 7.1L12 17.7l-6.3 3.5L7 14.1 1.8 9.2l7.1-.9z";
+/** Drawn in a 24 x 24 space. */
+export const STAR = "M12 1.8l3.1 6.5 7.1.9-5.2 4.9 1.3 7.1L12 17.7l-6.3 3.5L7 14.1 1.8 9.2l7.1-.9z";
 
 interface StarsProps {
   won: number;

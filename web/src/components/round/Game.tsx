@@ -8,7 +8,8 @@ import { useRound } from "@/hooks/useRound";
 import { AtStall } from "@/hooks/useText";
 import { RoundScreen } from "./RoundScreen";
 
-export function Game({ level }: { level: Level }) {
+/** One level, from walking up to the seller to the bill. `from` is the level the player came from. */
+export function Game({ level, from }: { level: Level; from: number }) {
   const [language] = useLanguage();
   const { state, mic, start, buy, sayAgain, say, replay } = useRound(level, language.code);
 
@@ -23,7 +24,7 @@ export function Game({ level }: { level: Level }) {
           )}
         </RevealScreen>
       ) : (
-        <RoundScreen level={level} state={state} mic={mic} onStart={start} onBuy={buy} onSay={say} />
+        <RoundScreen level={level} from={state.phase === "ready" ? from : level.id} state={state} mic={mic} onStart={start} onBuy={buy} onSay={say} />
       )}
     </AtStall>
   );

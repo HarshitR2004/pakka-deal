@@ -2,36 +2,53 @@ import type { ReactNode } from "react";
 import type { Level, SellerId } from "@/content/levels";
 import { useText } from "@/hooks/useText";
 import type { Expression } from "./Face";
-import { GOODS } from "./Goods";
+import { Cover, type Door } from "./places/Cover";
+import { Auto } from "./places/Auto";
+import { House } from "./places/House";
+import { Office } from "./places/Office";
+import { Shop } from "./places/Shop";
 import { SellerFigure } from "./SellerFigure";
 
-const PAINT: Record<SellerId, { wall: string; awning: string; sign: string; counter: string }> = {
-  sabzi: { wall: "fill-mor", awning: "fill-rani", sign: "fill-mehndi", counter: "fill-rani" },
-  jacket: { wall: "fill-rani", awning: "fill-mor", sign: "fill-sindoor", counter: "fill-mor" },
-  auto: { wall: "fill-mor", awning: "fill-mehndi", sign: "fill-rani", counter: "fill-mehndi" },
-  mobile: { wall: "fill-sindoor", awning: "fill-neel", sign: "fill-mor", counter: "fill-neel" },
-  landlord: { wall: "fill-mor", awning: "fill-mehndi", sign: "fill-rani", counter: "fill-mehndi" },
-  hr: { wall: "fill-mehndi", awning: "fill-sindoor", sign: "fill-neel", counter: "fill-sindoor" },
-};
+export interface PlaceProps {
+  /** The name painted on the board. */
+  sign: string;
+  /** The most stars won here. */
+  stars: number;
+  /** The seller, who stands behind the counter and in front of the wall. */
+  children: ReactNode;
+}
 
-const STRIPES = Array.from({ length: 10 }, (_, i) => i);
-const PETALS = Array.from({ length: 13 }, (_, i) => 32 + i * 28);
+function Place({ seller, ...rest }: PlaceProps & { seller: SellerId }) {
+  switch (seller) {
+    case "auto":
+      return <Auto {...rest} />;
+    case "landlord":
+      return <House {...rest} />;
+    case "hr":
+      return <Office {...rest} />;
+    default:
+      return <Shop shop={seller} {...rest} />;
+  }
+}
+
+/** The auto waits a little way off and pulls up. */
+const PARKING: Record<Door, string> = { closed: "waiting-off", closing: "waiting-off", opening: "animate-pull-up" };
 
 interface StallProps {
   level: Level;
   expression?: Expression;
   talking?: boolean;
+  stars: number;
+  door: Door;
   /** Sits on the front of the counter, usually the price. */
   children?: ReactNode;
 }
 
-export function Stall({ level, expression, talking, children }: StallProps) {
+/** A seller at work: behind a stall, in an auto, outside a house or in an office. */
+export function Stall({ level: { seller }, expression, talking, stars, door, children }: StallProps) {
   const text = useText();
-  const { wall, awning, sign, counter } = PAINT[level.seller];
-  const goods = GOODS[level.seller];
-
   return (
-    <div className="@container relative">
+    <div className={`@container relative ${seller === "auto" ? PARKING[door] : ""}`}>
       <svg
         viewBox="0 0 400 400"
         aria-hidden
@@ -41,37 +58,12 @@ export function Stall({ level, expression, talking, children }: StallProps) {
         strokeLinejoin="round"
         strokeLinecap="round"
       >
-        <rect x="20" y="70" width="360" height="250" className={wall} />
-        {goods.wall}
-        <g transform="translate(200 188)">
-          <SellerFigure seller={level.seller} expression={expression} talking={talking} />
-        </g>
-        <path d="M20 60v333M380 60v333" strokeWidth="9" />
-        <rect x="8" y="314" width="384" height="84" className={counter} />
-        <rect x="8" y="314" width="384" height="12" className="fill-haldi" />
-        {PETALS.map((x) => (
-          <path key={x} d={`M${x - 14} 398q0-18 14-22q14 4 14 22z`} className="fill-haldi" strokeWidth="2" />
-        ))}
-        {goods.counter}
-        {STRIPES.map((i) => (
-          <path
-            key={i}
-            d={`M${24 + i * 35.2} 52h35.2L${40 * (i + 1)} 106a20 16 0 0 1-40 0z`}
-            className={i % 2 ? "fill-malai" : awning}
-          />
-        ))}
-        <rect x="70" y="4" width="260" height="54" rx="8" className={sign} />
-        <rect x="76" y="10" width="248" height="42" rx="5" className="stroke-haldi" strokeWidth="2" />
-        <text
-          x="200"
-          y="42"
-          textAnchor="middle"
-          stroke="none"
-          fontSize="30"
-          className="fill-malai font-sign"
-        >
-          {text.sellers[level.seller].sign}
-        </text>
+        <Place seller={seller} sign={text.sellers[seller].sign} stars={stars}>
+          <g transform="translate(200 188)">
+            <SellerFigure seller={seller} expression={expression} talking={talking} />
+          </g>
+          <Cover seller={seller} door={door} />
+        </Place>
       </svg>
       <div className="absolute inset-x-0 bottom-[2.5%] flex h-[16%] items-center justify-center">{children}</div>
     </div>

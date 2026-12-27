@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import { Game } from "@/components/round/Game";
 import { getLevel, LEVELS } from "@/content/levels";
 import { en } from "@/content/text/en";
 
@@ -13,9 +11,7 @@ export async function generateMetadata({ params }: PageProps<"/play/[level]">): 
   return { title: level && en.sellers[level.seller].title };
 }
 
-export default async function PlayPage({ params }: PageProps<"/play/[level]">) {
-  const { level: id } = await params;
-  const level = getLevel(Number(id));
-  if (!level) notFound();
-  return <Game key={level.id} level={level} />;
+/** The layout draws the street and reads the level from the address. */
+export default function PlayPage() {
+  return null;
 }

@@ -29,13 +29,14 @@ interface SayAgainProps {
 /** The player's hesitant line in firm words, to say aloud and hear the seller give in. */
 export function SayAgain({ moment, state, mic, onSayAgain, onSay }: SayAgainProps) {
   const text = useText();
+  const { status, meterRef } = mic;
   const typing = useTyping();
   const { again, phase, sellerLine, trouble } = state;
   const live = again === "live";
   const result = verdict(state, text.again);
 
   return (
-    <section className="rounded-lg border-2 border-dashed border-haldi px-5 pt-4 pb-5">
+    <section ref={meterRef} className="rounded-lg border-2 border-dashed border-haldi px-5 pt-4 pb-5">
       <h3 className="text-lg font-semibold">{text.again.title}</h3>
       <p className="font-sign text-3xl leading-snug text-haldi">
         {moment.say}
@@ -45,9 +46,9 @@ export function SayAgain({ moment, state, mic, onSayAgain, onSay }: SayAgainProp
         {sellerLine && again !== "untried" && phase !== "player_talking" && <Bubble who="seller">{sellerLine.text}</Bubble>}
         {result && <p className="font-semibold">{result}</p>}
       </div>
-      {live || mic.status === "blocked" ? (
+      {live || status === "blocked" ? (
         <div className="mt-3 flex flex-col gap-3">
-          <MicPanel status={mic.status} meterRef={mic.meterRef} onStart={() => onSayAgain(moment.again_id)} />
+          <MicPanel status={status} onStart={() => onSayAgain(moment.again_id)} />
           {live && typing && !state.hasVoice && <TypedLine onSay={onSay} />}
         </div>
       ) : (
