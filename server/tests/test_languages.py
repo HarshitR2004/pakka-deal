@@ -75,6 +75,12 @@ class Files(unittest.TestCase):
                 self.assertTrue(own.search(line), (code, line))
                 self.assertFalse([char for char in line if char.isalpha() and not char.isascii() and not own.match(char)], (code, line))
 
+    def test_hindi_lines_for_the_player_are_in_devanagari(self):
+        for name in SELLERS:
+            for line in self.said_by_player(characters.load(name)):
+                self.assertRegex(line, "[ऀ-ॿ]", name)
+                self.assertLessEqual(set(re.findall(r"[a-z']+", line.replace("{PRICE}", "").lower())), {"sir", "ma'am", "offer"}, (name, line))
+
     def said_by_player(self, seller):
         shown = seller.get("first_round", {})
         return [

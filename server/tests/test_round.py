@@ -149,7 +149,7 @@ class WholeRounds(RoundTest):
         reveal = await self.play("भैया, 40 में दे दो।", "रहने दो, भैया।", BUY)
         self.assertEqual(self.spoken(), ["greeting", "lower", "callback", "accept"])
         self.assertEqual(self.prices(), [80, 65, 56])
-        self.assertEqual([m["say"] for m in self.sent if m["type"] == "hint"], ["Bhaiya, 40 mein do.", "Rehne do, bhaiya.", ""])
+        self.assertEqual([m["say"] for m in self.sent if m["type"] == "hint"], ["भैया, 40 में दे दो।", "रहने दो, भैया।", ""])
         self.assertEqual([m["text"] for m in self.sent if m["type"] == "hint"][-1], f"Press Buy for ₹{self.prices()[-1]}")
         moment = reveal.pop("key_moment")
         self.assertEqual(reveal, {
@@ -205,7 +205,7 @@ class WholeRounds(RoundTest):
     async def test_auto_driver_round(self):
         reveal = await self.play("200 में चलो", "रहने दो", BUY, level=3, first_ever=True, mood="hurried", secret=180)
         self.assertEqual(self.prices(), [300, 255, 205])  # exactly 252, then 201.6
-        self.assertEqual(self.sent[0], {"type": "round_started", "item": "Ride to the station", "first_price": 300, "leave": "Rehne do"})
+        self.assertEqual(self.sent[0], {"type": "round_started", "item": "Ride to the station", "first_price": 300, "leave": "रहने दो"})
         self.assertEqual((reveal["final_price"], reveal["stars"], reveal["mood"]), (205, 3, "hurried"))
 
     async def test_seller_holds_when_rounding_hides_the_discount(self):
@@ -479,10 +479,10 @@ class SayAgain(RoundTest):
         self.assertEqual((await self.again(moment["again_id"], moment["say"]))["price"], 280)
 
     async def test_the_hint_is_the_firm_line_while_it_can_still_be_repaired(self):
-        self.assertEqual(await self.hints(SHY, "भैया, थोड़ा कम कर दीजिए।", "रहने दो", BUY), ["भैया, थोड़ा कम कर दीजिए।", "Rehne do, bhaiya.", "Press Buy for ₹59"])
+        self.assertEqual(await self.hints(SHY, "भैया, थोड़ा कम कर दीजिए।", "रहने दो", BUY), ["भैया, थोड़ा कम कर दीजिए।", "रहने दो, भैया।", "Press Buy for ₹59"])
         self.assertEqual(self.prices(), [80, 77, 73, 59])
-        self.assertEqual(await self.hints("40... नहीं तो कोई बात नहीं", "40 में दे दो", BUY), ["भैया, 40 में दे दीजिए।", "Rehne do, bhaiya."])
-        self.assertEqual(await self.hints(SHY, "मौसम अच्छा है", "45 में दे दो", BUY), ["भैया, थोड़ा कम कर दीजिए।"] * 2 + ["Rehne do, bhaiya."])
+        self.assertEqual(await self.hints("40... नहीं तो कोई बात नहीं", "40 में दे दो", BUY), ["भैया, 40 में दे दीजिए।", "रहने दो, भैया।"])
+        self.assertEqual(await self.hints(SHY, "मौसम अच्छा है", "45 में दे दो", BUY), ["भैया, थोड़ा कम कर दीजिए।"] * 2 + ["रहने दो, भैया।"])
         hints = await self.hints(SHY, "रहने दो", BUY)
         self.assertEqual(hints, ["भैया, थोड़ा कम कर दीजिए।", f"Press Buy for ₹{self.prices()[-1]}"])
 
