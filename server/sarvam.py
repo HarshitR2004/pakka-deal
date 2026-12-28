@@ -102,10 +102,14 @@ async def speak(text: str, speaker: str, delivery: dict, rate: int = VOICE_RATE,
             yield chunk[:whole]
 
 
+def live_code(language: str) -> str:
+    return "or-IN" if language == "od-IN" else language  # only live listening calls Odia that
+
+
 def listen(keyterms: list[str], language: str = "hi-IN"):
     """One live connection to Saaras for the round. Leave item names out of `keyterms`: "jacket" once replaced a price."""
     return client().speech_to_text_realtime_streaming.connect(
-        language_code="or-IN" if language == "od-IN" else language,  # only live listening calls Odia that
+        language_code=live_code(language),
         model="saaras:v4",
         mode="codemix",
         stream_type="fast",
@@ -113,4 +117,20 @@ def listen(keyterms: list[str], language: str = "hi-IN"):
         silence_duration_ms="700",
         sample_rate=str(MIC_RATE),
         keyterms=json.dumps(keyterms),
+    )
+
+
+def dictate(language: str = "hi-IN"):
+    """One live connection to Dictate, for the line said again after the round.
+
+    Use its `transcript.final`, the words as they were said. The tidied `dictation.final` can drop the hesitation.
+    """
+    return client().dictate_streaming.connect(
+        language_code=live_code(language),
+        mode="codemix",
+        stream_type="fast",
+        endpointing="vad",
+        silence_duration_ms="700",
+        encoding="linear16",
+        sample_rate=str(MIC_RATE),
     )

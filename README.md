@@ -76,6 +76,7 @@ There are six levels, all open from the start:
 | Step | Sarvam model | What it does |
 |---|---|---|
 | Listen | Saaras v4 (`saaras:v4`, streaming, code-mixed) | Turns your language, with any English mixed in, into text while you speak |
+| Listen to a line you say again | Sarvam Dictate (`dictate-v1`, streaming, code-mixed) | Writes down your second try after the round. The game reads the raw transcript, which keeps the hesitant words that tidied text can drop |
 | Understand | Sarvam 105B (`sarvam-105b`) | Labels the line: offer, reason or walk-away, how strong the reason is, and whether it was hesitant |
 | Sense the mood of your words | Sarvam Prism (`sarvam-prism`) | Tells whether the line was rude or frustrated |
 | Reply | Sarvam 105B Conversations (`sarvam-105b-conversations`) | Writes the seller's next line in character |
@@ -84,7 +85,9 @@ There are six levels, all open from the start:
 ```mermaid
 flowchart LR
     You([You speak]) --> Saaras[Saaras v4<br/>speech to text]
-    Saaras --> Judge[Rules, then Sarvam 105B<br/>what did you say?]
+    Again([You say a line again]) --> Dictate[Sarvam Dictate<br/>raw transcript]
+    Dictate --> Judge[Rules, then Sarvam 105B<br/>what did you say?]
+    Dictate --> Prism
     Saaras --> Prism[Sarvam Prism<br/>rude or frustrated?]
     Prism --> Engine
     Judge --> Engine[Price engine<br/>plain Python]

@@ -23,11 +23,12 @@ FORM = {"move": "reason", "amount": None, "strength": 3, "reason_type": "cheaper
 
 
 class FakeEars:
-    """Stands in for Saaras. Each connection gets the same queue of events."""
+    """Stands in for Saaras and Dictate. Each connection gets the same queue of events."""
 
     def __init__(self):
         self.events = asyncio.Queue()
         self.connections = 0
+        self.dictated = []  # the language of each connection to Dictate
         self.audio = 0
 
     @asynccontextmanager
@@ -35,7 +36,14 @@ class FakeEars:
         self.connections += 1
         yield self
 
+    def dictate(self, language):
+        self.dictated.append(language)
+        return self.listen()
+
     async def send_realtime_audio_input(self, _):
+        self.audio += 1
+
+    async def send_audio(self, _):
         self.audio += 1
 
     def __aiter__(self):
@@ -73,7 +81,7 @@ class RoundTest(unittest.IsolatedAsyncioTestCase):
         self.judged = []
         moves._judged.clear()
         for target, fake in (
-            ("sarvam.listen", self.ears.listen), ("sarvam.judge", self.judge), ("sarvam.act", self.act),
+            ("sarvam.listen", self.ears.listen), ("sarvam.dictate", self.ears.dictate), ("sarvam.judge", self.judge), ("sarvam.act", self.act),
             ("sarvam.speak", self.speak), ("clips.get", self.clip),
         ):
             patcher = patch(target, fake)
@@ -468,6 +476,19 @@ class SayAgain(RoundTest):
             self.assertEqual(states, [("waiting", 300), ("player_talking", 300), ("seller_talking", 255), ("waiting", 255)])
             self.assertEqual(self.spoken(), ["lower"])
         self.assertEqual(repr(reveal), before)
+
+    async def test_only_the_line_said_again_goes_through_dictate(self):
+        moment = (await self.play(SHY_OFFER, BUY, mood="hurried", **self.AUTO))["key_moment"]
+        self.assertEqual(self.ears.dictated, [])
+        with patch("sarvam.listen", side_effect=AssertionError):
+            self.assertTrue((await self.again(moment["again_id"], moment["say"]))["firm"])
+        self.assertEqual(self.ears.dictated, ["hi-IN"])
+
+    async def test_the_words_are_judged_before_dictate_tidies_them(self):
+        moment = (await self.play(SHY_OFFER, BUY, mood="hurried", **self.AUTO))["key_moment"]
+        self.ears.events.put_nowait(Event(event="session.begin"))
+        self.ears.events.put_nowait(Event(event="dictation.final", text=moment["say"]))
+        self.assertFalse((await self.again(moment["again_id"], SHY_OFFER))["firm"])
 
     async def test_the_suggested_line_keeps_a_promised_price_when_the_ask_was_a_reason(self):
         moment = (await self.play(SHY, BUY, mood="grumpy", **self.AUTO))["key_moment"]

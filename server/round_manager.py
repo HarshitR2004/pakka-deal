@@ -14,6 +14,7 @@ from collections.abc import AsyncIterator, Awaitable, Callable
 from dataclasses import replace
 
 from sarvamai import RealtimeAudioInput
+from sarvamai.types import DictateAudioInput
 
 import characters
 import clips
@@ -178,7 +179,7 @@ class RoundManager:
     async def _listen(self) -> None:
         for _ in range(2):  # one reconnect, with the round kept
             try:
-                async with sarvam.listen(self.character["keyterms"], self.code) as ears:
+                async with sarvam.dictate(self.code) if self.before else sarvam.listen(self.character["keyterms"], self.code) as ears:
                     sending = asyncio.create_task(self._send_mic(ears))
                     try:
                         async for event in ears:
@@ -193,8 +194,11 @@ class RoundManager:
 
     async def _send_mic(self, ears) -> None:
         while True:
-            frame = await self.mic.get()
-            await ears.send_realtime_audio_input(RealtimeAudioInput(audio=base64.b64encode(frame).decode()))
+            audio = base64.b64encode(await self.mic.get()).decode()
+            if self.before:
+                await ears.send_audio(DictateAudioInput(audio=audio))
+            else:
+                await ears.send_realtime_audio_input(RealtimeAudioInput(audio=audio))
 
     def _on_event(self, event) -> None:
         if event.event == "vad.speech_start":
@@ -204,7 +208,7 @@ class RoundManager:
         elif event.event == "transcript.final" and self._on_words(event.text):
             self.lines.put_nowait(event.text)
         elif event.event == "error":
-            logging.warning("Saaras: %s", event.code)
+            logging.warning("%s: %s", "Dictate" if self.before else "Saaras", event.code)
             if event.is_fatal:
                 raise RuntimeError(event.code)
 
