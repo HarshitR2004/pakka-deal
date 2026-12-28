@@ -32,6 +32,7 @@ judge_examples = [
   { say = "ठीक आहे, द्या", move = "accept" },
   { say = "थोडं तरी कमी होण्याची शक्यता आहे का?", move = "reason", strength = 1, reason_type = "other", hesitant = true },
   { say = "600 ला मिळालं असतं तर बरं झालं असतं, नाहीतर राहू दे, चालेल", move = "offer", amount = 600, hesitant = true },
+  { say = "650 ला होण्याची शक्यता आहे का?", move = "offer", amount = 650, hesitant = true },
   { say = "थोडं कमी असतं तर बरं होतं, नसेल तरी हरकत नाही", move = "reason", strength = 1, reason_type = "other", hesitant = true },
 ]
 

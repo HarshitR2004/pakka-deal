@@ -32,6 +32,7 @@ judge_examples = [
   { say = "కొంచెమైనా తగ్గే అవకాశం ఉందా?", move = "reason", strength = 1, reason_type = "other", hesitant = true },
   { say = "ఇంకొంచెం తక్కువైతే బాగుండు, అయినా పర్లేదు", move = "reason", strength = 1, reason_type = "other", hesitant = true },
   { say = "600కి వస్తే బాగుండేది, కుదరకపోతే పర్లేదు", move = "offer", amount = 600, hesitant = true },
+  { say = "650కి వచ్చే అవకాశం ఉందా?", move = "offer", amount = 650, hesitant = true },
 ]
 
 # The landlord and the HR manager never bring these up. The start of a word is enough.

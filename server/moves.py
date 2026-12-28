@@ -58,8 +58,8 @@ reason_type, only for reason and both, otherwise null
 repeated: true only if this reason_type is in the list of reasons already used.
 rude: true if the line insults the seller.
 hesitant: is the customer unsure they may ask for less? The line comes from speech, so pauses are not marked.
-- true: they ask whether any discount is possible at all; or they only wish for it ("कम कर देते तो"); or they ask, and in the same line say it is fine if not, or that they would pay the full price anyway ("नहीं तो कोई बात नहीं").
-- false: any direct request ("कर दीजिए", "दे दो", "can you give it for 600"). It stays false with please, ना, जी or sorry in it, as a question that names a price, and with a personal reason such as being a student or having little money.
+- true: they ask whether any discount, or the price they name, is possible at all ("हो सकता है क्या", "is 650 possible?"); or they only wish for it ("कम कर देते तो"); or they ask, and in the same line say it is fine if not, or that they would pay the full price anyway ("नहीं तो कोई बात नहीं").
+- false: any direct request ("कर दीजिए", "दे दो", "can you give it for 600"). It stays false with please, ना, जी or sorry in it, as a question that asks the seller to do it for a price ("600 में दोगे?", "can you make it 600?"), and with a personal reason such as being a student or having little money.
 - If you are not sure, false.
 
 Examples
@@ -75,6 +75,8 @@ Examples
 "मेरी तरफ़ से 550, बस" -> {"move": "offer", "amount": 550, "strength": null, "reason_type": null, "repeated": false, "rude": false, "hesitant": false}
 "ठीक है, दे दो यार" -> {"move": "accept", "amount": null, "strength": null, "reason_type": null, "repeated": false, "rude": false, "hesitant": false}
 "थोड़ा कम हो सकता है क्या?" -> {"move": "reason", "amount": null, "strength": 1, "reason_type": "other", "repeated": false, "rude": false, "hesitant": true}
+"भैया, 750 में देंगे क्या?" -> {"move": "offer", "amount": 750, "strength": null, "reason_type": null, "repeated": false, "rude": false, "hesitant": false}
+"650 में हो सकता है क्या?" -> {"move": "offer", "amount": 650, "strength": null, "reason_type": null, "repeated": false, "rude": false, "hesitant": true}
 "sorry, थोड़ा कम कर देते तो..." -> {"move": "reason", "amount": null, "strength": 1, "reason_type": "other", "repeated": false, "rude": false, "hesitant": true}
 "600... नहीं तो कोई बात नहीं" -> {"move": "offer", "amount": 600, "strength": null, "reason_type": null, "repeated": false, "rude": false, "hesitant": true}
 "700 में नहीं तो कोई बात नहीं" -> {"move": "offer", "amount": 700, "strength": null, "reason_type": null, "repeated": false, "rude": false, "hesitant": true}
@@ -117,8 +119,8 @@ reason_type, only for reason and both, otherwise null
 repeated: true only if this reason_type is in the list of reasons already used.
 rude: true if the line insults the manager.
 hesitant: is the candidate unsure they may ask for more? The line comes from speech, so pauses are not marked.
-- true: they ask whether any increase is possible at all; or they only wish for it; or they ask, and in the same line say it is fine if not, or that they would take the offer anyway.
-- false: any direct request ("please make it 7 lakh", "can you give 7 lakh", "कर दीजिए"). It stays false with please, sorry, ma'am or जी in it, as a question that names a figure, and with a personal reason.
+- true: they ask whether any increase, or the figure they name, is possible at all ("हो सकता है क्या", "is 7 lakh possible?"); or they only wish for it; or they ask, and in the same line say it is fine if not, or that they would take the offer anyway.
+- false: any direct request ("please make it 7 lakh", "can you give 7 lakh", "कर दीजिए"). It stays false with please, sorry, ma'am or जी in it, as a question that asks the manager to give a figure, and with a personal reason.
 - If you are not sure, false.
 
 Examples
@@ -180,6 +182,17 @@ OWN_PRICE = re.compile(
     r"(?:(?:ही|hi) )?(?:(?:" + "|".join(map(normalise, ["बेच", "छोड़"])) + r"|bech|sell|chhod|chod) )?(?:दे |de )?"
     r"(?:दो|दीजिए|दीजिये|do|dijiye|dedo|चलो|चलिए|चलोगे|चलेंगे|chalo|chaliye|chaloge|chalenge)(?!\S)"
 )
+# "Can it be 40?" asks whether the price is possible.
+IS_POSSIBLE = re.compile(
+    r"(\d+) (?:(?:rs|rupees|rupee|rupaye|rupay|" + "|".join(map(normalise, ["रुपए", "रुपये", "रुपया", "रुपयों"])) + r") )?(?:(?:में|mein|me) )?"
+    r"(?:(?:ही|hi) )?(?:हो|मिल|ho|mil) (?:सकता|सकती|सकते|sakta|sakti|sakte)(?!\S)"
+)
+# "Will you give it for 40?" asks for it, unless the line also holds a doubt.
+WILL_YOU = re.compile(
+    r"(\d+) (?:(?:rs|rupees|rupee|rupaye|rupay|" + "|".join(map(normalise, ["रुपए", "रुपये", "रुपया", "रुपयों"])) + r") )?(?:में|mein|me) "
+    r"(?:(?:ही|hi) )?(?:(?:दे|कर|de|kar|chhod|chod|" + normalise("छोड़") + r") )?(?:देंगे|दोगे|करेंगे|करोगे|चलेंगे|चलोगे|denge|doge|karenge|karoge|chalenge|chaloge)(?!\S)"
+)
+DOUBT = words("नहीं nahi nahin not sorry सॉरी माफ़ maaf शायद shayad maybe अगर agar")
 POLITE = words("भैया भाई जी अरे चलो चलिए अच्छा तो बस हाँ bhaiya bhai ji arre chalo achha acha to bas haan")
 ACCEPT = words("पक्का ठीक ओके डील pakka theek thik ok okay done deal")
 ACCEPT_REST = POLITE | words("है hai ले लेता लेती लूँगा लूँगी लो हूँ दे दो दीजिए le leta leti lunga lungi lo hoon de do")
@@ -277,10 +290,36 @@ def split_numbers(text: str, language: dict | None = None) -> str:
     return re.sub(r"(?<=\d)(?=[^\W\d_])|(?<=[^\W\d_])(?=\d)", " ", re.sub(r"(?<=\d),(?=\d)", "", text.translate(DIGITS)))
 
 
-def to_move(form: dict, text: str, character: dict | None = None) -> Move:
-    """Check the judge's form. Anything that doesn't add up becomes an unclear line."""
+def only_price(text: str, character: dict, shown: int) -> int | None:
+    """The one number in the line, if it can be the player's price: better for them than the price shown, and not absurd."""
+    said = normalise(text).split()
+    numbers = [int(word) for word in said if word.isdecimal()]
+    if len(numbers) != 1 or (not character.get("up") and LESS & set(said)):
+        return None  # "20 rupees less" names a discount.
+    number = price = numbers[0]
+    if "scale" in character:
+        price = amounts.settle(Move("offer", amount=number), text, character, shown).amount
+    if price is None:
+        return None
+    if character.get("up"):
+        return number if shown < price <= character["first_price"] * 2 else None
+    return number if character["first_price"] * 3 <= price * 10 < shown * 10 else None
+
+
+def to_move(form: dict, text: str, character: dict | None = None, price: int | None = None) -> Move:
+    """Check the judge's form. Anything that doesn't add up becomes an unclear line. `price` comes from only_price."""
     move, amount, strength, reason = (form.get(key) for key in ("move", "amount", "strength", "reason_type"))
     big = character if character and "scale" in character else None
+    hesitant = form.get("hesitant") is True  # in doubt, the player was firm
+    possible = [int(number) for number in IS_POSSIBLE.findall(normalise(text))]
+    if price is not None and move == "reason" and reason == "other" and (hesitant or price in possible):
+        move, amount = "offer", price  # The judge sometimes hears only the doubt in "can it be 40?".
+    elif price is not None and move == "reason" and reason == "budget" and not big:
+        move, amount = "both", price  # "I'm a student, give it for 700", or 700 is all they have.
+    if move in ("offer", "both") and amount in possible:
+        hesitant = True
+    elif move == "offer" and str(amount) in WILL_YOU.findall(normalise(text)) and not DOUBT & words(text):
+        hesitant = False
     asked = [] if big else OWN_PRICE.findall(normalise(text))
     if len(asked) == 1 and move in MOVES and move not in ("offer", "both"):
         # "Sell it for 1 rupee" names a price, whatever else the line says.
@@ -298,7 +337,6 @@ def to_move(form: dict, text: str, character: dict | None = None) -> Move:
         return Move("unclear")
     elif not (amount >= (5 if big else 10) if not numbers else amounts.fits(amount, list(map(int, numbers)), big) if big else str(amount) in numbers):
         return Move("unclear")  # With no digits in the line, the judge has read a price said in words: "sava do sau".
-    hesitant = form.get("hesitant") is True  # in doubt, the player was firm
     if move not in ("reason", "both"):
         return Move(move, amount=amount, hesitant=hesitant and move == "offer")
     if strength not in (1, 2, 3) or reason not in (REASONS_UP if big and big.get("up") else REASONS) or type(form.get("repeated")) is not bool:
@@ -367,7 +405,8 @@ async def read(text: str, character: dict, reasons_used: list[str], offer: int =
     if simple:
         simple = replace(simple, repeated=simple.reason_type in reasons_used)
         return amounts.settle(simple, text, character, offer) if big else simple
-    key = (language["code"], character["id"], normalise(text), tuple(sorted(set(reasons_used))))
+    price = only_price(text, character, offer)
+    key = (language["code"], character["id"], normalise(text), tuple(sorted(set(reasons_used))), price)
     if key not in _judged:
         feeling = asyncio.create_task(read_tone(text, character.get("up", False)))
         try:
@@ -381,7 +420,7 @@ async def read(text: str, character: dict, reasons_used: list[str], offer: int =
             tone = feeling.result() if feeling.done() else None  # never waits for Prism
         finally:
             feeling.cancel()
-        move = to_move(form, text, character)
+        move = to_move(form, text, character, price)
         if tone and move.kind == "unclear" and not re.search(r"\d", normalise(text)):
             move = Move("small_talk")  # "What did you say?" is the wrong answer to "you never listen"
         _judged[key] = replace(move, tone=tone)

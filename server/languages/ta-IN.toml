@@ -37,6 +37,7 @@ judge_examples = [
   { say = "சரி, குடுங்க", move = "accept" },
   { say = "கொஞ்சமாவது கம்மி ஆகுமா?", move = "reason", strength = 1, reason_type = "other", hesitant = true },
   { say = "600 ரூபாய்க்கு கிடைச்சா நல்லா இருக்கும், இல்லன்னா பரவாயில்ல", move = "offer", amount = 600, hesitant = true },
+  { say = "650 ரூபாய்க்கு வர வாய்ப்பு இருக்கா?", move = "offer", amount = 650, hesitant = true },
 ]
 
 # The landlord and the HR manager never bring these up. The start of a word is enough.

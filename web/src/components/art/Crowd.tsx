@@ -101,8 +101,11 @@ export function Crowd({ count, leaning = false, cheering = false }: CrowdProps) 
               }deg) scale(${person.size})`,
             }}
           >
-            <g className={cheering ? "animate-hop" : "animate-turn-up"} style={{ animationDelay: `${i * 70}ms` } as CSSProperties}>
-              <Person person={person} cheering={cheering} />
+            {/* Turning up has its own element: on the same one, the end of a cheer would make everyone turn up again. */}
+            <g className="animate-turn-up" style={{ animationDelay: `${i * 70}ms` } as CSSProperties}>
+              <g className={cheering ? "animate-hop" : ""} style={{ animationDelay: `${i * 70}ms` } as CSSProperties}>
+                <Person person={person} cheering={cheering} />
+              </g>
             </g>
           </g>
         ))}

@@ -7,7 +7,7 @@ from unittest.mock import AsyncMock, patch
 import characters
 import moves
 from engine import Move
-from moves import read, read_simple, to_move
+from moves import only_price, read, read_simple, to_move
 
 JACKET = characters.load("jacket_seller")
 AUTO = characters.load("auto_driver")
@@ -95,6 +95,38 @@ class Hesitant(unittest.TestCase):
         self.assertFalse(to_move(FORM, SHOP).hesitant)
         self.assertFalse(to_move({**FORM, "move": "small_talk", "hesitant": True}, SHOP).hesitant)
         self.assertTrue(to_move({**FORM, "move": "offer", "amount": 200, "hesitant": True}, "200... नहीं तो कोई बात नहीं").hesitant)
+
+    def test_a_hesitant_question_with_a_price_is_an_offer(self):
+        vague = {**FORM, "strength": 1, "reason_type": "other"}
+        tomatoes, tamil = characters.load("sabzi_seller"), characters.load("sabzi_seller", "ta-IN")
+        offer = Move("offer", amount=40, hesitant=True)
+
+        def heard(form, line, seller, shown=80):
+            return to_move(form, line, seller, only_price(line, seller, shown))
+
+        for line in ("भैया 40 में हो सकता है क्या?", "40 रुपये में मिल सकता है?", "Bhaiya, 40 mein ho sakta hai kya"):
+            for form in (vague, {**vague, "hesitant": True}, {**FORM, "move": "offer", "amount": 40}):
+                self.assertEqual(heard(form, line, tomatoes), offer, line)
+        self.assertEqual(heard({**vague, "hesitant": True}, "40 ரூபாய்க்கு ஆகுமா?", tamil), offer)
+        unsure = {**FORM, "move": "offer", "amount": 40, "hesitant": True}
+        for line in ("40 में दोगे क्या?", "भैया, 40 में दे देंगे क्या?", "भैया, 40 में छोड़ देंगे क्या station तक?"):
+            self.assertFalse(heard(unsure, line, tomatoes).hesitant, line)
+        self.assertTrue(heard(unsure, "40 में देंगे क्या, नहीं तो कोई बात नहीं", tomatoes).hesitant)
+        telugu = characters.load("jacket_seller", "te-IN")
+        budget = {**FORM, "strength": 2, "reason_type": "budget"}
+        self.assertEqual(heard(budget, "నేను student ని, 700 కి ఇవ్వండి", telugu, 1200), Move("both", 700, 2, "budget"))
+        # The seller's own price, a discount and another shop's price are not the player's offer.
+        for line in ("80 ज़्यादा है, हो सकता है क्या?", "20 रुपये कम हो सकता है क्या?", "2 किलो लूँगी, हो सकता है क्या?"):
+            self.assertEqual(heard({**vague, "hesitant": True}, line, tomatoes).kind, "reason", line)
+        self.assertEqual(heard(FORM, "दूसरी दुकान पे 40 में मिल सकता है", tomatoes).kind, "reason")
+
+    def test_the_only_price_with_big_amounts(self):
+        phone, hr = characters.load("phone"), characters.load("hr")
+        self.assertEqual(only_price("9000 में हो सकता है क्या?", phone, 12000), 9000)
+        self.assertEqual(only_price("9 में हो सकता है क्या?", phone, 12000), 9)  # settled into 9,000 later
+        self.assertIsNone(only_price("battery 80 है, हो सकता है क्या?", phone, 12000))
+        self.assertEqual(only_price("700000 हो सकता है क्या?", hr, 600000), 700000)
+        self.assertIsNone(only_price("600000 कम है, और हो सकता है क्या?", hr, 600000))
 
     def test_the_simple_rules_leave_hesitant_lines_to_the_judge(self):
         for line in ("200... नहीं तो कोई बात नहीं", "थोड़ा कम हो सकता है क्या?", "sorry, 200 में दे दो", "200 हो सकता है क्या?"):

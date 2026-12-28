@@ -34,6 +34,7 @@ judge_examples = [
   { say = "Okay, I'll take it", move = "accept" },
   { say = "Is there any chance of a small discount?", move = "reason", strength = 1, reason_type = "other", hesitant = true },
   { say = "600 maybe, but it's fine if not", move = "offer", amount = 600, hesitant = true },
+  { say = "Any chance of 650?", move = "offer", amount = 650, hesitant = true },
 ]
 
 # The landlord and the HR manager never bring these up. The start of a word is enough.

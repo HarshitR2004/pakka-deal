@@ -36,6 +36,7 @@ judge_examples = [
   { say = "ಸರಿ, ಕೊಡಿ", move = "accept" },
   { say = "ಸ್ವಲ್ಪನಾದ್ರೂ ಕಡಿಮೆ ಆಗೋ chance ಇದೆಯಾ?", move = "reason", strength = 1, reason_type = "other", hesitant = true },
   { say = "600ಕ್ಕೆ ಸಿಕ್ಕಿದ್ರೆ ಚೆನ್ನಾಗಿರ್ತಿತ್ತು, ಇಲ್ಲಾಂದ್ರೂ ಪರವಾಗಿಲ್ಲ", move = "offer", amount = 600, hesitant = true },
+  { say = "650ಕ್ಕೆ ಆಗೋ chance ಇದೆಯಾ?", move = "offer", amount = 650, hesitant = true },
   { say = "ಇನ್ನೂ ಸ್ವಲ್ಪ ಕಡಿಮೆ ಇದ್ದಿದ್ರೆ ಒಳ್ಳೇದಿತ್ತು, ಆದ್ರೂ ಪರವಾಗಿಲ್ಲ", move = "reason", strength = 1, reason_type = "other", hesitant = true },
 ]
 

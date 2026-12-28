@@ -32,6 +32,7 @@ judge_examples = [
   { say = "ଟିକେ ବି କମିବାର chance ଅଛି କି?", move = "reason", strength = 1, reason_type = "other", hesitant = true },
   { say = "ଆଉ ଟିକେ ଶସ୍ତା ହୋଇଥିଲେ ଭଲ ହୁଅନ୍ତା, ହେଲେ ଅସୁବିଧା ନାହିଁ", move = "reason", strength = 1, reason_type = "other", hesitant = true },
   { say = "600 ରେ ମିଳିଥିଲେ ଭଲ ହୁଅନ୍ତା, ନହେଲେ ବି ଚଳିବ", move = "offer", amount = 600, hesitant = true },
+  { say = "650 ଟଙ୍କାରେ ହେବାର chance ଅଛି କି?", move = "offer", amount = 650, hesitant = true },
 ]
 
 # The landlord and the HR manager never bring these up. The start of a word is enough.
