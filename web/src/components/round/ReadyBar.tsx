@@ -24,7 +24,8 @@ export function ReadyBar({ level, trouble, mic, onStart }: ReadyBarProps) {
   const after = getLevel(level.id + 1);
 
   useEffect(() => {
-    const onKey = ({ key }: KeyboardEvent) => {
+    const onKey = ({ key, altKey, ctrlKey, metaKey }: KeyboardEvent) => {
+      if (altKey || ctrlKey || metaKey) return; // a browser shortcut, such as Alt+Left for Back
       const to = key === "ArrowLeft" ? before : key === "ArrowRight" ? after : undefined;
       if (to) router.push(levelPath(to));
     };
