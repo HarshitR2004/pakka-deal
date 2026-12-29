@@ -32,7 +32,13 @@ export interface RoundState {
   again: Again;
 }
 
-type Action = ServerMessage | { type: "opened"; hasVoice: boolean } | { type: "buying" } | { type: "saying_again" } | { type: "left"; level: Level };
+type Action =
+  | Exclude<ServerMessage, { type: "trouble" }>
+  | { type: "trouble"; reason: Trouble; level: Level }
+  | { type: "opened"; hasVoice: boolean }
+  | { type: "buying" }
+  | { type: "saying_again" }
+  | { type: "left"; level: Level };
 
 const newRound = (level: Level): RoundState => ({
   phase: "ready",
@@ -91,7 +97,10 @@ function reduce(state: RoundState, action: Action): RoundState {
     case "hint":
       return { ...state, hint: { kind: action.kind, say: action.say } };
     case "trouble":
-      return { ...state, phase: "ready", trouble: action.reason, again: "untried" };
+      // A round that broke off is over, so its price goes too. After the bill, only the line being said again is lost.
+      return state.reveal
+        ? { ...state, phase: "ready", trouble: action.reason, again: "untried" }
+        : { ...newRound(action.level), trouble: action.reason };
     case "line_ended":
     case "stop_audio":
       return state;
@@ -121,7 +130,7 @@ export function useRound(level: Level, language: LanguageCode) {
         connection.current = null;
         mic.stop();
       }
-      dispatch(message);
+      dispatch(message.type === "trouble" ? { ...message, level } : message);
     });
     connection.current = opened;
     return opened;
